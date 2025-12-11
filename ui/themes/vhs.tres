@@ -1,0 +1,34 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://bmakr0sl7o5uu"]
+
+[ext_resource type="FontFile" uid="uid://d3pjcxhb5t8ag" path="res://ui/fonts/HomeVideo-BLG6G.ttf" id="1_2oioi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2oioi"]
+bg_color = Color(0.74902, 0.560784, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l84ts"]
+bg_color = Color(0.122252, 0.122252, 0.122252, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koilf"]
+bg_color = Color(0.749867, 0.570594, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tjce"]
+bg_color = Color(0.0463517, 0, 0.710196, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trpas"]
+
+[resource]
+default_font = ExtResource("1_2oioi")
+default_font_size = 24
+Button/styles/hover = SubResource("StyleBoxFlat_2oioi")
+Button/styles/normal = SubResource("StyleBoxFlat_l84ts")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_koilf")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_6tjce")
+PopupPanel/styles/panel = SubResource("StyleBoxFlat_trpas")

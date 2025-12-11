@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://cn22desxyq5xp"]
+
+[node name="ScrollContainer" type="ScrollContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Help" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 0
+
+[node name="Label12" type="Label" parent="Help"]
+layout_mode = 2
+text = "Drag and drop an images into the window to view them."
+
+[node name="Label8" type="Label" parent="Help"]
+layout_mode = 2
+text = "Currently png, jpg, and webp files are supported,
+Animated GIF and svg compatibility exists but its limited, GIFs with more than 256 frames can cause issues."
+
+[node name="Label25" type="Label" parent="Help"]
+layout_mode = 2
+text = "FILTERS"
+
+[node name="Label19" type="Label" parent="Help"]
+layout_mode = 2
+text = "1 or SPACE or LClick = Show / Hide CRT vs Original Image"
+
+[node name="Label20" type="Label" parent="Help"]
+layout_mode = 2
+text = "2 or O = Toggle GB Palette overlay for orignal and CRT image"
+
+[node name="Label21" type="Label" parent="Help"]
+layout_mode = 2
+text = "3 or D = Toggle DOT Matrix for original image only"
+
+[node name="Label22" type="Label" parent="Help"]
+layout_mode = 2
+text = "4 or B = Bloom toggle for both images"
+
+[node name="Label23" type="Label" parent="Help"]
+layout_mode = 2
+text = "5 = Enable Color Correction and adjustments for both images"
+
+[node name="Label24" type="Label" parent="Help"]
+layout_mode = 2
+text = "OTHER"
+
+[node name="Label5" type="Label" parent="Help"]
+layout_mode = 2
+text = "S  or H = Show/Hide settings and UI"
+
+[node name="Label4" type="Label" parent="Help"]
+layout_mode = 2
+text = "F = Center Image"
+
+[node name="Label18" type="Label" parent="Help"]
+layout_mode = 2
+text = "Left or , / Right or . = Previous/next image"
+
+[node name="Label2" type="Label" parent="Help"]
+layout_mode = 2
+text = "Alt + Left Click = Rotate
+Alt + R = Reset Rotation"
+
+[node name="Label6" type="Label" parent="Help"]
+layout_mode = 2
+text = "G + Mouse = Pan camera
+MiddleClick + Mouse = Pan camera"
+
+[node name="Label14" type="Label" parent="Help"]
+layout_mode = 2
+text = "Mouse Wheell  = Zoom"
+
+[node name="Label9" type="Label" parent="Help"]
+layout_mode = 2
+text = "Numpad * = Reset zoom to x1"
+
+[node name="Label13" type="Label" parent="Help"]
+layout_mode = 2
+text = "Numpad Plus or Minus = Zoom step"
+
+[node name="Label16" type="Label" parent="Help"]
+layout_mode = 2
+text = "Right click over a slider = Reset to defaults"
+
+[node name="Label17" type="Label" parent="Help"]
+layout_mode = 2
+text = "F1 = Show this window"
+
+[node name="Label10" type="Label" parent="Help"]
+layout_mode = 2
+text = "F5 = Reset all sliders"
+
+[node name="Label7" type="Label" parent="Help"]
+layout_mode = 2
+text = "F11 or Alt+Enter = Fullscreen toggle"
+
+[node name="Label15" type="Label" parent="Help"]
+layout_mode = 2
+text = "F12 = Save screenshot to app folder"
+
+[node name="Label11" type="Label" parent="Help"]
+layout_mode = 2
+text = "Q = Quit"

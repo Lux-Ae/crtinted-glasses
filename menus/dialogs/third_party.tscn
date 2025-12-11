@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0j87n3k6kw3k"]
+
+[ext_resource type="Script" uid="uid://cdc1x2w1fxwt8" path="res://menus/dialogs/third_party.gd" id="1_t8n15"]
+
+[node name="ThirdParty" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t8n15")
+
+[node name="SplitContainer" type="SplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="ProjectList" type="VBoxContainer" parent="SplitContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="SplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProjectText" type="VBoxContainer" parent="SplitContainer/ScrollContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextFileDisplay" type="TextEdit" parent="SplitContainer/ScrollContainer2/ProjectText"]
+layout_mode = 2
+size_flags_vertical = 3
+editable = false
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+drag_and_drop_selection_enabled = false
+wrap_mode = 1

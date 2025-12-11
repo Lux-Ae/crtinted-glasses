@@ -1,0 +1,709 @@
+[gd_scene load_steps=27 format=3 uid="uid://8x4t7473uuf5"]
+
+[ext_resource type="Script" uid="uid://cxrti1w4fryp8" path="res://main.gd" id="1_3dxm6"]
+[ext_resource type="Texture2D" uid="uid://b2o0k1k68agqv" path="res://resources/overlays/lcd_back.webp" id="2_fpfj3"]
+[ext_resource type="Shader" uid="uid://c8jxreqoj1bwm" path="res://resources/shaders/cc0_crt_luminance_custom.gdshader" id="2_trn2v"]
+[ext_resource type="Script" uid="uid://bhytki2na8e7k" path="res://menus/ui.gd" id="3_cm0pq"]
+[ext_resource type="Script" uid="uid://dab5pws5esp7p" path="res://experimental/camera_2d.gd" id="3_fos0i"]
+[ext_resource type="PackedScene" uid="uid://s30r4cb8idok" path="res://menus/dialogs/about.tscn" id="3_r0du0"]
+[ext_resource type="Shader" uid="uid://d38fkkks2gdjq" path="res://resources/overlays/cc0_gameboy_recolor_overlay_by_grau.gdshader" id="4_03owx"]
+[ext_resource type="Shader" uid="uid://bghycf8aa420u" path="res://resources/overlays/cc0-gameboy_matrix.gdshader" id="4_j4qnp"]
+[ext_resource type="Texture2D" uid="uid://dbg21jwaqota2" path="res://ui/icons/app/v3_vhs_halfsize.png" id="5_kjvhd"]
+[ext_resource type="Script" uid="uid://busg5c3ojxloa" path="res://menus/widgets/reset_slider.gd" id="7_wkp8b"]
+[ext_resource type="Script" uid="uid://6ruyi64tqrkn" path="res://menus/buttons/shader_list.gd" id="8_03owx"]
+[ext_resource type="Texture2D" uid="uid://cmdgi8ivddwlo" path="res://resources/gradients/warm.tres" id="8_j4qnp"]
+[ext_resource type="Script" uid="uid://d1xyqpnjsyhcj" path="res://menus/buttons/data_folder_button.gd" id="9_wkp8b"]
+[ext_resource type="Script" uid="uid://67se0dvw8xvv" path="res://experimental/reveal_light.gd" id="11_20pc6"]
+[ext_resource type="Script" uid="uid://ddfkhhrjk7uu8" path="res://menus/buttons/screenshot_folder_button.gd" id="11_c2ibq"]
+[ext_resource type="Script" uid="uid://wbguqt7xe5k5" path="res://menus/displays/filename.gd" id="12_5vvyt"]
+[ext_resource type="Script" uid="uid://df2d654a1nte6" path="res://menus/displays/notifications.gd" id="13_c6i3y"]
+[ext_resource type="StyleBox" uid="uid://f80tjqnqxmus" path="res://resources/theme_styles/label_bg.tres" id="16_kjvhd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sc1dx"]
+shader = ExtResource("4_j4qnp")
+shader_parameter/dot_size = 4.0
+shader_parameter/color0 = Color(0, 0, 0, 1)
+shader_parameter/color1 = Color(0.376471, 0.376471, 0.376471, 1)
+shader_parameter/color2 = Color(0.658824, 0.658824, 0.658824, 1)
+shader_parameter/color3 = Color(0.972549, 0.972549, 0.972549, 1)
+shader_parameter/color_swap = true
+shader_parameter/color_correction = false
+shader_parameter/use_image_for_lcd = true
+shader_parameter/lcd_back = ExtResource("2_fpfj3")
+shader_parameter/border_size = -600.0
+shader_parameter/enable_dot_matrix = true
+shader_parameter/glare_amount = 0.002
+shader_parameter/brightness = 0.0
+shader_parameter/pixel_shadow_amount = 0.244
+shader_parameter/lcd_dark_square_transparency = 0.03
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r0du0"]
+shader = ExtResource("2_trn2v")
+shader_parameter/tex = ExtResource("5_kjvhd")
+shader_parameter/blur = 0.0
+shader_parameter/mask_type = 4
+shader_parameter/curve = 0.1
+shader_parameter/sharpness = 0.5
+shader_parameter/color_offset = 0.4
+shader_parameter/brightness = 1.0
+shader_parameter/aspect = 0.75
+shader_parameter/min_scanline_thickness = 0.6
+shader_parameter/wobble_strength = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kjvhd"]
+shader = ExtResource("4_03owx")
+shader_parameter/whiteColor = Color(0.961, 0.98, 0.937, 1)
+shader_parameter/lightGreyColor = Color(0.549, 0.749, 0.039, 1)
+shader_parameter/darkGreyColor = Color(0.18, 0.451, 0.125, 1)
+shader_parameter/blackColor = Color(0, 0.247, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_03owx"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wkp8b"]
+gradient = SubResource("Gradient_03owx")
+
+[sub_resource type="Gradient" id="Gradient_wkp8b"]
+offsets = PackedFloat32Array(0.878261)
+colors = PackedColorArray(0.955963, 0.955963, 0.955963, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_20pc6"]
+gradient = SubResource("Gradient_wkp8b")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Environment" id="Environment_uu6xs"]
+background_mode = 3
+glow_levels/1 = 1.6
+glow_intensity = 0.62
+glow_strength = 0.92
+glow_bloom = 0.15
+glow_blend_mode = 1
+glow_hdr_threshold = 0.8
+adjustment_saturation = 1.15
+adjustment_color_correction = ExtResource("8_j4qnp")
+
+[node name="Viewer" type="Control"]
+material = SubResource("ShaderMaterial_sc1dx")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_3dxm6")
+
+[node name="ShadedImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+light_mask = 2
+material = SubResource("ShaderMaterial_r0du0")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -150.0
+offset_right = 125.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("5_kjvhd")
+
+[node name="OriginalImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -150.0
+offset_right = 125.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_kjvhd")
+stretch_mode = 3
+
+[node name="OverlayImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_kjvhd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(32, 32)
+texture = SubResource("GradientTexture2D_wkp8b")
+expand_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+ignore_rotation = false
+zoom = Vector2(2, 2)
+script = ExtResource("3_fos0i")
+
+[node name="RevealLight" type="PointLight2D" parent="."]
+visible = false
+blend_mode = 2
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_20pc6")
+texture_scale = 2.0
+script = ExtResource("11_20pc6")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("3_cm0pq")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="UI"]
+unique_name_in_owner = true
+environment = SubResource("Environment_uu6xs")
+
+[node name="Settings" type="PanelContainer" parent="UI"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 271.0
+offset_bottom = 749.0
+
+[node name="ListAll" type="VBoxContainer" parent="UI/Settings"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/Settings/ListAll"]
+layout_mode = 2
+text = "Lux's CRT Image viewer"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="UI/Settings/ListAll"]
+visible = false
+layout_mode = 2
+text = "Image Properties"
+horizontal_alignment = 1
+
+[node name="ImageProperties" type="VBoxContainer" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="Scale" type="VBoxContainer" parent="UI/Settings/ListAll/ImageProperties"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/ImageProperties/Scale"]
+layout_mode = 2
+text = "Width "
+
+[node name="ScaleXSlider" type="HSlider" parent="UI/Settings/ListAll/ImageProperties/Scale"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+max_value = 8.0
+step = 0.1
+value = 1.0
+script = ExtResource("7_wkp8b")
+
+[node name="Scale2" type="VBoxContainer" parent="UI/Settings/ListAll/ImageProperties"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/ImageProperties/Scale2"]
+layout_mode = 2
+text = "Height"
+
+[node name="ScaleYSlider" type="HSlider" parent="UI/Settings/ListAll/ImageProperties/Scale2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+max_value = 8.0
+step = 0.1
+value = 1.0
+script = ExtResource("7_wkp8b")
+
+[node name="ScaleFixed" type="HBoxContainer" parent="UI/Settings/ListAll/ImageProperties"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+layout_mode = 2
+text = "Scale"
+
+[node name="Button4" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = " 1/10 "
+
+[node name="Button3" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1/4"
+
+[node name="Button2" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1/2"
+
+[node name="Button5" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1"
+
+[node name="Button" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "x2"
+
+[node name="Button6" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = " x4"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Settings/ListAll/ImageProperties"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/ImageProperties/HBoxContainer"]
+layout_mode = 2
+text = "TextureFilter"
+
+[node name="TextureFilterOptionButton" type="OptionButton" parent="UI/Settings/ListAll/ImageProperties/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Only affects original image"
+focus_mode = 0
+alignment = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "NEAREST"
+popup/item_0/id = 1
+popup/item_1/text = "LINEAR"
+popup/item_1/id = 4
+
+[node name="HSeparator3" type="HSeparator" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="UI/Settings/ListAll"]
+layout_mode = 2
+text = "Adjustments"
+horizontal_alignment = 1
+
+[node name="WorldEnvironmentSettings" type="VBoxContainer" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="Background" type="VBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+visible = false
+layout_mode = 2
+
+[node name="Color" type="HBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Color"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Background Color"
+
+[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Color"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Label2" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Color"]
+layout_mode = 2
+
+[node name="Transparent" type="HBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Transparent"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Transparent"
+
+[node name="TransparentBG" type="CheckButton" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Transparent"]
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+
+[node name="Bloom" type="HBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Bloom"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bloom"
+
+[node name="BloomCheckButton" type="CheckButton" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Bloom"]
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+
+[node name="ColorCorrection" type="HBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/ColorCorrection"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Color Correction (Warm)"
+
+[node name="ColorCorrectionCheckButton" type="CheckButton" parent="UI/Settings/ListAll/WorldEnvironmentSettings/ColorCorrection"]
+layout_mode = 2
+size_flags_horizontal = 8
+tooltip_text = "Required for Brightness/ Contrast /Saturation to take effect"
+focus_mode = 0
+
+[node name="Brightness" type="VBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Brightness"]
+layout_mode = 2
+text = "Brightness"
+
+[node name="BrightnessSlider" type="HSlider" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Brightness"]
+layout_mode = 2
+focus_mode = 0
+max_value = 3.0
+step = 0.01
+value = 1.0
+script = ExtResource("7_wkp8b")
+
+[node name="Contrast" type="VBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Contrast"]
+layout_mode = 2
+text = "Contrast"
+
+[node name="ContrastSlider" type="HSlider" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Contrast"]
+layout_mode = 2
+focus_mode = 0
+max_value = 3.0
+step = 0.01
+value = 1.0
+script = ExtResource("7_wkp8b")
+
+[node name="Saturation" type="VBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Saturation"]
+layout_mode = 2
+text = "Saturation"
+
+[node name="SaturationSlider" type="HSlider" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Saturation"]
+layout_mode = 2
+focus_mode = 0
+max_value = 3.0
+step = 0.01
+value = 1.15
+script = ExtResource("7_wkp8b")
+default_value = 1.15
+
+[node name="HSeparator2" type="HSeparator" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="ShaderList2" type="Label" parent="UI/Settings/ListAll"]
+layout_mode = 2
+text = "Shaders"
+horizontal_alignment = 1
+
+[node name="ShaderList" type="OptionButton" parent="UI/Settings/ListAll"]
+layout_mode = 2
+focus_mode = 0
+fit_to_longest_item = false
+script = ExtResource("8_03owx")
+
+[node name="DataFolderButton" type="Button" parent="UI/Settings/ListAll"]
+layout_mode = 2
+tooltip_text = "Add custom 2D shaders  compatible with Godot 4.4
+Custom shaders can't be adjusted"
+text = "Open shader folder"
+script = ExtResource("9_wkp8b")
+
+[node name="ScreenshotFolderButton" type="Button" parent="UI/Settings/ListAll"]
+layout_mode = 2
+tooltip_text = "Add custom 2D shaders  compatible with Godot 4.4
+Custom shaders can't be adjusted"
+focus_mode = 0
+text = "Open screenshot folder"
+script = ExtResource("11_c2ibq")
+
+[node name="HSeparator4" type="HSeparator" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="ShaderSettings" type="PanelContainer" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings"]
+layout_mode = 2
+
+[node name="ShaderInfoExample" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Title -Author-Source"
+
+[node name="ShaderInfo" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+text = "CRT Shader by Harrison Allen "
+
+[node name="Parameter" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter"]
+layout_mode = 2
+text = "Mask Type"
+
+[node name="Option" type="OptionButton" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+selected = 4
+item_count = 6
+popup/item_0/text = "null"
+popup/item_0/id = 0
+popup/item_1/text = "Dots"
+popup/item_1/id = 1
+popup/item_2/text = "Aperture Grille"
+popup/item_2/id = 2
+popup/item_3/text = "Wide Grille"
+popup/item_3/id = 3
+popup/item_4/text = "Wide Soft Grille"
+popup/item_4/id = 4
+popup/item_5/text = "Slot Mask"
+popup/item_5/id = 5
+
+[node name="Parameter2" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter2"]
+layout_mode = 2
+text = "Screen Distortion (Curve)"
+
+[node name="LensSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter2"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+max_value = 1.0
+step = 0.01
+value = 0.1
+script = ExtResource("7_wkp8b")
+default_value = 0.1
+
+[node name="Parameter3" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter3"]
+layout_mode = 2
+text = "Sharpness"
+
+[node name="SharpnessSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter3"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = 0.05
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("7_wkp8b")
+default_value = 0.5
+
+[node name="Parameter4" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter4"]
+layout_mode = 2
+text = "Color Offset"
+
+[node name="ColorOffsetSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter4"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = -0.8
+max_value = 0.8
+step = 0.01
+value = 0.4
+script = ExtResource("7_wkp8b")
+default_value = 0.4
+
+[node name="Parameter5" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter5"]
+layout_mode = 2
+text = "Brightness"
+
+[node name="ShaderBrightnessSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter5"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+max_value = 1.0
+step = 0.01
+value = 1.0
+script = ExtResource("7_wkp8b")
+
+[node name="Parameter6" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter6"]
+layout_mode = 2
+tooltip_text = "This should be the input texture's height divided by width"
+mouse_filter = 1
+text = "Aspect"
+
+[node name="AspectSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter6"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = 0.01
+max_value = 1.0
+step = 0.01
+value = 0.75
+script = ExtResource("7_wkp8b")
+default_value = 0.75
+
+[node name="Parameter7" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter7"]
+layout_mode = 2
+tooltip_text = "This should be the input texture's height divided by width"
+mouse_filter = 1
+text = "Min Scanline Thickness"
+
+[node name="ScanlineThicknessSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter7"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = 0.1
+max_value = 1.0
+step = 0.01
+value = 0.6
+script = ExtResource("7_wkp8b")
+default_value = 0.6
+
+[node name="SavePreset" type="Button" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "Save Preset"
+
+[node name="ScreenShaderList" type="Label" parent="UI/Settings/ListAll"]
+visible = false
+layout_mode = 2
+text = "Overlays"
+
+[node name="HSeparator5" type="HSeparator" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="Theme" type="VBoxContainer" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/Theme"]
+layout_mode = 2
+text = "Theme"
+
+[node name="ThemeButton" type="OptionButton" parent="UI/Settings/ListAll/Theme"]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "DEFAULT"
+popup/item_0/id = 0
+popup/item_1/text = "RETRO_BLUE"
+popup/item_1/id = 1
+
+[node name="Background" type="VBoxContainer" parent="UI/Settings/ListAll"]
+layout_mode = 2
+
+[node name="Color" type="HBoxContainer" parent="UI/Settings/ListAll/Background"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/ListAll/Background/Color"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Background Color"
+
+[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/ListAll/Background/Color"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Label2" type="Label" parent="UI/Settings/ListAll/Background/Color"]
+layout_mode = 2
+
+[node name="About" parent="UI" instance=ExtResource("3_r0du0")]
+visible = false
+
+[node name="Help" type="VBoxContainer" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -303.0
+offset_bottom = 50.0
+grow_horizontal = 0
+mouse_filter = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="UI/Help"]
+layout_mode = 2
+text = "F1 = Show help"
+
+[node name="Label2" type="Label" parent="UI/Help"]
+layout_mode = 2
+text = "Drag and drop images into this window"
+
+[node name="Filename" type="Label" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/normal = ExtResource("16_kjvhd")
+script = ExtResource("12_5vvyt")
+
+[node name="Notifications" type="Label" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_top = -62.0
+offset_right = 0.5
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = ExtResource("16_kjvhd")
+script = ExtResource("13_c6i3y")
+
+[connection signal="value_changed" from="UI/Settings/ListAll/ImageProperties/Scale/ScaleXSlider" to="UI" method="_on_scale_x_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/ListAll/ImageProperties/Scale2/ScaleYSlider" to="UI" method="_on_scale_y_slider_value_changed"]
+[connection signal="item_selected" from="UI/Settings/ListAll/ImageProperties/HBoxContainer/TextureFilterOptionButton" to="UI" method="_on_texture_filter_option_button_item_selected"]
+[connection signal="color_changed" from="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
+[connection signal="toggled" from="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Transparent/TransparentBG" to="UI" method="_on_transparent_bg_toggled"]
+[connection signal="toggled" from="UI/Settings/ListAll/WorldEnvironmentSettings/Bloom/BloomCheckButton" to="UI" method="_on_bloom_check_button_toggled"]
+[connection signal="toggled" from="UI/Settings/ListAll/WorldEnvironmentSettings/ColorCorrection/ColorCorrectionCheckButton" to="UI" method="_on_color_correction_check_button_toggled"]
+[connection signal="value_changed" from="UI/Settings/ListAll/WorldEnvironmentSettings/Brightness/BrightnessSlider" to="UI" method="_on_brightness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/ListAll/WorldEnvironmentSettings/Contrast/ContrastSlider" to="UI" method="_on_contrast_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/ListAll/WorldEnvironmentSettings/Saturation/SaturationSlider" to="UI" method="_on_saturation_slider_value_changed"]
+[connection signal="item_selected" from="UI/Settings/ListAll/ShaderList" to="UI" method="_on_shader_list_item_selected"]
+[connection signal="item_selected" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter/Option" to="UI" method="_on_option_item_selected"]
+[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter2/LensSlider" to="UI" method="_on_lens_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter3/SharpnessSlider" to="UI" method="_on_sharpness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter4/ColorOffsetSlider" to="UI" method="_on_color_offset_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter5/ShaderBrightnessSlider" to="UI" method="_on_shader_brightness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter6/AspectSlider" to="UI" method="_on_aspect_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter7/ScanlineThicknessSlider" to="UI" method="_on_scanline_thickness_slider_value_changed"]
+[connection signal="item_selected" from="UI/Settings/ListAll/Theme/ThemeButton" to="UI" method="_on_theme_button_item_selected"]
+[connection signal="color_changed" from="UI/Settings/ListAll/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]

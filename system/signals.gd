@@ -1,0 +1,38 @@
+extends Node
+
+#Window
+signal window_resized
+
+#File
+signal new_file
+signal file_opened(path)
+signal file_saved
+
+
+
+#Overlays
+signal grid_size_changed(grid_size)
+signal grid_view_toggle(toggle)
+signal snap_to_grid_toggle(toggle)
+
+
+#Colors
+signal active_color_changed(color)
+signal active_gradient_changed(gradient)
+signal active_gradientmap_changed(gradient)
+
+#Camera
+signal reset_zoom
+signal zoom_changed(zoom_multiplier)
+signal focus_camera(focus_position)
+
+#Dialogs
+signal show_about
+
+#History undo redo
+signal commit_history_action(action)
+
+
+#Notifications
+signal help_notification(notification)
+signal new_notification(notification)
