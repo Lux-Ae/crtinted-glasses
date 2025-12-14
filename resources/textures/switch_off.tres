@@ -1,0 +1,13 @@
+[gd_resource type="GradientTexture2D" load_steps=2 format=3 uid="uid://b5ol76fscyeyq"]
+
+[sub_resource type="Gradient" id="Gradient_3fiwk"]
+offsets = PackedFloat32Array(0.670659, 0.856287, 1)
+colors = PackedColorArray(0.665241, 0, 0.168325, 1, 0.0588235, 0.435294, 0, 0, 1, 1, 1, 1)
+
+[resource]
+gradient = SubResource("Gradient_3fiwk")
+width = 16
+height = 16
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true

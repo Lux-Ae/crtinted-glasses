@@ -1,22 +1,26 @@
 extends Control
+class_name ImageViewer
 
 @onready var shaded_image: TextureRect = %ShadedImage
 @onready var original_image: TextureRect = %OriginalImage
 @onready var overlay_image: TextureRect = %OverlayImage
 
-const PLACEHOLDER = preload("res://placeholders/ti-99-4a.png")
 @onready var camera_2d: Camera2D = $Camera2D
+@onready var grid: ScrollContainer = %Grid
 
 var images = []
 var image_cache = []
 var index = 0
 
+enum filters {CRT,GB,DOT,BLOOM,ADJUSTMENTS}
+
 func _ready() -> void:
 	images.append(shaded_image.texture)
 	get_window().files_dropped.connect(on_files_dropped)
 	#get_viewport().render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER #FIXME The root viewport hack breaks this
-
-
+	parse_cli_arguments()
+	#print(InputMap.get_actions())
+	
 
 func _unhandled_input(event: InputEvent) -> void:
 	#if Input.is_key_pressed(KEY_F5):
@@ -32,7 +36,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("Showing Original Image")
 		if shaded_image.visible:
 			Signals.new_notification.emit("Showing CRT Image")
-	
+		Signals.switch_toggle.emit(shaded_image.visible,ImageViewer.filters.CRT) #HACK All this signal will hurt later if adding more filters
+		
 	if Input.is_action_just_pressed("fullscreen_toggle"):
 		resize_window()
 	
@@ -66,6 +71,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("GB Green Overlay ON")
 		else:
 			Signals.new_notification.emit("GB Green Overlay OFF")
+		Signals.switch_toggle.emit(overlay_image.visible,ImageViewer.filters.GB)
+		
 	if overlay_image.visible:
 		if event is InputEventMouseMotion:
 			overlay_image.position = get_global_mouse_position() - get_viewport().size *0.5 *32
@@ -76,8 +83,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("DOT Matrix filter on original image")
 		else:
 			Signals.new_notification.emit("DOT Matrix disabled")
+		Signals.switch_toggle.emit(original_image.use_parent_material,ImageViewer.filters.DOT)
 		
-
+	if Input.is_action_just_pressed("thumbnail_grid"):
+		grid.visible = not grid.visible
+	
+	if Input.is_action_just_pressed("fit_image_vertically"):
+		Signals.fit_vertically.emit(original_image.texture.get_height())
 	
 func save_screenshot():
 	await RenderingServer.frame_post_draw
@@ -96,34 +108,71 @@ func on_files_dropped(files_dropped: PackedStringArray):
 		#images = []
 		#load_all_images_at_once(files_dropped)
 	#if load_on_demand:
-		images = files_dropped
-		index = 0
+		images = files_dropped #/this is all reusable
+		Signals.open_request.emit(images) #TODO
 		#image_cache.clear()
 		#image_cache.resize(images.size())
-		if images.size() == 1:
-			if change_image(images[0],0):
-				use_placeholder_image()
-				Signals.new_notification.emit("Could not open image" + str(images[0]))
-			
-		elif images.size() > 1:
-			if change_image(images[index],index):
-				use_placeholder_image()
-				index += 1
-			while change_image(images[index],index) and index < (images.size() -1):
-				index += 1
-				use_placeholder_image()
-				change_image(images[index],index)
+		load_first_available_image()
+
+
+func parse_cli_arguments():
+	if System.cli_arguments and System.cli_arguments.has("--input"):
+		images.clear()
+		images = System.cli_arguments
+		images.erase("--input")
 		
-		else: #FIXME Never reaches condition
+		if images.size() == 1:
+			#if images[0] == "-":
+				#images = OS.read_string_from_stdin()
+			if images[0] == ".":
+				var path = System.print_working_directory()
+				load_from_folder(path)
+			elif images[0].get_extension():
+				load_first_available_image()
+			elif System.get_absolute_path(images[0]):
+				var path = System.get_absolute_path(images[0])
+				load_from_folder(path)
+		else:
+			images = images.map(System.get_absolute_path)
+			load_first_available_image()
+				
+func load_from_folder(path):
+	var dir_contents = System.list_dir_images(path)
+	images = dir_contents
+	load_first_available_image()
+	#
+
+func load_first_available_image():
+	index = 0
+	if images.is_empty():
+		use_placeholder_image()
+		Signals.new_notification.emit("Could not find supported images")
+		return
+	
+	if images.size() == 1:
+		if change_image(images[0],0):
 			use_placeholder_image()
-			Signals.new_notification.emit("Could not find images")
+			Signals.new_notification.emit("Could not open image" + str(images[0]))
+		
+	elif images.size() > 1:
+		if change_image(images[index],index):
+			use_placeholder_image()
+			index += 1
+		while change_image(images[index],index) and index < (images.size() -1):
+			Signals.new_notification.emit("Could not find supported image files" + str(images[0]))
+			index += 1
+			use_placeholder_image()
+			change_image(images[index],index)
+		#else: #FIXME Never reaches condition
+			#use_placeholder_image()
+			#Signals.new_notification.emit("Could not find images")
 
 func use_placeholder_image():
-	original_image.texture = PLACEHOLDER
-	shaded_image.texture = PLACEHOLDER
-	shaded_image.pivot_offset = PLACEHOLDER.get_size() * 0.5
-	original_image.pivot_offset = PLACEHOLDER.get_size() * 0.5
-	shaded_image.get_material().set_shader_parameter("tex",PLACEHOLDER)
+	original_image.texture = System.PLACEHOLDER
+	shaded_image.texture = System.PLACEHOLDER
+	shaded_image.pivot_offset = System.PLACEHOLDER.get_size() * 0.5
+	original_image.pivot_offset = System.PLACEHOLDER.get_size() * 0.5
+	shaded_image.get_material().set_shader_parameter("tex",System.PLACEHOLDER)
 
 func load_all_images_at_once(path_array):
 	for i in path_array:
@@ -142,11 +191,7 @@ func load_image_on_demand(path,index):
 func change_image(new_image,index):
 	
 	if new_image is Texture2D:
-		Signals.emit_signal("file_opened",new_image.get_meta("path",""))
-		shaded_image.texture = new_image
-		if shaded_image.get_material().get_shader_parameter("tex"):
-			shaded_image.get_material().set_shader_parameter("tex",new_image)
-		original_image.texture = new_image
+		setup_image(new_image)
 
 	if new_image is String:
 		if images[index] == "":
@@ -158,16 +203,10 @@ func change_image(new_image,index):
 		var image = load_image_on_demand(new_image,index)
 		#assert(image, "Could not load file %s" % new_image)
 		if image:
-			var file_number = str(image.get_meta("path","").get_file() + " ( %s / %s )" % [index+1, images.size()])
 			#image_cache.set(index,new_image)
+			var file_number = str(image.get_meta("path","").get_file() + " ( %s / %s )" % [index+1, images.size()])
 			Signals.emit_signal("file_opened",file_number)
-			shaded_image.texture = image
-			if image is Texture2D:
-				shaded_image.pivot_offset = image.get_size() * 0.5
-				original_image.pivot_offset = image.get_size() * 0.5
-			if shaded_image.get_material().get_shader_parameter("tex"):
-				shaded_image.get_material().set_shader_parameter("tex",image)
-			original_image.texture = image
+			setup_image(image)
 		else:
 			Signals.new_notification.emit("Could not load file %s" % new_image)
 			images.set(index,"")
@@ -179,3 +218,32 @@ func search_image_cache(index : int): #TODO
 		return image_cache.get(index)
 	else:
 		print("No Texture cache")
+
+func setup_image(image):
+	#Signals.emit_signal("file_opened",image.get_meta("path",""))
+	shaded_image.texture = image
+	original_image.texture = image
+	if image is Texture2D:
+		shaded_image.pivot_offset = image.get_size() * 0.5
+		original_image.pivot_offset = image.get_size() * 0.5
+	if shaded_image.get_material().get_shader_parameter("tex"):
+		shaded_image.get_material().set_shader_parameter("tex",image)
+
+
+func _on_open_files_files_selected(paths: PackedStringArray) -> void:
+	images = paths
+	load_first_available_image()
+
+
+func _on_open_folder_dir_selected(dir: String) -> void:
+	var dir_contents = System.list_dir_images(dir)
+	images = dir_contents
+	load_first_available_image()
+
+
+func _on_open_folder_confirmed() -> void:
+	pass # Replace with function body.
+
+#func get_shader_params(shader):
+	#print(shader_get_parameter_default())
+	

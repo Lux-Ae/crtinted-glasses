@@ -15,15 +15,18 @@ func _ready() -> void:
 	position += get_viewport().size*0.5
 	Signals.connect("window_resized",center_camera)
 	Signals.connect("zoom_changed",_on_zoom_slider_value_changed)
-
-	
+	Signals.fit_vertically.connect(fit_image_vertically)
+	#print(get_window().get_viewport().get_size().y)
+	#print(get_viewport().get_size().y)
 
 func _process(delta: float) -> void:
+	#print(1/zoom_multiplier)
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("zoom_reset"):
 		reset_zoom()
+		
 	if Input.is_action_just_pressed("center_camera"):
 		center_camera()
 
@@ -67,7 +70,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		#zoom += .1
 		zoom_multiplier += 0.1
 		zoom_multiplier = clamp(zoom_multiplier,0.1,36)
-		zoom = Vector2.ONE * zoom_multiplier
+		zoom = Vector2.ONE * 1/zoom_multiplier
 		Signals.emit_signal("zoom_changed",zoom_multiplier)
 		#position = position.move_toward(get_global_mouse_position(),4) #/Zoom toward this position but its janky
 		#position -= (get_global_mouse_position() - position)*0.01 #/Zoom toward this position but its janky
@@ -98,7 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 func _on_zoom_slider_value_changed(value: float) -> void:
 	zoom_multiplier = value
-	zoom = Vector2.ONE * zoom_multiplier
+	zoom = Vector2.ONE * 1/zoom_multiplier
 
 func center_camera():
 	position = get_viewport().size * 0.5
@@ -107,6 +110,13 @@ func reset_zoom():
 	zoom_multiplier = 1.0
 	zoom = Vector2(1,1)
 
+func fit_image_vertically(image_height):
+	var ratio = float(image_height) / float(get_window().get_viewport().get_size().y)
+	zoom_multiplier = ratio
+	zoom_multiplier = clamp(zoom_multiplier,0.1,36)
+	zoom = Vector2.ONE * 1/zoom_multiplier
+	
+	
 func reset_rotation():
 	rotation = 0
 

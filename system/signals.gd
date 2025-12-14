@@ -4,6 +4,7 @@ extends Node
 signal window_resized
 
 #File
+signal open_request(paths)
 signal new_file
 signal file_opened(path)
 signal file_saved
@@ -24,6 +25,7 @@ signal active_gradientmap_changed(gradient)
 #Camera
 signal reset_zoom
 signal zoom_changed(zoom_multiplier)
+signal fit_vertically(image_height)
 signal focus_camera(focus_position)
 
 #Dialogs
@@ -36,3 +38,4 @@ signal commit_history_action(action)
 #Notifications
 signal help_notification(notification)
 signal new_notification(notification)
+signal switch_toggle(toggle,parameter)

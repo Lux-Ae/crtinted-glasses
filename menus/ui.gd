@@ -1,36 +1,59 @@
 extends CanvasLayer
 
-@onready var about: AcceptDialog = $About
+@onready var about: AcceptDialog = %About
 
 @onready var shaded_image: TextureRect = %ShadedImage
 @onready var original_image: TextureRect = %OriginalImage
 
 
 
-
-@onready var settings: PanelContainer = $Settings
 @onready var vfx: WorldEnvironment = %WorldEnvironment
 
 
-@onready var help: Container = $Help
-@onready var settings_container: PanelContainer = $Settings
+@onready var help: Container = %Help
+@onready var settings: Container = %Settings
 @onready var filename_display: Label = %Filename
 @onready var notifications: Label = %Notifications
+@onready var switch_status: HBoxContainer = %SwitchStatus
+
+
+@onready var open_files: FileDialog = %OpenFiles
+@onready var open_folder: FileDialog = %OpenFolder
+
+
 
 @onready var bloom_button: CheckButton = $Settings/ListAll/WorldEnvironmentSettings/Bloom/BloomCheckButton
 @onready var adjustments_button: CheckButton = $Settings/ListAll/WorldEnvironmentSettings/ColorCorrection/ColorCorrectionCheckButton
 
+func _ready() -> void:
+	set_filetype_filters()
+	
+func set_filetype_filters():
+	var filters = []
+	for i in System.valid_formats:
+		filters.append("*.%s" % i)
+		open_files.filters = filters
 
+
+
+		
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_F1):
 		about.visible = true
 	
+	if Input.is_action_just_pressed("open_file"):
+		open_files.popup_centered()
+		
+	if Input.is_action_just_pressed("open_folder"):
+		open_folder.popup_centered()
+		
 	#if Input.is_key_pressed(KEY_TAB):
 	if Input.is_action_just_pressed("hide_settings"):
 		settings.visible = not settings.visible
 		help.visible = not help.visible
 		filename_display.visible = not filename_display.visible
 		notifications.visible = not notifications.visible
+		switch_status.visible = not switch_status.visible
 
 	if Input.is_action_just_pressed("bloom_toogle"):
 		bloom_button.button_pressed = not bloom_button.button_pressed
@@ -38,14 +61,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("Bloom ON")
 		else:
 			Signals.new_notification.emit("Bloom OFF")
-
+		Signals.switch_toggle.emit(bloom_button.button_pressed,ImageViewer.filters.BLOOM) #HACK
+		
 	if Input.is_action_just_pressed("adjustments_toggle"):
 		adjustments_button.button_pressed = not adjustments_button.button_pressed
 		if adjustments_button.button_pressed:
 			Signals.new_notification.emit("Color Correction and Adjustments ON")
 		else:
 			Signals.new_notification.emit("Color Correction and Adjustments OFF")
-			
+		Signals.switch_toggle.emit(adjustments_button.button_pressed,ImageViewer.filters.ADJUSTMENTS)
 
 func _on_scale_slider_value_changed(value: float) -> void:
 	shaded_image.scale = Vector2.ONE * value
@@ -137,4 +161,4 @@ func _on_saturation_slider_value_changed(value: float) -> void:
 
 
 func _on_theme_button_item_selected(index: int) -> void:
-	settings_container.theme = load(ThemeConfig.THEMES[index])
+	settings.theme = load(ThemeConfig.theme_list[index])

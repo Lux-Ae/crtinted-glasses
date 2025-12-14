@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=7 format=3 uid="uid://bmakr0sl7o5uu"]
 
-[ext_resource type="FontFile" uid="uid://d3pjcxhb5t8ag" path="res://ui/fonts/HomeVideo-BLG6G.ttf" id="1_2oioi"]
+[ext_resource type="FontFile" uid="uid://dpic3yc81u685" path="res://ui/fonts/HomeVideo-BLG6G.ttf" id="1_2oioi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2oioi"]
 bg_color = Color(0.74902, 0.560784, 0, 1)

@@ -1,5 +1,8 @@
 extends Node
 
+var engine_cli_arguments := []
+var cli_arguments := []
+
 var user_cache_dir = OS.get_cache_dir()
 var user_data_dir = ProjectSettings.globalize_path("user://")
 #var user_data_dir = OS.get_user_data_dir()
@@ -7,12 +10,30 @@ var shader_list = []
 
 var root_window
 
+const PLACEHOLDER = preload("res://placeholders/ti-99-4a.png")
+
+
+#Image handling
+var valid_formats =["png","jpeg","jpg","jfif","webp","svg","gif","bmp","tga"]
+
+
 func _ready() -> void:
+	get_cli_arguments()
 	root_window_resize_workaround()
 	list_shaders()
 	var dir = DirAccess.open(user_data_dir)
 	dir.make_dir("screenshots")
-	
+
+func get_cli_arguments():
+	engine_cli_arguments = OS.get_cmdline_args()
+	cli_arguments= OS.get_cmdline_user_args()
+	#if engine_cli_arguments.has("--fullscreen"):
+		#get_window().mode = Window.MODE_FULLSCREEN
+		#
+	#if cli_arguments.has("--input"):
+		#print(cli_arguments)
+	#
+
 func root_window_resize_workaround(): 
 	$"/root".set_script(load("res://system/root_window_workaround.gd"))
 	root_window = get_window()
@@ -52,6 +73,10 @@ func load_text(path):
 	var content = file.get_as_text()
 	return content
 
+#func is_dir(path): #Redundant
+	#var dir :DirAccess
+	#return dir.dir_exists_absolute(path)
+
 func list_dir_contents(path):
 	var dir = DirAccess.open(path)
 	var dir_contents = []
@@ -70,14 +95,30 @@ func list_dir_contents(path):
 	else:
 		print("An error occurred when trying to access the path.")
 
+func list_dir_images(path):
+	var dir = DirAccess.open(path)
+	var dir_contents = []
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != "":
+			if dir.current_is_dir():
+				#print("Found directory: " + file_name)
+				#if recursive: list_dir_images(path) #TODO
+				pass
+			else:
+				#print("Found file: " + file_name)
+				if file_name.get_extension().to_lower() in valid_formats:
+					dir_contents.append(path+"/"+file_name)
+					#print(path+"/"+file_name)
+			file_name = dir.get_next()
+		return dir_contents
+	else:
+		print("An error occurred when trying to access the path.")
 
-
-
-#Image handling
-var valid_formats =["png","jpeg","jpg","webp","svg","gif"]
 
 func load_image(filepath : String):
-	var extension = filepath.get_extension()
+	var extension = filepath.get_extension().to_lower()
 	if extension in valid_formats:
 		var image = Image.load_from_file(filepath)
 		return image
@@ -85,7 +126,7 @@ func load_image(filepath : String):
 		return FAILED
 
 func image_to_texture(filepath :String):
-	var extension = filepath.get_extension()
+	var extension = filepath.get_extension().to_lower()
 	if extension in valid_formats:
 		match extension:
 			"gif":
@@ -201,3 +242,23 @@ func cache_texture(texture,texture_name):
 	var cache_filename = Time.get_date_string_from_system()+Time.get_time_string_from_system()
 	cache_filename = name.validate_filename()
 	ResourceSaver.save(texture,user_cache_dir+"/"+cache_filename+".texturecache",0)
+
+func print_working_directory():
+	var output = []
+	if OS.has_feature("windows"):
+		OS.execute("CMD.exe", ["/C", "echo %cd%"], output)
+		return output[0].strip_escapes()
+	elif OS.has_feature("linux"):
+		var exit_code = OS.execute("realpath", ["."], output)
+		return output[0].strip_escapes()
+
+func get_absolute_path(path :String):  #TODO open forlder cli
+	var output = []
+	#if path.is_relative_path() or path.is_absolute_path():
+	if OS.has_feature("linux"):
+		var exit_code = OS.execute("realpath", [str(path)], output)
+		return output[0].strip_escapes()
+	else:
+		return FAILED
+		
+	
