@@ -17,10 +17,6 @@ bg_color = Color(0.749867, 0.570594, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tjce"]
 bg_color = Color(0.0463517, 0, 0.710196, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trpas"]
 

@@ -6,6 +6,7 @@ var drag_start_position :Vector2 = Vector2.ZERO
 var drag_end_position :Vector2 = Vector2.ZERO
 var center_position :Vector2
 var zoom_multiplier = 2.0
+var zoom_step = 0.25
 var zoom_sensibility = 200
 var rotation_sensibility = 200
 
@@ -14,8 +15,8 @@ var rotation_sensibility = 200
 func _ready() -> void:
 	position += get_viewport().size*0.5
 	Signals.connect("window_resized",center_camera)
-	Signals.connect("zoom_changed",_on_zoom_slider_value_changed)
-	Signals.fit_vertically.connect(fit_image_vertically)
+	#Signals.connect("zoom_changed",_on_zoom_slider_value_changed)
+	Signals.fit_image_to_window.connect(fit_image)
 	#print(get_window().get_viewport().get_size().y)
 	#print(get_viewport().get_size().y)
 
@@ -49,13 +50,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventPanGesture:
 		position += event.delta
 		
-		
-	#if Input.is_action_just_pressed("middleClick"):
-		#start_drag_position = get_position() - 
 	if Input.is_key_pressed(KEY_ALT):
 		if event is InputEventMouseMotion and Input.is_action_pressed("left_click"):
 			rotation -= event.relative.y / rotation_sensibility
 			
+	if Input.is_action_just_pressed("rotate"):
+		rotation -= PI/4
+		
 	if Input.is_action_just_pressed("rotation_reset"):
 		reset_rotation()
 			
@@ -68,10 +69,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		#t.tween_property(self,"zoom",zoom + Vector2.ONE * 0.5,.2)
 		#zoom = clamp(zoom,Vector2(0.1,0.1),Vector2(36,36))
 		#zoom += .1
-		zoom_multiplier += 0.1
-		zoom_multiplier = clamp(zoom_multiplier,0.1,36)
-		zoom = Vector2.ONE * 1/zoom_multiplier
-		Signals.emit_signal("zoom_changed",zoom_multiplier)
+		_zoom_changed(zoom_multiplier + 0.1)
+		#Signals.emit_signal("zoom_changed",zoom_multiplier)
 		#position = position.move_toward(get_global_mouse_position(),4) #/Zoom toward this position but its janky
 		#position -= (get_global_mouse_position() - position)*0.01 #/Zoom toward this position but its janky
 		
@@ -80,42 +79,37 @@ func _unhandled_input(event: InputEvent) -> void:
 		#t.set_trans(Tween.TRANS_EXPO)l
 		#t.tween_property(self,"zoom",zoom - Vector2.ONE * 0.5,.2)
 		#zoom = clamp(zoom,Vector2(0.1,0.1),Vector2(36,36))
-		zoom_multiplier -= 0.1
-		zoom_multiplier = clamp(zoom_multiplier,0.1,36)
-		zoom = Vector2.ONE * 1/zoom_multiplier
-		Signals.emit_signal("zoom_changed",zoom_multiplier)
+		_zoom_changed(zoom_multiplier - 0.1)
 		#position = position.move_toward(get_global_mouse_position(),4) #/Zoom toward this position but its janky
 		
 	
+	
 	if Input.is_action_just_pressed("kp_minus"):
-		zoom_multiplier -= 0.25
-		zoom_multiplier = clamp(zoom_multiplier,0.1,36)
-		zoom = Vector2.ONE * 1/zoom_multiplier
-		Signals.emit_signal("zoom_changed",zoom_multiplier)
+		_zoom_changed(zoom_multiplier - zoom_step)
 	if Input.is_action_just_pressed("kp_plus"):
-		zoom_multiplier += 0.25
-		zoom_multiplier = clamp(zoom_multiplier,0.1,36)
-		zoom = Vector2.ONE * 1/zoom_multiplier
-		Signals.emit_signal("zoom_changed",zoom_multiplier)
+		_zoom_changed(zoom_multiplier + zoom_step)
+
 	
 		
-func _on_zoom_slider_value_changed(value: float) -> void:
+func _zoom_changed(value: float) -> void:
 	zoom_multiplier = value
-	zoom = Vector2.ONE * 1/zoom_multiplier
+	zoom_multiplier = clamp(zoom_multiplier,0.1,36)
+	zoom = Vector2.ONE * zoom_multiplier
 
 func center_camera():
 	position = get_viewport().size * 0.5
 	
 func reset_zoom():
 	zoom_multiplier = 1.0
-	zoom = Vector2(1,1)
+	zoom = Vector2.ONE * zoom_multiplier
 
-func fit_image_vertically(image_height):
-	var ratio = float(image_height) / float(get_window().get_viewport().get_size().y)
-	zoom_multiplier = ratio
-	zoom_multiplier = clamp(zoom_multiplier,0.1,36)
-	zoom = Vector2.ONE * 1/zoom_multiplier
-	
+func fit_image(image_size,axis):
+	if axis <= 1:
+		var ratio =  float(get_window().get_viewport().get_size()[axis]) /float(image_size[axis])
+		_zoom_changed(ratio)
+	else:
+		reset_zoom()
+
 	
 func reset_rotation():
 	rotation = 0

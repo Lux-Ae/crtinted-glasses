@@ -22,8 +22,10 @@ extends CanvasLayer
 
 
 
-@onready var bloom_button: CheckButton = $Settings/ListAll/WorldEnvironmentSettings/Bloom/BloomCheckButton
-@onready var adjustments_button: CheckButton = $Settings/ListAll/WorldEnvironmentSettings/ColorCorrection/ColorCorrectionCheckButton
+@onready var bloom_button: CheckButton = %BloomCheckButton
+@onready var adjustments_button: CheckButton = %ColorCorrectionCheckButton
+@onready var texture_filter_option_button: OptionButton = %TextureFilterOptionButton
+
 
 func _ready() -> void:
 	set_filetype_filters()
@@ -136,7 +138,7 @@ func _on_bg_color_picker_button_color_changed(color: Color) -> void:
 
 
 func _on_texture_filter_option_button_item_selected(index: int) -> void:
-	var filter_button: OptionButton = $Settings/ListAll/ImageProperties/HBoxContainer/TextureFilterOptionButton
+	var filter_button: OptionButton = texture_filter_option_button
 	var filter = filter_button.get_item_id(index)
 	original_image.texture_filter = filter
 	shaded_image.texture_filter = filter

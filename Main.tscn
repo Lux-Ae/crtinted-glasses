@@ -169,45 +169,54 @@ script = ExtResource("11_20pc6")
 [node name="UI" type="CanvasLayer" parent="."]
 script = ExtResource("3_cm0pq")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="UI"]
-unique_name_in_owner = true
-environment = SubResource("Environment_uu6xs")
-
 [node name="Settings" type="PanelContainer" parent="UI"]
 unique_name_in_owner = true
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 271.0
-offset_bottom = 913.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 266.0
+offset_bottom = 928.0
 
-[node name="ListAll" type="VBoxContainer" parent="UI/Settings"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Settings"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Settings/MarginContainer"]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="ListAll" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer"]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="UI/Settings/ListAll"]
+[node name="Title2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 text = "Lux's CRT Image viewer"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="UI/Settings/ListAll"]
+[node name="HSeparator" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="UI/Settings/ListAll"]
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 visible = false
 layout_mode = 2
 text = "Image Properties"
 horizontal_alignment = 1
 
-[node name="ImageProperties" type="VBoxContainer" parent="UI/Settings/ListAll"]
+[node name="ImageProperties" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="Scale" type="VBoxContainer" parent="UI/Settings/ListAll/ImageProperties"]
+[node name="Scale" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/ImageProperties/Scale"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/Scale"]
 layout_mode = 2
 text = "Width "
 
-[node name="ScaleXSlider" type="HSlider" parent="UI/Settings/ListAll/ImageProperties/Scale"]
+[node name="ScaleXSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/Scale"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -217,14 +226,14 @@ step = 0.1
 value = 1.0
 script = ExtResource("7_wkp8b")
 
-[node name="Scale2" type="VBoxContainer" parent="UI/Settings/ListAll/ImageProperties"]
+[node name="Scale2" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/ImageProperties/Scale2"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/Scale2"]
 layout_mode = 2
 text = "Height"
 
-[node name="ScaleYSlider" type="HSlider" parent="UI/Settings/ListAll/ImageProperties/Scale2"]
+[node name="ScaleYSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/Scale2"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -234,52 +243,53 @@ step = 0.1
 value = 1.0
 script = ExtResource("7_wkp8b")
 
-[node name="ScaleFixed" type="HBoxContainer" parent="UI/Settings/ListAll/ImageProperties"]
+[node name="ScaleFixed" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties"]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/ScaleFixed"]
 layout_mode = 2
 text = "Scale"
 
-[node name="Button4" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+[node name="Button4" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/ScaleFixed"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = " 1/10 "
 
-[node name="Button3" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+[node name="Button3" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/ScaleFixed"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1/4"
 
-[node name="Button2" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+[node name="Button2" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/ScaleFixed"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1/2"
 
-[node name="Button5" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+[node name="Button5" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/ScaleFixed"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1"
 
-[node name="Button" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+[node name="Button" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/ScaleFixed"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "x2"
 
-[node name="Button6" type="Button" parent="UI/Settings/ListAll/ImageProperties/ScaleFixed"]
+[node name="Button6" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/ScaleFixed"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = " x4"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Settings/ListAll/ImageProperties"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/ImageProperties/HBoxContainer"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/HBoxContainer"]
 layout_mode = 2
 text = "TextureFilter"
 
-[node name="TextureFilterOptionButton" type="OptionButton" parent="UI/Settings/ListAll/ImageProperties/HBoxContainer"]
+[node name="TextureFilterOptionButton" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/HBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Only affects original image"
@@ -292,86 +302,88 @@ popup/item_0/id = 1
 popup/item_1/text = "LINEAR"
 popup/item_1/id = 4
 
-[node name="HSeparator3" type="HSeparator" parent="UI/Settings/ListAll"]
+[node name="HSeparator3" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="UI/Settings/ListAll"]
+[node name="Label3" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 text = "Adjustments"
 horizontal_alignment = 1
 
-[node name="WorldEnvironmentSettings" type="VBoxContainer" parent="UI/Settings/ListAll"]
+[node name="WorldEnvironmentSettings" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="Background" type="VBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+[node name="Background" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
 visible = false
 layout_mode = 2
 
-[node name="Color" type="HBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background"]
+[node name="Color" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Color"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Background Color"
 
-[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Color"]
+[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 focus_mode = 0
 
-[node name="Label2" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Color"]
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
 layout_mode = 2
 
-[node name="Transparent" type="HBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background"]
+[node name="Transparent" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background"]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Transparent"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Transparent"
 
-[node name="TransparentBG" type="CheckButton" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Transparent"]
+[node name="TransparentBG" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent"]
 layout_mode = 2
 size_flags_horizontal = 8
 focus_mode = 0
 
-[node name="Bloom" type="HBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+[node name="Bloom" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Bloom"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Bloom"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Bloom"
 
-[node name="BloomCheckButton" type="CheckButton" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Bloom"]
+[node name="BloomCheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Bloom"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 focus_mode = 0
 
-[node name="ColorCorrection" type="HBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+[node name="ColorCorrection" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/ColorCorrection"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Color Correction (Warm)"
 
-[node name="ColorCorrectionCheckButton" type="CheckButton" parent="UI/Settings/ListAll/WorldEnvironmentSettings/ColorCorrection"]
+[node name="ColorCorrectionCheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 tooltip_text = "Required for Brightness/ Contrast /Saturation to take effect"
 focus_mode = 0
 
-[node name="Brightness" type="VBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+[node name="Brightness" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Brightness"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness"]
 layout_mode = 2
 text = "Brightness"
 
-[node name="BrightnessSlider" type="HSlider" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Brightness"]
+[node name="BrightnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness"]
 layout_mode = 2
 focus_mode = 0
 max_value = 3.0
@@ -379,14 +391,14 @@ step = 0.01
 value = 1.0
 script = ExtResource("7_wkp8b")
 
-[node name="Contrast" type="VBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+[node name="Contrast" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Contrast"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast"]
 layout_mode = 2
 text = "Contrast"
 
-[node name="ContrastSlider" type="HSlider" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Contrast"]
+[node name="ContrastSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast"]
 layout_mode = 2
 focus_mode = 0
 max_value = 3.0
@@ -394,14 +406,14 @@ step = 0.01
 value = 1.0
 script = ExtResource("7_wkp8b")
 
-[node name="Saturation" type="VBoxContainer" parent="UI/Settings/ListAll/WorldEnvironmentSettings"]
+[node name="Saturation" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Saturation"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation"]
 layout_mode = 2
 text = "Saturation"
 
-[node name="SaturationSlider" type="HSlider" parent="UI/Settings/ListAll/WorldEnvironmentSettings/Saturation"]
+[node name="SaturationSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation"]
 layout_mode = 2
 focus_mode = 0
 max_value = 3.0
@@ -410,28 +422,28 @@ value = 1.15
 script = ExtResource("7_wkp8b")
 default_value = 1.15
 
-[node name="HSeparator2" type="HSeparator" parent="UI/Settings/ListAll"]
+[node name="HSeparator2" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="ShaderList2" type="Label" parent="UI/Settings/ListAll"]
+[node name="ShaderList2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 text = "Shaders"
 horizontal_alignment = 1
 
-[node name="ShaderList" type="OptionButton" parent="UI/Settings/ListAll"]
+[node name="ShaderList" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 focus_mode = 0
 fit_to_longest_item = false
 script = ExtResource("8_03owx")
 
-[node name="DataFolderButton" type="Button" parent="UI/Settings/ListAll"]
+[node name="DataFolderButton" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 tooltip_text = "Add custom 2D shaders  compatible with Godot 4.4
 Custom shaders can't be adjusted"
 text = "Open shader folder"
 script = ExtResource("9_wkp8b")
 
-[node name="ScreenshotFolderButton" type="Button" parent="UI/Settings/ListAll"]
+[node name="ScreenshotFolderButton" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 tooltip_text = "Add custom 2D shaders  compatible with Godot 4.4
 Custom shaders can't be adjusted"
@@ -439,32 +451,36 @@ focus_mode = 0
 text = "Open screenshot folder"
 script = ExtResource("11_c2ibq")
 
-[node name="HSeparator4" type="HSeparator" parent="UI/Settings/ListAll"]
+[node name="HSeparator4" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="ShaderSettings" type="PanelContainer" parent="UI/Settings/ListAll"]
+[node name="ShaderSettings" type="PanelContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings"]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings"]
-layout_mode = 2
-
-[node name="ShaderInfoExample" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="ShaderInfoExample" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 visible = false
 layout_mode = 2
 text = "Title -Author-Source"
 
-[node name="ShaderInfo" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="ShaderInfo" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 layout_mode = 2
-text = "CRT Shader by Harrison Allen "
+tooltip_text = "CRT Shader by Harrison Allen under CC0 License"
+mouse_filter = 1
+text = "Shader Parameters"
+horizontal_alignment = 1
 
-[node name="Parameter" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="Parameter" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter"]
 layout_mode = 2
 text = "Mask Type"
 
-[node name="Option" type="OptionButton" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter"]
+[node name="Option" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -483,14 +499,14 @@ popup/item_4/id = 4
 popup/item_5/text = "Slot Mask"
 popup/item_5/id = 5
 
-[node name="Parameter2" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="Parameter2" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter2"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter2"]
 layout_mode = 2
 text = "Screen Distortion (Curve)"
 
-[node name="LensSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter2"]
+[node name="LensSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter2"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -500,14 +516,14 @@ value = 0.1
 script = ExtResource("7_wkp8b")
 default_value = 0.1
 
-[node name="Parameter3" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="Parameter3" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter3"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter3"]
 layout_mode = 2
 text = "Sharpness"
 
-[node name="SharpnessSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter3"]
+[node name="SharpnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter3"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -518,14 +534,14 @@ value = 0.5
 script = ExtResource("7_wkp8b")
 default_value = 0.5
 
-[node name="Parameter4" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="Parameter4" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter4"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter4"]
 layout_mode = 2
 text = "Color Offset"
 
-[node name="ColorOffsetSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter4"]
+[node name="ColorOffsetSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter4"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -536,15 +552,15 @@ value = 0.4
 script = ExtResource("7_wkp8b")
 default_value = 0.4
 
-[node name="Parameter5" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="Parameter5" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 visible = false
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter5"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter5"]
 layout_mode = 2
 text = "Brightness"
 
-[node name="ShaderBrightnessSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter5"]
+[node name="ShaderBrightnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter5"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -553,16 +569,16 @@ step = 0.01
 value = 1.0
 script = ExtResource("7_wkp8b")
 
-[node name="Parameter6" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="Parameter6" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter6"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter6"]
 layout_mode = 2
 tooltip_text = "This should be the input texture's height divided by width"
 mouse_filter = 1
 text = "Aspect"
 
-[node name="AspectSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter6"]
+[node name="AspectSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter6"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -573,16 +589,16 @@ value = 0.75
 script = ExtResource("7_wkp8b")
 default_value = 0.75
 
-[node name="Parameter7" type="VBoxContainer" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="Parameter7" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter7"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter7"]
 layout_mode = 2
 tooltip_text = "This should be the input texture's height divided by width"
 mouse_filter = 1
 text = "Min Scanline Thickness"
 
-[node name="ScanlineThicknessSlider" type="HSlider" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter7"]
+[node name="ScanlineThicknessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter7"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -593,49 +609,58 @@ value = 0.6
 script = ExtResource("7_wkp8b")
 default_value = 0.6
 
-[node name="SavePreset" type="Button" parent="UI/Settings/ListAll/ShaderSettings/VBoxContainer"]
+[node name="SavePreset" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 visible = false
 layout_mode = 2
 focus_mode = 0
 text = "Save Preset"
 
-[node name="ScreenShaderList" type="Label" parent="UI/Settings/ListAll"]
+[node name="ScreenShaderList" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 visible = false
 layout_mode = 2
 text = "Overlays"
 
-[node name="HSeparator5" type="HSeparator" parent="UI/Settings/ListAll"]
+[node name="HSeparator5" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="Theme" type="VBoxContainer" parent="UI/Settings/ListAll"]
+[node name="Theme" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/Theme"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Theme"]
 layout_mode = 2
 text = "Theme"
+horizontal_alignment = 1
 
-[node name="ThemeButton" type="OptionButton" parent="UI/Settings/ListAll/Theme"]
+[node name="ThemeButton" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Theme"]
 layout_mode = 2
 script = ExtResource("15_3b0ty")
 
-[node name="Background" type="VBoxContainer" parent="UI/Settings/ListAll"]
+[node name="Background" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="Color" type="HBoxContainer" parent="UI/Settings/ListAll/Background"]
+[node name="Color" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Background"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/ListAll/Background/Color"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Background/Color"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Background Color"
 
-[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/ListAll/Background/Color"]
+[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Background/Color"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 focus_mode = 0
 
-[node name="Label2" type="Label" parent="UI/Settings/ListAll/Background/Color"]
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Background/Color"]
 layout_mode = 2
+
+[node name="Spacer" type="Control" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="UI"]
+unique_name_in_owner = true
+environment = SubResource("Environment_uu6xs")
 
 [node name="Help" type="VBoxContainer" parent="UI"]
 unique_name_in_owner = true
@@ -1591,26 +1616,26 @@ layout_mode = 2
 texture = ExtResource("21_devvj")
 stretch_mode = 5
 
-[connection signal="value_changed" from="UI/Settings/ListAll/ImageProperties/Scale/ScaleXSlider" to="UI" method="_on_scale_x_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/ListAll/ImageProperties/Scale2/ScaleYSlider" to="UI" method="_on_scale_y_slider_value_changed"]
-[connection signal="item_selected" from="UI/Settings/ListAll/ImageProperties/HBoxContainer/TextureFilterOptionButton" to="UI" method="_on_texture_filter_option_button_item_selected"]
-[connection signal="color_changed" from="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
-[connection signal="toggled" from="UI/Settings/ListAll/WorldEnvironmentSettings/Background/Transparent/TransparentBG" to="UI" method="_on_transparent_bg_toggled"]
-[connection signal="toggled" from="UI/Settings/ListAll/WorldEnvironmentSettings/Bloom/BloomCheckButton" to="UI" method="_on_bloom_check_button_toggled"]
-[connection signal="toggled" from="UI/Settings/ListAll/WorldEnvironmentSettings/ColorCorrection/ColorCorrectionCheckButton" to="UI" method="_on_color_correction_check_button_toggled"]
-[connection signal="value_changed" from="UI/Settings/ListAll/WorldEnvironmentSettings/Brightness/BrightnessSlider" to="UI" method="_on_brightness_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/ListAll/WorldEnvironmentSettings/Contrast/ContrastSlider" to="UI" method="_on_contrast_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/ListAll/WorldEnvironmentSettings/Saturation/SaturationSlider" to="UI" method="_on_saturation_slider_value_changed"]
-[connection signal="item_selected" from="UI/Settings/ListAll/ShaderList" to="UI" method="_on_shader_list_item_selected"]
-[connection signal="item_selected" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter/Option" to="UI" method="_on_option_item_selected"]
-[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter2/LensSlider" to="UI" method="_on_lens_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter3/SharpnessSlider" to="UI" method="_on_sharpness_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter4/ColorOffsetSlider" to="UI" method="_on_color_offset_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter5/ShaderBrightnessSlider" to="UI" method="_on_shader_brightness_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter6/AspectSlider" to="UI" method="_on_aspect_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/ListAll/ShaderSettings/VBoxContainer/Parameter7/ScanlineThicknessSlider" to="UI" method="_on_scanline_thickness_slider_value_changed"]
-[connection signal="item_selected" from="UI/Settings/ListAll/Theme/ThemeButton" to="UI" method="_on_theme_button_item_selected"]
-[connection signal="color_changed" from="UI/Settings/ListAll/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/Scale/ScaleXSlider" to="UI" method="_on_scale_x_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/Scale2/ScaleYSlider" to="UI" method="_on_scale_y_slider_value_changed"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/HBoxContainer/TextureFilterOptionButton" to="UI" method="_on_texture_filter_option_button_item_selected"]
+[connection signal="color_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
+[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent/TransparentBG" to="UI" method="_on_transparent_bg_toggled"]
+[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Bloom/BloomCheckButton" to="UI" method="_on_bloom_check_button_toggled"]
+[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection/ColorCorrectionCheckButton" to="UI" method="_on_color_correction_check_button_toggled"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness/BrightnessSlider" to="UI" method="_on_brightness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast/ContrastSlider" to="UI" method="_on_contrast_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation/SaturationSlider" to="UI" method="_on_saturation_slider_value_changed"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderList" to="UI" method="_on_shader_list_item_selected"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter/Option" to="UI" method="_on_option_item_selected"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter2/LensSlider" to="UI" method="_on_lens_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter3/SharpnessSlider" to="UI" method="_on_sharpness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter4/ColorOffsetSlider" to="UI" method="_on_color_offset_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter5/ShaderBrightnessSlider" to="UI" method="_on_shader_brightness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter6/AspectSlider" to="UI" method="_on_aspect_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter7/ScanlineThicknessSlider" to="UI" method="_on_scanline_thickness_slider_value_changed"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Theme/ThemeButton" to="UI" method="_on_theme_button_item_selected"]
+[connection signal="color_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
 [connection signal="files_selected" from="UI/Dialogs/OpenFiles" to="." method="_on_open_files_files_selected"]
 [connection signal="confirmed" from="UI/Dialogs/OpenFolder" to="." method="_on_open_folder_confirmed"]
 [connection signal="dir_selected" from="UI/Dialogs/OpenFolder" to="." method="_on_open_folder_dir_selected"]

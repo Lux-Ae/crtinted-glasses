@@ -14,6 +14,9 @@ var index = 0
 
 enum filters {CRT,GB,DOT,BLOOM,ADJUSTMENTS}
 
+enum FIT_WINDOW_TOGGLE {X,Y,RESET}
+var fit_window_current = FIT_WINDOW_TOGGLE.X
+
 func _ready() -> void:
 	images.append(shaded_image.texture)
 	get_window().files_dropped.connect(on_files_dropped)
@@ -88,8 +91,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("thumbnail_grid"):
 		grid.visible = not grid.visible
 	
-	if Input.is_action_just_pressed("fit_image_vertically"):
-		Signals.fit_vertically.emit(original_image.texture.get_height())
+	if Input.is_action_just_pressed("fit_image_toggle"):
+		fit_window_current = posmod(fit_window_current + 1, FIT_WINDOW_TOGGLE.size())
+		print(fit_window_current)
+		Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
+
 	
 func save_screenshot():
 	await RenderingServer.frame_post_draw
