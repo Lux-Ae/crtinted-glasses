@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://8x4t7473uuf5"]
+[gd_scene load_steps=40 format=3 uid="uid://8x4t7473uuf5"]
 
 [ext_resource type="Script" uid="uid://cxrti1w4fryp8" path="res://main.gd" id="1_3dxm6"]
 [ext_resource type="Texture2D" uid="uid://b2o0k1k68agqv" path="res://resources/overlays/lcd_back.webp" id="2_fpfj3"]
@@ -9,6 +9,9 @@
 [ext_resource type="Shader" uid="uid://d38fkkks2gdjq" path="res://resources/overlays/cc0_gameboy_recolor_overlay_by_grau.gdshader" id="4_03owx"]
 [ext_resource type="Shader" uid="uid://bghycf8aa420u" path="res://resources/overlays/cc0-gameboy_matrix.gdshader" id="4_j4qnp"]
 [ext_resource type="Texture2D" uid="uid://dbg21jwaqota2" path="res://ui/icons/app/v3_vhs_halfsize.png" id="5_kjvhd"]
+[ext_resource type="PackedScene" uid="uid://dnhval71xua26" path="res://experimental/ghosting_container.tscn" id="6_hri7i"]
+[ext_resource type="Script" uid="uid://car5uvtgtew4l" path="res://experimental/parallax.gd" id="6_sqvbp"]
+[ext_resource type="Texture2D" uid="uid://cm7g8r6im0w1u" path="res://ui/icons/app/v5vhs.png" id="7_hri7i"]
 [ext_resource type="Script" uid="uid://busg5c3ojxloa" path="res://menus/widgets/reset_slider.gd" id="7_wkp8b"]
 [ext_resource type="Script" uid="uid://6ruyi64tqrkn" path="res://menus/buttons/shader_list.gd" id="8_03owx"]
 [ext_resource type="Texture2D" uid="uid://cmdgi8ivddwlo" path="res://resources/gradients/warm.tres" id="8_j4qnp"]
@@ -19,9 +22,11 @@
 [ext_resource type="Script" uid="uid://df2d654a1nte6" path="res://menus/displays/notifications.gd" id="13_c6i3y"]
 [ext_resource type="Script" uid="uid://bg6q62hgd54n0" path="res://menus/buttons/theme_select_button.gd" id="15_3b0ty"]
 [ext_resource type="StyleBox" uid="uid://f80tjqnqxmus" path="res://ui/styleboxes/label_bg.tres" id="16_kjvhd"]
+[ext_resource type="Script" uid="uid://c65f22uteqpua" path="res://menus/buttons/color_correction_option_button.gd" id="17_w3rk5"]
+[ext_resource type="Script" uid="uid://cglnelekdre8b" path="res://menus/buttons/tone_mapping_option_button.gd" id="18_5mvff"]
+[ext_resource type="Script" uid="uid://mmsgk74no4uy" path="res://menus/displays/help.gd" id="18_hri7i"]
 [ext_resource type="StyleBox" uid="uid://dfnfk0ilksm25" path="res://ui/styleboxes/black_panel.tres" id="19_2gh4u"]
 [ext_resource type="Script" uid="uid://dk7bimbqepqh8" path="res://menus/displays/thumbnail_grid.gd" id="19_5tuhn"]
-[ext_resource type="Texture2D" uid="uid://c8epeu780cvt8" path="res://placeholders/ti-99-4a.png" id="21_devvj"]
 [ext_resource type="Script" uid="uid://wey7q71dfcsh" path="res://menus/displays/switch_status.gd" id="21_mxvw5"]
 [ext_resource type="Texture2D" uid="uid://b5ol76fscyeyq" path="res://resources/textures/switch_off.tres" id="23_hhcpw"]
 [ext_resource type="Texture2D" uid="uid://b6awlfpfkiwnx" path="res://resources/textures/switch_on.tres" id="24_mxvw5"]
@@ -80,6 +85,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 metadata/_snap_enabled = true
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sqvbp"]
+
 [sub_resource type="Environment" id="Environment_uu6xs"]
 glow_levels/1 = 1.6
 glow_intensity = 0.62
@@ -121,6 +128,49 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("5_kjvhd")
 
+[node name="Parallax" type="Node2D" parent="."]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("6_sqvbp")
+
+[node name="ParallaxLayer" type="Parallax2D" parent="Parallax"]
+scale = Vector2(0.8, 0.8)
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(512, 512)
+repeat_times = 32
+
+[node name="Sprite" type="Sprite2D" parent="Parallax/ParallaxLayer"]
+position = Vector2(655, 301)
+texture = ExtResource("7_hri7i")
+
+[node name="ParallaxLayer2" type="Parallax2D" parent="Parallax"]
+repeat_size = Vector2(512, 768)
+repeat_times = 16
+
+[node name="V5Vhs" type="Sprite2D" parent="Parallax/ParallaxLayer2"]
+position = Vector2(655, 301)
+texture = ExtResource("7_hri7i")
+
+[node name="ParallaxLayer3" type="Parallax2D" parent="Parallax"]
+scale = Vector2(1.2, 1.2)
+scroll_scale = Vector2(1.2, 1.2)
+repeat_size = Vector2(512, 512)
+repeat_times = 8
+
+[node name="V5Vhs" type="Sprite2D" parent="Parallax/ParallaxLayer3"]
+position = Vector2(655, 301)
+texture = ExtResource("7_hri7i")
+
+[node name="ParallaxLayer4" type="Parallax2D" parent="Parallax"]
+scale = Vector2(1.4, 1.4)
+scroll_scale = Vector2(1.4, 1.4)
+repeat_size = Vector2(512, 512)
+repeat_times = 8
+
+[node name="V5Vhs" type="Sprite2D" parent="Parallax/ParallaxLayer4"]
+position = Vector2(655, 301)
+texture = ExtResource("7_hri7i")
+
 [node name="OriginalImage" type="TextureRect" parent="."]
 unique_name_in_owner = true
 visible = false
@@ -153,7 +203,14 @@ scale = Vector2(32, 32)
 texture = SubResource("GradientTexture2D_wkp8b")
 expand_mode = 1
 
+[node name="GhostingContainer" parent="." instance=ExtResource("6_hri7i")]
+unique_name_in_owner = true
+visible = false
+top_level = true
+layout_mode = 1
+
 [node name="Camera2D" type="Camera2D" parent="."]
+top_level = true
 ignore_rotation = false
 zoom = Vector2(2, 2)
 script = ExtResource("3_fos0i")
@@ -167,13 +224,14 @@ texture_scale = 2.0
 script = ExtResource("11_20pc6")
 
 [node name="UI" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
 script = ExtResource("3_cm0pq")
 
 [node name="Settings" type="PanelContainer" parent="UI"]
 unique_name_in_owner = true
 offset_left = 4.0
 offset_top = 4.0
-offset_right = 266.0
+offset_right = 214.0
 offset_bottom = 928.0
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/Settings"]
@@ -186,6 +244,7 @@ theme_override_constants/margin_bottom = 8
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/Settings/MarginContainer"]
 layout_mode = 2
 follow_focus = true
+draw_focus_border = true
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
@@ -196,6 +255,28 @@ layout_mode = 2
 layout_mode = 2
 text = "Lux's CRT Image viewer"
 horizontal_alignment = 1
+
+[node name="Open" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+layout_mode = 2
+
+[node name="Files" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Open"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Open File"
+
+[node name="Folder" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Open"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Open Folder"
+
+[node name="ScreenshotFolderButton" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+layout_mode = 2
+tooltip_text = "Saved captures from CRTinted Glasses go here"
+focus_mode = 0
+text = "Open screenshot folder"
+script = ExtResource("11_c2ibq")
 
 [node name="HSeparator" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
@@ -305,126 +386,6 @@ popup/item_1/id = 4
 [node name="HSeparator3" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
-layout_mode = 2
-text = "Adjustments"
-horizontal_alignment = 1
-
-[node name="WorldEnvironmentSettings" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
-layout_mode = 2
-
-[node name="Background" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
-visible = false
-layout_mode = 2
-
-[node name="Color" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Background Color"
-
-[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-focus_mode = 0
-
-[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
-layout_mode = 2
-
-[node name="Transparent" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background"]
-visible = false
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Transparent"
-
-[node name="TransparentBG" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent"]
-layout_mode = 2
-size_flags_horizontal = 8
-focus_mode = 0
-
-[node name="Bloom" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Bloom"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Bloom"
-
-[node name="BloomCheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Bloom"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 8
-focus_mode = 0
-
-[node name="ColorCorrection" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Color Correction (Warm)"
-
-[node name="ColorCorrectionCheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 8
-tooltip_text = "Required for Brightness/ Contrast /Saturation to take effect"
-focus_mode = 0
-
-[node name="Brightness" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness"]
-layout_mode = 2
-text = "Brightness"
-
-[node name="BrightnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness"]
-layout_mode = 2
-focus_mode = 0
-max_value = 3.0
-step = 0.01
-value = 1.0
-script = ExtResource("7_wkp8b")
-
-[node name="Contrast" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast"]
-layout_mode = 2
-text = "Contrast"
-
-[node name="ContrastSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast"]
-layout_mode = 2
-focus_mode = 0
-max_value = 3.0
-step = 0.01
-value = 1.0
-script = ExtResource("7_wkp8b")
-
-[node name="Saturation" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation"]
-layout_mode = 2
-text = "Saturation"
-
-[node name="SaturationSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation"]
-layout_mode = 2
-focus_mode = 0
-max_value = 3.0
-step = 0.01
-value = 1.15
-script = ExtResource("7_wkp8b")
-default_value = 1.15
-
-[node name="HSeparator2" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
-layout_mode = 2
-
 [node name="ShaderList2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 text = "Shaders"
@@ -440,16 +401,9 @@ script = ExtResource("8_03owx")
 layout_mode = 2
 tooltip_text = "Add custom 2D shaders  compatible with Godot 4.4
 Custom shaders can't be adjusted"
+focus_mode = 0
 text = "Open shader folder"
 script = ExtResource("9_wkp8b")
-
-[node name="ScreenshotFolderButton" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
-layout_mode = 2
-tooltip_text = "Add custom 2D shaders  compatible with Godot 4.4
-Custom shaders can't be adjusted"
-focus_mode = 0
-text = "Open screenshot folder"
-script = ExtResource("11_c2ibq")
 
 [node name="HSeparator4" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
@@ -470,6 +424,7 @@ text = "Title -Author-Source"
 layout_mode = 2
 tooltip_text = "CRT Shader by Harrison Allen under CC0 License"
 mouse_filter = 1
+mouse_default_cursor_shape = 6
 text = "Shader Parameters"
 horizontal_alignment = 1
 
@@ -545,15 +500,14 @@ text = "Color Offset"
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
-min_value = -0.8
-max_value = 0.8
+min_value = -1.0
+max_value = 1.0
 step = 0.01
 value = 0.4
 script = ExtResource("7_wkp8b")
 default_value = 0.4
 
 [node name="Parameter5" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
-visible = false
 layout_mode = 2
 
 [node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter5"]
@@ -564,7 +518,7 @@ text = "Brightness"
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
-max_value = 1.0
+max_value = 2.0
 step = 0.01
 value = 1.0
 script = ExtResource("7_wkp8b")
@@ -574,7 +528,7 @@ layout_mode = 2
 
 [node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter6"]
 layout_mode = 2
-tooltip_text = "This should be the input texture's height divided by width"
+tooltip_text = "Not sure but it's an option"
 mouse_filter = 1
 text = "Aspect"
 
@@ -594,7 +548,7 @@ layout_mode = 2
 
 [node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter7"]
 layout_mode = 2
-tooltip_text = "This should be the input texture's height divided by width"
+tooltip_text = "Move to the right when you have oval shaped artifacts"
 mouse_filter = 1
 text = "Min Scanline Thickness"
 
@@ -609,11 +563,198 @@ value = 0.6
 script = ExtResource("7_wkp8b")
 default_value = 0.6
 
+[node name="Parameter8" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter8"]
+layout_mode = 2
+tooltip_text = "Please don't"
+mouse_filter = 1
+text = "Screen Wobble"
+
+[node name="WobbleSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter8"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+max_value = 1.0
+step = 0.01
+script = ExtResource("7_wkp8b")
+default_value = 0.0
+
 [node name="SavePreset" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer"]
 visible = false
 layout_mode = 2
 focus_mode = 0
 text = "Save Preset"
+
+[node name="HSeparator2" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+layout_mode = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 6
+text = "Postprocesing Effects"
+horizontal_alignment = 1
+
+[node name="WorldEnvironmentSettings" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+layout_mode = 2
+
+[node name="Background" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
+visible = false
+layout_mode = 2
+
+[node name="Color" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Background Color"
+
+[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color"]
+layout_mode = 2
+
+[node name="Transparent" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Transparent"
+
+[node name="TransparentBG" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent"]
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+
+[node name="BloomSettings" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Bloom" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/BloomSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/BloomSettings/Bloom"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bloom"
+
+[node name="BloomCheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/BloomSettings/Bloom"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+
+[node name="Spacer" type="Control" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/BloomSettings/Bloom"]
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+
+[node name="BloomIntensitySlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/BloomSettings"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+min_value = 0.1
+max_value = 1.0
+step = 0.01
+value = 0.62
+script = ExtResource("7_wkp8b")
+default_value = 0.62
+
+[node name="ColorCorrection2" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="ColorCorrection" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2/ColorCorrection"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Color Correction"
+
+[node name="ColorCorrectionCheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2/ColorCorrection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+tooltip_text = "Required for Brightness/ Contrast /Saturation to take effect"
+focus_mode = 0
+
+[node name="ColorCorrectionOptionButton" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("17_w3rk5")
+
+[node name="Tonemap" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2"]
+layout_mode = 2
+text = "Tone Mapper"
+
+[node name="ToneMappingOptionButton" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 5
+popup/item_0/text = "Default (Linear)"
+popup/item_0/id = 0
+popup/item_1/text = "Reinhardt"
+popup/item_1/id = 1
+popup/item_2/text = "Filmic"
+popup/item_2/id = 2
+popup/item_3/text = "ACES"
+popup/item_3/id = 3
+popup/item_4/text = "AgX"
+popup/item_4/id = 4
+script = ExtResource("18_5mvff")
+
+[node name="Brightness" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness"]
+layout_mode = 2
+text = "Brightness"
+
+[node name="BrightnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness"]
+layout_mode = 2
+focus_mode = 0
+max_value = 3.0
+step = 0.01
+value = 1.0
+script = ExtResource("7_wkp8b")
+
+[node name="Contrast" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast"]
+layout_mode = 2
+text = "Contrast"
+
+[node name="ContrastSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast"]
+layout_mode = 2
+focus_mode = 0
+max_value = 3.0
+step = 0.01
+value = 1.0
+script = ExtResource("7_wkp8b")
+
+[node name="Saturation" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation"]
+layout_mode = 2
+text = "Saturation"
+
+[node name="SaturationSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation"]
+layout_mode = 2
+focus_mode = 0
+max_value = 3.0
+step = 0.01
+value = 1.15
+script = ExtResource("7_wkp8b")
+default_value = 1.15
 
 [node name="ScreenShaderList" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 visible = false
@@ -621,6 +762,83 @@ layout_mode = 2
 text = "Overlays"
 
 [node name="HSeparator5" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+layout_mode = 2
+
+[node name="Ghosting" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Warning can make sudden flashing screens and other trippy effects"
+mouse_filter = 1
+mouse_default_cursor_shape = 6
+text = "Ghosting !!!"
+
+[node name="GhostingToggleButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Press F5 if you are lost, Dont move camera or zoom when enabled, can cause sudden flashes if used with bloom, handle with care "
+
+[node name="Persistence" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/Persistence"]
+layout_mode = 2
+text = "Frame Persistence (Freeze)"
+
+[node name="GhostingPersistenceSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/Persistence"]
+layout_mode = 2
+focus_mode = 0
+max_value = 1.0
+step = 0.01
+value = 0.3
+script = ExtResource("7_wkp8b")
+default_value = 0.3
+
+[node name="FadeTime" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/FadeTime"]
+layout_mode = 2
+tooltip_text = "Try to keep it low"
+mouse_filter = 1
+text = "Fade time (Darken)"
+
+[node name="GhostingFadeOutSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/FadeTime"]
+layout_mode = 2
+focus_mode = 0
+min_value = 0.05
+max_value = 0.8
+step = 0.01
+value = 0.16
+script = ExtResource("7_wkp8b")
+default_value = 0.16
+
+[node name="FrameSkip" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting"]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/FrameSkip"]
+layout_mode = 2
+text = "DANGEROUS STROBO LIGHTS IF MISHANDLED, require both of the above parameters higher when frame skiping"
+
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/FrameSkip"]
+layout_mode = 2
+text = "Frame Skip"
+
+[node name="FrameSkipSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/FrameSkip"]
+layout_mode = 2
+focus_mode = 0
+max_value = 30.0
+script = ExtResource("7_wkp8b")
+default_value = 0.0
+
+[node name="HSeparator6" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
 
 [node name="Theme" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
@@ -632,7 +850,9 @@ text = "Theme"
 horizontal_alignment = 1
 
 [node name="ThemeButton" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Theme"]
+unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
 script = ExtResource("15_3b0ty")
 
 [node name="Background" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
@@ -647,14 +867,16 @@ size_flags_horizontal = 3
 text = "Background Color"
 
 [node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Background/Color"]
-custom_minimum_size = Vector2(24, 24)
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sqvbp")
 
 [node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/Background/Color"]
 layout_mode = 2
 
-[node name="Spacer" type="Control" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+[node name="Spacer2" type="Control" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 
@@ -662,16 +884,148 @@ layout_mode = 2
 unique_name_in_owner = true
 environment = SubResource("Environment_uu6xs")
 
-[node name="Help" type="VBoxContainer" parent="UI"]
+[node name="ParallaxSettings" type="PanelContainer" parent="UI"]
 unique_name_in_owner = true
-anchors_preset = 1
+visible = false
+anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -303.0
-offset_bottom = 50.0
+anchor_bottom = 1.0
+offset_left = -241.0
 grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/ParallaxSettings"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/ParallaxSettings/MarginContainer"]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List"]
+layout_mode = 2
+text = "Parallax Settings WIP"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Anchor Layer"
+
+[node name="SpinBox" type="SpinBox" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+max_value = 32.0
+value = 4.0
+alignment = 1
+
+[node name="AllLayers" type="VBoxContainer" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/AllLayers"]
+layout_mode = 2
+text = "Number of Layers"
+
+[node name="HSlider" type="HSlider" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/AllLayers"]
+layout_mode = 2
+focus_mode = 0
+min_value = 1.0
+max_value = 32.0
+value = 8.0
+script = ExtResource("7_wkp8b")
+default_value = 8.0
+
+[node name="Separation" type="VBoxContainer" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Separation"]
+layout_mode = 2
+text = "Scale between Layers "
+
+[node name="OptionButton" type="OptionButton" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Separation"]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "LINEAR"
+popup/item_0/id = 0
+popup/item_1/text = "CUADRATIC"
+popup/item_1/id = 1
+
+[node name="HSlider" type="HSlider" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Separation"]
+layout_mode = 2
+focus_mode = 0
+min_value = 0.1
+max_value = 10.0
+step = 0.1
+value = 0.1
+script = ExtResource("7_wkp8b")
+default_value = 0.2
+
+[node name="HSeparator2" type="HSeparator" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List"]
+layout_mode = 2
+
+[node name="Layer" type="VBoxContainer" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List"]
+layout_mode = 2
+
+[node name="Repeat" type="VBoxContainer" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Layer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Layer/Repeat"]
+layout_mode = 2
+text = "Repeat"
+
+[node name="Axis" type="HBoxContainer" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Layer/Repeat"]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Layer/Repeat/Axis"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Horizontal"
+alignment = 1
+
+[node name="CheckBox2" type="CheckBox" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Layer/Repeat/Axis"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vertical"
+alignment = 1
+
+[node name="HSlider" type="HSlider" parent="UI/ParallaxSettings/MarginContainer/ScrollContainer/List/Layer/Repeat"]
+layout_mode = 2
+focus_mode = 0
+min_value = 2.0
+max_value = 48.0
+value = 32.0
+script = ExtResource("7_wkp8b")
+default_value = 0.2
+
+[node name="Help" type="VBoxContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -151.5
+offset_right = 151.5
+offset_bottom = 50.0
+grow_horizontal = 2
 mouse_filter = 2
 alignment = 2
+script = ExtResource("18_hri7i")
 
 [node name="Label" type="Label" parent="UI/Help"]
 layout_mode = 2
@@ -680,6 +1034,10 @@ text = "F1 = Show help"
 [node name="Label2" type="Label" parent="UI/Help"]
 layout_mode = 2
 text = "Drag and drop images into this window"
+
+[node name="Label3" type="Label" parent="UI/Help"]
+layout_mode = 2
+text = "Emergency Reset = F5"
 
 [node name="Filename" type="Label" parent="UI"]
 unique_name_in_owner = true
@@ -801,6 +1159,56 @@ texture = ExtResource("23_hhcpw")
 script = ExtResource("21_mxvw5")
 parameter = 4
 
+[node name="Status6" type="TextureRect" parent="UI/SwitchStatus"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("23_hhcpw")
+script = ExtResource("21_mxvw5")
+parameter = 5
+
+[node name="Status6" type="TextureRect" parent="UI/SwitchStatus/Status6"]
+show_behind_parent = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 20.0
+offset_bottom = 12.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("23_hhcpw")
+script = ExtResource("21_mxvw5")
+parameter = 5
+
+[node name="Status6" type="TextureRect" parent="UI/SwitchStatus/Status6/Status6"]
+show_behind_parent = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 20.0
+offset_bottom = 12.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("23_hhcpw")
+script = ExtResource("21_mxvw5")
+parameter = 5
+
+[node name="Status7" type="TextureRect" parent="UI/SwitchStatus"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("23_hhcpw")
+script = ExtResource("21_mxvw5")
+parameter = 6
+
 [node name="ImageGrid" type="CanvasLayer" parent="."]
 layer = 2
 
@@ -824,808 +1232,11 @@ size_flags_vertical = 6
 alignment = 1
 script = ExtResource("19_5tuhn")
 
-[node name="TextureRect" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect2" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect3" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect4" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect5" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect6" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect7" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect8" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect9" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect10" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect11" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect12" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect13" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect14" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect15" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect16" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect17" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect18" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect19" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect20" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect21" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect22" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect23" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect24" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect25" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect26" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect27" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect28" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect29" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect30" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect31" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect32" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect33" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect34" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect35" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect36" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect37" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect38" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect39" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect40" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect41" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect42" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect43" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect44" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect45" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect46" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect47" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect48" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect49" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect50" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect51" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect52" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect53" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect54" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect55" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect56" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect57" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect58" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect59" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect60" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect61" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect62" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect63" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect64" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect65" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect66" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect67" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect68" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect69" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect70" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect71" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect72" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect73" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect74" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect75" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect76" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect77" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect78" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect79" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect80" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect81" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect82" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect83" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect84" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect85" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect86" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect87" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect88" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect89" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect90" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect91" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect92" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect93" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect94" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect95" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect96" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(1, 0.054902, 1, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect97" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect98" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect99" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect100" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect101" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect102" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect103" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect104" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect105" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect106" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect107" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect108" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0.9034, 0.514098, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect109" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect110" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect111" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect112" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect113" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect114" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect115" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect116" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect117" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect118" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect119" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
-[node name="TextureRect120" type="TextureRect" parent="ImageGrid/Grid/ThumbnailGrid"]
-self_modulate = Color(0, 0.513726, 0, 1)
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-texture = ExtResource("21_devvj")
-stretch_mode = 5
-
+[connection signal="pressed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Open/Files" to="UI" method="_on_files_pressed"]
+[connection signal="pressed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Open/Folder" to="UI" method="_on_folder_pressed"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/Scale/ScaleXSlider" to="UI" method="_on_scale_x_slider_value_changed"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/Scale2/ScaleYSlider" to="UI" method="_on_scale_y_slider_value_changed"]
 [connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ImageProperties/HBoxContainer/TextureFilterOptionButton" to="UI" method="_on_texture_filter_option_button_item_selected"]
-[connection signal="color_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
-[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent/TransparentBG" to="UI" method="_on_transparent_bg_toggled"]
-[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Bloom/BloomCheckButton" to="UI" method="_on_bloom_check_button_toggled"]
-[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection/ColorCorrectionCheckButton" to="UI" method="_on_color_correction_check_button_toggled"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness/BrightnessSlider" to="UI" method="_on_brightness_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast/ContrastSlider" to="UI" method="_on_contrast_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation/SaturationSlider" to="UI" method="_on_saturation_slider_value_changed"]
 [connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderList" to="UI" method="_on_shader_list_item_selected"]
 [connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter/Option" to="UI" method="_on_option_item_selected"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter2/LensSlider" to="UI" method="_on_lens_slider_value_changed"]
@@ -1634,6 +1245,21 @@ stretch_mode = 5
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter5/ShaderBrightnessSlider" to="UI" method="_on_shader_brightness_slider_value_changed"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter6/AspectSlider" to="UI" method="_on_aspect_slider_value_changed"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter7/ScanlineThicknessSlider" to="UI" method="_on_scanline_thickness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/ShaderSettings/VBoxContainer/Parameter8/WobbleSlider" to="UI" method="_on_wobble_slider_value_changed"]
+[connection signal="color_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
+[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Background/Transparent/TransparentBG" to="UI" method="_on_transparent_bg_toggled"]
+[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/BloomSettings/Bloom/BloomCheckButton" to="UI" method="_on_bloom_check_button_toggled"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/BloomSettings/BloomIntensitySlider" to="UI" method="_on_bloom_intensity_slider_value_changed"]
+[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2/ColorCorrection/ColorCorrectionCheckButton" to="UI" method="_on_color_correction_check_button_toggled"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2/ColorCorrectionOptionButton" to="UI" method="_on_color_correction_option_button_item_selected"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/ColorCorrection2/ToneMappingOptionButton" to="UI" method="_on_tone_mapping_option_button_item_selected"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Brightness/BrightnessSlider" to="UI" method="_on_brightness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Contrast/ContrastSlider" to="UI" method="_on_contrast_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/WorldEnvironmentSettings/Saturation/SaturationSlider" to="UI" method="_on_saturation_slider_value_changed"]
+[connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/HBoxContainer/GhostingToggleButton" to="UI" method="_on_ghosting_toggle_button_toggled"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/Persistence/GhostingPersistenceSlider" to="UI" method="_on_ghosting_persistence_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/FadeTime/GhostingFadeOutSlider" to="UI" method="_on_ghosting_fade_out_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Ghosting/FrameSkip/FrameSkipSlider" to="UI" method="_on_frame_skip_slider_value_changed"]
 [connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Theme/ThemeButton" to="UI" method="_on_theme_button_item_selected"]
 [connection signal="color_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListAll/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
 [connection signal="files_selected" from="UI/Dialogs/OpenFiles" to="." method="_on_open_files_files_selected"]

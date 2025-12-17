@@ -9,6 +9,11 @@ signal new_file
 signal file_opened(path)
 signal file_saved
 
+#Navigation
+signal index_changed(index)
+
+#Shaders
+signal shader_changed(shader)
 
 
 #Overlays
@@ -34,6 +39,9 @@ signal show_about
 #History undo redo
 signal commit_history_action(action)
 
+#Theme
+signal theme_changed(theme)
+signal bg_color_changed(color)
 
 #Notifications
 signal help_notification(notification)

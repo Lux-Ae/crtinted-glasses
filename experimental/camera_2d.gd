@@ -7,9 +7,9 @@ var drag_end_position :Vector2 = Vector2.ZERO
 var center_position :Vector2
 var zoom_multiplier = 2.0
 var zoom_step = 0.25
+var zoom_scroll_step = 0.1
 var zoom_sensibility = 200
 var rotation_sensibility = 200
-
 
 
 func _ready() -> void:
@@ -30,7 +30,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	if Input.is_action_just_pressed("center_camera"):
 		center_camera()
-
+	
+	if Input.is_action_just_pressed("position_reset"):
+		center_camera()
+		
 #func _input(event: InputEvent) -> void:
 
 	#if event is InputEventScreenDrag and event.pressed:# and event.is_action_pressed("middleClick"):
@@ -38,9 +41,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		#Input.set_default_cursor_shape(Input.CURSOR_DRAG)
 	#else:
 		#Input.set_default_cursor_shape(Input.CURSOR_DRAG)
+	
+	if Input.is_key_pressed(KEY_F5):
+		reset_zoom()
+		reset_rotation()
+		center_camera()
 		
-		
+	
 	if not Input.is_key_pressed(KEY_ALT):
+
 		if Input.is_action_just_pressed("pan_camera"):
 			drag_start_position = get_global_mouse_position()
 		if Input.is_action_pressed("pan_camera"):
@@ -63,23 +72,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMagnifyGesture:
 		zoom = Vector2.ONE * event.factor *4
 		
-	if Input.is_action_just_pressed("zoom_in"):
+	if Input.is_action_just_pressed("zoom_in") and not Input.is_key_pressed(KEY_CTRL):
 		#var t = create_tween()
 		#t.set_trans(Tween.TRANS_EXPO)
 		#t.tween_property(self,"zoom",zoom + Vector2.ONE * 0.5,.2)
 		#zoom = clamp(zoom,Vector2(0.1,0.1),Vector2(36,36))
 		#zoom += .1
-		_zoom_changed(zoom_multiplier + 0.1)
+		_zoom_changed(zoom_multiplier + zoom_scroll_step)
 		#Signals.emit_signal("zoom_changed",zoom_multiplier)
 		#position = position.move_toward(get_global_mouse_position(),4) #/Zoom toward this position but its janky
 		#position -= (get_global_mouse_position() - position)*0.01 #/Zoom toward this position but its janky
 		
-	if Input.is_action_just_pressed("zoom_out"):
+	if Input.is_action_just_pressed("zoom_out") and not Input.is_key_pressed(KEY_CTRL):
 		#var t = create_tween()
 		#t.set_trans(Tween.TRANS_EXPO)l
 		#t.tween_property(self,"zoom",zoom - Vector2.ONE * 0.5,.2)
 		#zoom = clamp(zoom,Vector2(0.1,0.1),Vector2(36,36))
-		_zoom_changed(zoom_multiplier - 0.1)
+		_zoom_changed(zoom_multiplier - zoom_scroll_step)
 		#position = position.move_toward(get_global_mouse_position(),4) #/Zoom toward this position but its janky
 		
 	
@@ -89,6 +98,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("kp_plus"):
 		_zoom_changed(zoom_multiplier + zoom_step)
 
+	#if event is InputEventMouseMotion and Input.is_action_pressed("pan_camera"):
+		#wrap_mouse_borders(event) #FIXME Move mouse while grabing, but drag object still follows the warp
 	
 		
 func _zoom_changed(value: float) -> void:
@@ -123,3 +134,15 @@ func reset_rotation():
 func canvas_resized(new_canvas_size :Vector2):
 	canvas_size = new_canvas_size
 	position =  canvas_size * 0.5
+
+	
+func wrap_mouse_borders(event):
+	var window_size = get_window().size
+	for axis in [0,1]:
+		var wrap_position :Vector2 = event.position
+		if event.position[axis] < 0:
+			wrap_position[axis] = window_size[axis]
+			DisplayServer.warp_mouse(wrap_position)
+		elif event.position[axis] > window_size[axis]:
+			wrap_position[axis] = 0
+			DisplayServer.warp_mouse(wrap_position)

@@ -5,19 +5,30 @@ class_name ImageViewer
 @onready var original_image: TextureRect = %OriginalImage
 @onready var overlay_image: TextureRect = %OverlayImage
 
-@onready var camera_2d: Camera2D = $Camera2D
 @onready var grid: ScrollContainer = %Grid
+@onready var parallax: Node2D = %Parallax
+@onready var ghosting_container: SubViewportContainer = %GhostingContainer
+
+@onready var camera_2d: Camera2D = $Camera2D
 
 var images = []
 var image_cache = []
 var index = 0
 
-enum filters {CRT,GB,DOT,BLOOM,ADJUSTMENTS}
+enum filters {
+	CRT,GB,DOT,BLOOM,
+	ADJUSTMENTS,
+	PARALLAX,
+	GHOSTING
+	}
 
 enum FIT_WINDOW_TOGGLE {X,Y,RESET}
 var fit_window_current = FIT_WINDOW_TOGGLE.X
 
+var drag_sensibility = 1
+
 func _ready() -> void:
+	pivot_offset = get_window().size * 0.5
 	images.append(shaded_image.texture)
 	get_window().files_dropped.connect(on_files_dropped)
 	#get_viewport().render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER #FIXME The root viewport hack breaks this
@@ -47,6 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("prev_image"):
 		index -= 1
 		index = wrap(index,0,images.size())
+		Signals.index_changed.emit(index)
 		while change_image(images[index],index):
 			index -= 1
 			index = wrap(index,0,images.size())
@@ -56,6 +68,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("next_image"):
 		index += 1
 		index = wrap(index,0,images.size())
+		Signals.index_changed.emit(index)
 		while change_image(images[index],index):
 			index += 1
 			index = wrap(index,0,images.size())
@@ -90,12 +103,43 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	if Input.is_action_just_pressed("thumbnail_grid"):
 		grid.visible = not grid.visible
+		Signals.new_notification.emit("DOT Matrix filter on original image")
+		
+	if Input.is_action_just_pressed("parallax_toggle"):
+		parallax.visible = not parallax.visible
+		if parallax.visible:
+			Signals.new_notification.emit("Showing images as Parallax layers")
+		else:
+			Signals.new_notification.emit("Parallax OFF")
+		Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX)
+		
+
 	
 	if Input.is_action_just_pressed("fit_image_toggle"):
 		fit_window_current = posmod(fit_window_current + 1, FIT_WINDOW_TOGGLE.size())
-		print(fit_window_current)
+		print("Fit image %s" % FIT_WINDOW_TOGGLE.keys()[fit_window_current])
 		Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
 
+
+	if Input.is_action_pressed("left_click"):
+		if event is InputEventMouseMotion:
+			position.y += event.relative.y * drag_sensibility
+			position.x += event.relative.x * drag_sensibility
+			
+	if Input.is_action_pressed("position_reset"):
+		position = Vector2.ZERO
+	if Input.is_action_pressed("scale_reset"):
+		scale = Vector2.ONE
+		
+	if Input.is_key_pressed(KEY_F5):
+		position = Vector2.ZERO
+		scale = Vector2.ONE
+	
+	if ghosting_container.visible:
+		if Input.is_action_just_pressed("scale_up"):
+			scale += Vector2(0.1,0.1) 
+		if Input.is_action_just_pressed("scale_down"):
+			scale -= Vector2(0.1,0.1) 
 	
 func save_screenshot():
 	await RenderingServer.frame_post_draw
@@ -107,6 +151,7 @@ func resize_window():
 			get_window().mode = Window.MODE_WINDOWED
 		else:
 			get_window().mode = Window.MODE_FULLSCREEN
+			
 			
 func on_files_dropped(files_dropped: PackedStringArray):
 	#print("/f/iles dropped")
@@ -145,6 +190,7 @@ func parse_cli_arguments():
 func load_from_folder(path):
 	var dir_contents = System.list_dir_images(path)
 	images = dir_contents
+	Signals.open_request.emit(images)
 	load_first_available_image()
 	#
 
@@ -239,12 +285,14 @@ func setup_image(image):
 func _on_open_files_files_selected(paths: PackedStringArray) -> void:
 	images = paths
 	load_first_available_image()
+	Signals.open_request.emit(images)
 
 
 func _on_open_folder_dir_selected(dir: String) -> void:
 	var dir_contents = System.list_dir_images(dir)
 	images = dir_contents
 	load_first_available_image()
+	Signals.open_request.emit(images)
 
 
 func _on_open_folder_confirmed() -> void:
@@ -253,3 +301,27 @@ func _on_open_folder_confirmed() -> void:
 #func get_shader_params(shader):
 	#print(shader_get_parameter_default())
 	
+#@onready var ghosting_image: TextureRect = %Ghosting
+
+
+func _process(delta: float) -> void:
+	if ghosting_container.visible:
+		ghosting_container.update_ghosting()
+	#ghosting_effect_b()
+
+#func ghosting_effect_a():
+	#await RenderingServer.frame_post_draw
+	#ghosting_image.texture = get_viewport().get_texture()
+	#ghosting_image.modulate.a = 0.8
+	#await RenderingServer.frame_post_draw
+	#ghosting_image.modulate.a = 0.5
+	#await RenderingServer.frame_post_draw
+	#ghosting_image.modulate.a = 0.0
+
+
+#func ghosting_effect_b():
+	#await RenderingServer.frame_post_draw
+	#ghosting_image.texture = get_viewport().get_texture()
+	#ghosting_image.modulate.a = 0.5
+	#await RenderingServer.frame_post_draw
+	#ghosting_image.modulate.a = 0.0

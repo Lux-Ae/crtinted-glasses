@@ -27,6 +27,9 @@ corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+shadow_color = Color(0.6, 0.6, 1, 0.501961)
+shadow_size = 2
+shadow_offset = Vector2(2, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koilf"]
 bg_color = Color(0.58281, 0.514906, 1, 1)
@@ -74,6 +77,9 @@ bg_color = Color(0.525335, 0.50497, 0.999994, 1)
 default_font = ExtResource("1_cbju8")
 default_font_size = 20
 Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0.658824, 0.34902, 1, 1)
+Button/colors/font_hover_pressed_color = Color(0.419608, 0.6, 1, 1)
+Button/colors/font_pressed_color = Color(0.419608, 0.6, 1, 1)
 Button/styles/hover = SubResource("StyleBoxTexture_u1xhf")
 Button/styles/normal = SubResource("StyleBoxFlat_l84ts")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_koilf")

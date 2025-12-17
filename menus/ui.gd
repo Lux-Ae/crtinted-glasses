@@ -15,20 +15,37 @@ extends CanvasLayer
 @onready var filename_display: Label = %Filename
 @onready var notifications: Label = %Notifications
 @onready var switch_status: HBoxContainer = %SwitchStatus
+@onready var parallax_settings: PanelContainer = %ParallaxSettings
+@onready var ghosting_container: SubViewportContainer = %GhostingContainer
 
 
 @onready var open_files: FileDialog = %OpenFiles
 @onready var open_folder: FileDialog = %OpenFolder
 
 
+@onready var ghosting_toggle_button: CheckButton = %GhostingToggleButton
 
 @onready var bloom_button: CheckButton = %BloomCheckButton
 @onready var adjustments_button: CheckButton = %ColorCorrectionCheckButton
 @onready var texture_filter_option_button: OptionButton = %TextureFilterOptionButton
 
 
+@onready var camera: Camera2D = $"../Camera2D"
+#--Theme--
+@onready var theme_button: OptionButton = %ThemeButton
+@onready var bg_color_button: ColorPickerButton = %BGColorPickerButton
+@onready var theme_group = [settings,help,parallax_settings]
+@onready var hide_group = [settings,help,filename_display,notifications,switch_status] #parallax_settings not ready yet
+
 func _ready() -> void:
 	set_filetype_filters()
+	set_theme()
+
+func set_theme():
+	_on_bg_color_picker_button_color_changed(ThemeConfig.bg_color)
+	for i in theme_group:
+		i.theme = load(ThemeConfig.theme_list[ThemeConfig.current_theme])
+	ThemeConfig.save_theme_settings()
 	
 func set_filetype_filters():
 	var filters = []
@@ -51,11 +68,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	#if Input.is_key_pressed(KEY_TAB):
 	if Input.is_action_just_pressed("hide_settings"):
-		settings.visible = not settings.visible
-		help.visible = not help.visible
-		filename_display.visible = not filename_display.visible
-		notifications.visible = not notifications.visible
-		switch_status.visible = not switch_status.visible
+		for i in hide_group:
+			i.visible = not i.visible
 
 	if Input.is_action_just_pressed("bloom_toogle"):
 		bloom_button.button_pressed = not bloom_button.button_pressed
@@ -72,6 +86,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			Signals.new_notification.emit("Color Correction and Adjustments OFF")
 		Signals.switch_toggle.emit(adjustments_button.button_pressed,ImageViewer.filters.ADJUSTMENTS)
+
+	if Input.is_action_just_pressed("ghosting_toggle"):
+		ghosting_container.visible = not ghosting_container.visible
+		ghosting_setup()
+		
+func ghosting_setup():
+		ghosting_toggle_button.button_pressed = ghosting_container.visible
+		if ghosting_container.visible:
+			camera.reset_zoom()
+			Signals.new_notification.emit("Ghosting/Burn-in ON")
+		else:
+			Signals.new_notification.emit("Ghosting/Burn-in OFF")
+		Signals.switch_toggle.emit(ghosting_container.visible,ImageViewer.filters.GHOSTING)
+		
 
 func _on_scale_slider_value_changed(value: float) -> void:
 	shaded_image.scale = Vector2.ONE * value
@@ -97,6 +125,7 @@ func _on_shader_list_item_selected(index: int) -> void:
 	#print(System.shader_list[index])
 	var shader = ResourceLoader.load(System.shader_list[index])
 	shaded_image.get_material().set_shader(shader)
+	Signals.shader_changed.emit(shader)
 
 
 #shaded_image.get_material().set_shader_parameter("tex",new_image)
@@ -163,4 +192,47 @@ func _on_saturation_slider_value_changed(value: float) -> void:
 
 
 func _on_theme_button_item_selected(index: int) -> void:
-	settings.theme = load(ThemeConfig.theme_list[index])
+	ThemeConfig.current_theme = index
+	set_theme()
+
+
+func _on_ghosting_persistence_slider_value_changed(value: float) -> void:
+	ghosting_container.ghosting_persistence = value
+
+
+func _on_ghosting_fade_out_slider_value_changed(value: float) -> void:
+	ghosting_container.fade_time = value
+
+
+func _on_ghosting_toggle_button_toggled(toggled_on: bool) -> void:
+	ghosting_container.visible = toggled_on
+	ghosting_setup()
+
+
+
+
+func _on_files_pressed() -> void:
+	open_files.popup_centered()
+func _on_folder_pressed() -> void:
+	open_folder.popup_centered()
+	pass # Replace with function body.
+
+
+func _on_color_correction_option_button_item_selected(index: int) -> void:
+	vfx.environment.adjustment_color_correction = load(System.gradient_list[index])
+
+
+func _on_wobble_slider_value_changed(value: float) -> void:
+	shaded_image.get_material().set_shader_parameter("wobble_strength",value)
+
+
+func _on_tone_mapping_option_button_item_selected(index: int) -> void:
+	vfx.environment.tonemap_mode = index
+
+
+func _on_bloom_intensity_slider_value_changed(value: float) -> void:
+	vfx.environment.glow_intensity = value
+
+
+func _on_frame_skip_slider_value_changed(value: float) -> void:
+	ghosting_container.frame_skip = value

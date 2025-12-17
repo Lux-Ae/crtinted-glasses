@@ -43,13 +43,13 @@ uniform float sharpness : hint_range(0.05, 1.0) = 0.6666666666666666666666666667
 /**
 	Use to offset color channels from each other.
 	*/
-uniform float color_offset : hint_range(-0.8, 0.8) = 0.0;
+uniform float color_offset : hint_range(-1.0, 1.0) = 0.0;
 
 /**
 	Reduce to perserve scanlines and phosphor details in highlights at the cost
 	of overall brightness
 	*/
-uniform float brightness : hint_range(0, 1) = 1.0;
+uniform float brightness : hint_range(0, 2.0) = 1.0;
 
 /**
 	This should be the input texture's height divided by width

@@ -99,12 +99,37 @@ text = "4 or B = Bloom toggle for both images"
 layout_mode = 2
 text = "5 = Enable Color Correction and adjustments for both images"
 
+[node name="Label39" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "6 or P = WORK IN PROGRESS Show Images as parallax layers starting from current image and onwards"
+
+[node name="Label40" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "7 or Y = Enable Ghosting (Intended for Game boy but freely usable), 
+     Activating Postprocess effects (Bloom / Color Adjustment) resets the effect and conflicts with those"
+
 [node name="HSeparator" type="HSeparator" parent="ScrollContainer/Help"]
 layout_mode = 2
 
 [node name="Label24" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
 text = "NAVIGATION"
+
+[node name="Label37" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Left Click Drag = Move images /  Parallax without moving the camera (Required for Parallax and Ghosting)"
+
+[node name="Label38" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Alt + G = Reset Image and Parallax position without moving the camera"
+
+[node name="Label42" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Ctrl + MouseWheel = Increase/Decrease image size while using Ghosting effect"
+
+[node name="Label41" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Alt + S = Reset Image Scale while using Ghosting effect"
 
 [node name="Label5" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -113,6 +138,10 @@ text = "S  or H = Show/Hide settings and UI"
 [node name="Label28" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
 text = "F = Fullscreen toggle"
+
+[node name="Label36" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "T = Toggle image to fit width, height or original size (zoom x1)"
 
 [node name="Label4" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -124,7 +153,8 @@ text = "Z / X  | Left  / Right | , / . = Previous/next image"
 
 [node name="Label2" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "Alt + Left Click = Rotate
+text = "R = Rotate 45 degrees Clockwise
+Alt + Left Click = Rotate with mouse
 Alt + R = Reset Rotation"
 
 [node name="Label6" type="Label" parent="ScrollContainer/Help"]
@@ -134,7 +164,7 @@ MiddleClick + Mouse = Pan camera"
 
 [node name="Label14" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "Mouse Wheell  = Zoom"
+text = "Mouse Wheell  = Zoom, zoom far enough and you break free all illusions"
 
 [node name="Label9" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -154,7 +184,7 @@ text = "F1 = Show this window"
 
 [node name="Label10" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "F5 = Reset all sliders"
+text = "F5 = Reset sliders, recenter  positions, keeps images and filters"
 
 [node name="Label7" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -167,3 +197,6 @@ text = "F12 = Save screenshot to app folder"
 [node name="Label11" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
 text = "Q = Quit"
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/Help"]
+layout_mode = 2

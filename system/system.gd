@@ -7,7 +7,7 @@ var user_cache_dir = OS.get_cache_dir()
 var user_data_dir = ProjectSettings.globalize_path("user://")
 #var user_data_dir = OS.get_user_data_dir()
 var shader_list = []
-
+var gradient_list = []
 var root_window
 
 const PLACEHOLDER = preload("res://placeholders/ti-99-4a.png")
@@ -18,9 +18,11 @@ var valid_formats =["png","jpeg","jpg","jfif","webp","svg","gif","bmp","tga"]
 
 
 func _ready() -> void:
+	PLACEHOLDER.set_meta("path","Error: Could not load image")
 	get_cli_arguments()
 	root_window_resize_workaround()
 	list_shaders()
+	list_gradients()
 	var dir = DirAccess.open(user_data_dir)
 	dir.make_dir("screenshots")
 
@@ -49,8 +51,19 @@ func list_shaders():
 	for i in shader_dir_list:
 		if i.get_extension() == "gdshader":
 			shader_list.append(i)
-			
 
+func list_gradients():
+	var default_gradient = "res://resources/gradients/warm.tres"
+	gradient_list.append(default_gradient)
+	var dir = DirAccess.open(user_data_dir)
+	dir.make_dir("gradients")
+	var gradient_dir_list = list_dir_contents("res://resources/gradients")
+	var external_gradients = list_dir_contents(user_data_dir+"/"+"gradients")
+	gradient_dir_list.append_array(external_gradients)
+	for i in gradient_dir_list:
+		if i.get_extension() == "tres":
+			gradient_list.append(i)
+	
 func open_file(file):
 	var license = Engine.get_copyright_info()
 	var output = FileAccess.open("user://GodotEngineComponents.txt", FileAccess.WRITE)
@@ -134,7 +147,9 @@ func image_to_texture(filepath :String):
 				print("Finished gif conversion")
 				if texture:
 					texture.set_meta("path",filepath)
-				return texture
+					return texture
+				else:
+					return PLACEHOLDER
 			"svg":
 				var image = Image.load_from_file(filepath)
 				if image:
@@ -142,15 +157,64 @@ func image_to_texture(filepath :String):
 					var texture = ImageTexture.create_from_image(image)
 					if texture:
 						texture.set_meta("path",filepath)
-					return texture
+						return texture
+				else:
+					return PLACEHOLDER
 			_:
 				var image = Image.load_from_file(filepath)
 				if image:
 					var texture = ImageTexture.create_from_image(image)
 					if texture:
 						texture.set_meta("path",filepath)
-					return texture
-				
+						return texture
+				#else:
+					#var texture = load_image_incorrect_extension_fallback(filepath)
+
+
+func load_image_incorrect_extension_fallback(filepath): #TODO Brute forced, check first bytes to determine format instead
+	var image_data = FileAccess.open(filepath,FileAccess.READ)
+	var buffer = image_data.get_buffer(image_data.get_length())
+	printt("image_data",image_data.get_length())
+	var image = Image.new()
+	var texture
+	print("Trying to open as jpg")
+	image.load_jpg_from_buffer(buffer)
+	texture = ImageTexture.create_from_image(image)
+	if texture:
+		texture.set_meta("path",filepath)
+		return texture
+	#if not texture:
+		#printt(filepath.get_file(),"Image can't be opened as jpeg")
+	print("Trying to open as png")
+	image.load_png_from_buffer(buffer)
+	texture = ImageTexture.create_from_image(image)
+	if texture:
+		texture.set_meta("path",filepath)
+		return texture
+	#if not texture:
+		#printt(filepath.get_file(),"Image can't be opened as png")
+	print("Trying to open as webp")
+	image.load_webp_from_buffer(buffer)
+	texture = ImageTexture.create_from_image(image)
+	#if not texture:
+		#printt(filepath.get_file(),"Image can't be opened as png")
+	if texture:
+		texture.set_meta("path",filepath)
+		return texture
+
+
+	#var status = FAILED
+	#while status != OK:
+		#status = image.load_jpg_from_buffer(buffer)
+		#status = image.load_png_from_buffer(buffer)
+		#status = image.load_webp_from_buffer(buffer)
+		#status = image.load_bmp_from_buffer(buffer)
+		#status = image.load_tga_from_buffer(buffer)
+		#status = image.load_svg_from_buffer(buffer)
+		#status = image.load_ktx_from_buffer(buffer)
+		#return FAILED
+
+
 func get_image_pixels(image :Image):
 	var pixels : = []
 	var skip_step = 1 % 1

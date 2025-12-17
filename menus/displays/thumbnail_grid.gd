@@ -2,7 +2,9 @@ extends FlowContainer
 
 var thumbnail_size = Vector2.ONE * 512
 var scroll_bar_width = 32
-var images_per_row = 3
+var images_per_row = 2
+
+var visibility_timer #TODO dont remove images immediately but also don't keep them always
 
 var animate : Tween
 
@@ -12,7 +14,7 @@ var animate : Tween
 func _ready() -> void:
 	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)
 	Signals.connect("open_request",_populate_grid)
-	#create_cursor_highlight() #FIXME Can't get parent onreaddy yet, cursor anim dizziness, leave it to highlight each node
+	#create_cursor_highlight() #FIXME Can't get parent onready yet, cursor anim dizziness, leave it to highlight each node
 
 func _input(event):
 	if Input.is_action_just_pressed("increase_thumbnail_size"):
@@ -69,6 +71,7 @@ func _populate_grid(images):
 		#visibility_detector.screen_entered.connect(func():image.visible = true)
 		#visibility_detector.screen_exited.connect(func():image.visible = false; print("/h/idden"))
 		visibility_detector.screen_entered.connect(load_thumbnail.bind(image,i))
+		visibility_detector.screen_exited.connect(func():image.texture_normal = System.PLACEHOLDER)
 		#visibility_detector.screen_entered.connect(func():image.texture_normal = System.generate_thumbnail(System.load_image(i)))
 		#
 		image.add_child(visibility_detector)
