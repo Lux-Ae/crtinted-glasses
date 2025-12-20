@@ -16,7 +16,7 @@ func _ready() -> void:
 	Signals.connect("open_request",_populate_grid)
 	#create_cursor_highlight() #FIXME Can't get parent onready yet, cursor anim dizziness, leave it to highlight each node
 
-func _input(event):
+func _gui_input(event):
 	if Input.is_action_just_pressed("increase_thumbnail_size"):
 		images_per_row -= 1
 		images_per_row = max(1,images_per_row)
@@ -25,6 +25,8 @@ func _input(event):
 		images_per_row += 1
 		images_per_row = min(32,images_per_row)
 		update_thumbnails()
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		get_parent().hide()
 
 func update_thumbnails():
 	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)

@@ -31,7 +31,7 @@ uniform int mask_type : hint_enum(
 	"Slot Mask:5",
 	"Null:0") = 1;
 
-uniform float curve : hint_range(0, 1) = 0.5;
+uniform float curve : hint_range(0, 1) = 0.05;
 
 /**
 	Controlls how sharp the image is. Low values are fun with dithering, but a

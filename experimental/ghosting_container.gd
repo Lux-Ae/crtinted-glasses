@@ -16,7 +16,7 @@ var frame_skip = 2
 #Ghost peristence 0.2 fade 0.4 is very dark and slow
 
 func update_ghosting():
-	for i in FRAME_LAG:
+	for i in FRAME_LAG: #FIXME Should be after last texture created to be effective
 		await RenderingServer.frame_post_draw
 	
 	if frame_skip:
@@ -35,6 +35,7 @@ func create_ghost_frame():
 		var img = TextureRect.new()
 		img.set_anchors_preset(Control.PRESET_FULL_RECT)
 		img.texture = get_viewport().get_texture()
+		#img.texture = ImageTexture.create_from_image(DisplayServer.screen_get_image(0)) #TEST Ghosting with screen capture
 		#alpha = trail persistance
 		img.modulate.a = ghosting_persistence 
 		viewport.add_child(img)

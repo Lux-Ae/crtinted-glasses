@@ -25,7 +25,11 @@ enum filters {
 enum FIT_WINDOW_TOGGLE {X,Y,RESET}
 var fit_window_current = FIT_WINDOW_TOGGLE.X
 
+var capture_desktop := false
+
 var drag_sensibility = 1
+
+var jump_size = 10
 
 func _ready() -> void:
 	pivot_offset = get_window().size * 0.5
@@ -33,6 +37,7 @@ func _ready() -> void:
 	get_window().files_dropped.connect(on_files_dropped)
 	#get_viewport().render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER #FIXME The root viewport hack breaks this
 	parse_cli_arguments()
+	
 	#print(InputMap.get_actions())
 	
 
@@ -55,25 +60,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("fullscreen_toggle"):
 		resize_window()
 	
+	#var jump_direction = Input.get_axis("next_image","prev_image")
 	if Input.is_action_just_pressed("prev_image"):
-		index -= 1
-		index = wrap(index,0,images.size())
-		Signals.index_changed.emit(index)
-		while change_image(images[index],index):
-			index -= 1
-			index = wrap(index,0,images.size())
-			change_image(images[index],index)
-		#Signals.emit_signal("file_opened",images[index])
+		if Input.is_key_pressed(KEY_SHIFT):
+			navigate_image_index(-jump_size)
+		else:
+			navigate_image_index(-1)
 		
 	if Input.is_action_just_pressed("next_image"):
-		index += 1
-		index = wrap(index,0,images.size())
-		Signals.index_changed.emit(index)
-		while change_image(images[index],index):
-			index += 1
-			index = wrap(index,0,images.size())
-			change_image(images[index],index)
-		#Signals.emit_signal("file_opened",images[index].name)
+		if Input.is_key_pressed(KEY_SHIFT):
+			navigate_image_index(jump_size)
+		else:
+			navigate_image_index(1)
 		
 	if event is InputEventMouseButton and event.button_index == 1 and event.double_click:
 		resize_window()
@@ -103,7 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	if Input.is_action_just_pressed("thumbnail_grid"):
 		grid.visible = not grid.visible
-		Signals.new_notification.emit("DOT Matrix filter on original image")
+		Signals.new_notification.emit("Hide Thumbnail grid")
 		
 	if Input.is_action_just_pressed("parallax_toggle"):
 		parallax.visible = not parallax.visible
@@ -126,6 +124,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			position.y += event.relative.y * drag_sensibility
 			position.x += event.relative.x * drag_sensibility
 			
+	if Input.is_action_just_pressed("center_camera"):
+		position = Vector2.ZERO
 	if Input.is_action_pressed("position_reset"):
 		position = Vector2.ZERO
 	if Input.is_action_pressed("scale_reset"):
@@ -140,6 +140,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			scale += Vector2(0.1,0.1) 
 		if Input.is_action_just_pressed("scale_down"):
 			scale -= Vector2(0.1,0.1) 
+	
+	if Input.is_action_just_pressed("capture_desktop_toggle"):
+		capture_desktop = not capture_desktop
+		
 	
 func save_screenshot():
 	await RenderingServer.frame_post_draw
@@ -236,6 +240,7 @@ func load_all_images_at_once(path_array):
 
 func load_image_on_demand(path,index):
 	var image = System.image_to_texture(path)
+	printt("Opening",path,index,images.size())
 	if image:
 		return image
 
@@ -308,6 +313,10 @@ func _process(delta: float) -> void:
 	if ghosting_container.visible:
 		ghosting_container.update_ghosting()
 	#ghosting_effect_b()
+	if capture_desktop:
+		var desktop_texture = ImageTexture.create_from_image(DisplayServer.screen_get_image(System.capture_screen_selection))
+		images = desktop_texture
+		setup_image(desktop_texture)
 
 #func ghosting_effect_a():
 	#await RenderingServer.frame_post_draw
@@ -325,3 +334,14 @@ func _process(delta: float) -> void:
 	#ghosting_image.modulate.a = 0.5
 	#await RenderingServer.frame_post_draw
 	#ghosting_image.modulate.a = 0.0
+
+func navigate_image_index(jump_to = 1):
+	if images:
+		index = index + jump_to
+		index = wrap(index,0,images.size())
+		Signals.index_changed.emit(index)
+		while change_image(images[index],index):
+			index = index + (1 * jump_to.sign)
+			index = wrap(index,0,images.size())
+			change_image(images[index],index)
+		#Signals.emit_signal("file_opened",images[index].name)

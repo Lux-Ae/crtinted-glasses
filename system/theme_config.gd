@@ -5,7 +5,7 @@ extends Node
 const highlight_color :Color = Color.ORANGE
 #var highlight_color :Color = Color.ORANGE
 
-var themes_folder = "res://ui/themes"
+var themes_folder = ProjectSettings.globalize_path("res://ui/themes")
 var theme_list := []
 
 var current_theme = 0

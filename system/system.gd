@@ -5,6 +5,7 @@ var cli_arguments := []
 
 var user_cache_dir = OS.get_cache_dir()
 var user_data_dir = ProjectSettings.globalize_path("user://")
+
 #var user_data_dir = OS.get_user_data_dir()
 var shader_list = []
 var gradient_list = []
@@ -16,6 +17,9 @@ const PLACEHOLDER = preload("res://placeholders/ti-99-4a.png")
 #Image handling
 var valid_formats =["png","jpeg","jpg","jfif","webp","svg","gif","bmp","tga"]
 
+#Screen capture
+var capture_screen_selection = 0
+var available_capture_screens
 
 func _ready() -> void:
 	PLACEHOLDER.set_meta("path","Error: Could not load image")
@@ -25,6 +29,7 @@ func _ready() -> void:
 	list_gradients()
 	var dir = DirAccess.open(user_data_dir)
 	dir.make_dir("screenshots")
+	screen_capture_setup()
 
 func get_cli_arguments():
 	engine_cli_arguments = OS.get_cmdline_args()
@@ -57,7 +62,7 @@ func list_gradients():
 	gradient_list.append(default_gradient)
 	var dir = DirAccess.open(user_data_dir)
 	dir.make_dir("gradients")
-	var gradient_dir_list = list_dir_contents("res://resources/gradients")
+	var gradient_dir_list = list_dir_contents(ProjectSettings.globalize_path("res://resources/gradients"))
 	var external_gradients = list_dir_contents(user_data_dir+"/"+"gradients")
 	gradient_dir_list.append_array(external_gradients)
 	for i in gradient_dir_list:
@@ -279,7 +284,6 @@ func get_clipboard_contents():
 	elif str(clipboard_contents).is_absolute_path():
 		print(clipboard_contents)
 		var texture = image_to_texture(clipboard_contents)
-		#var texture = ImageTexture.create_from_image(clipboard_contents)
 		return texture
 	else:
 		return clipboard_contents
@@ -326,3 +330,9 @@ func get_absolute_path(path :String):  #TODO open forlder cli
 		return FAILED
 		
 	
+func screen_capture_setup():
+	available_capture_screens = DisplayServer.get_screen_count()
+	printt("Available screens", available_capture_screens)
+	for i in available_capture_screens:
+		printt("Current Screen ID: ", DisplayServer.window_get_current_screen())
+		

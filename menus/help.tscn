@@ -149,7 +149,8 @@ text = "C or Numpad \".\" = Center Image"
 
 [node name="Label26" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "Z / X  | Left  / Right | , / . = Previous/next image"
+text = "Z / X  | Left  / Right | , / . | Mouse Side Buttons = Previous/next image
+Shift + Previous/Next = Jump 10 images"
 
 [node name="Label2" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
