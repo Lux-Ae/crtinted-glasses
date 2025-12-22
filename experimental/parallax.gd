@@ -15,6 +15,8 @@ const CRT_CUSTOM = preload("res://resources/shaders/cc0_crt_luminance_custom.gds
 var current_shader = CRT_CUSTOM
 @onready var shaded_image: TextureRect = %ShadedImage
 
+
+
 func _ready() -> void:
 	center_position()
 	Signals.open_request.connect(load_images)
@@ -65,7 +67,7 @@ func setup(): #TODO it loads everything again, try to do less with the image arr
 	for i in min(max_parallax_images,images.size()):
 		parallax_images.append(images[(posmod(i + index, images.size()))])
 	
-	var scale
+	
 	for i in parallax_images.size(): #WARNING Don't mess index and size indexes (i+1)
 		var parallax_layer = Parallax2D.new()
 		var sprite = Sprite2D.new()

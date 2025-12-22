@@ -18,6 +18,7 @@ const PLACEHOLDER = preload("res://placeholders/ti-99-4a.png")
 var valid_formats =["png","jpeg","jpg","jfif","webp","svg","gif","bmp","tga"]
 
 #Screen capture
+var capture_desktop := false
 var capture_screen_selection = 0
 var available_capture_screens
 
@@ -62,10 +63,10 @@ func list_gradients():
 	gradient_list.append(default_gradient)
 	var dir = DirAccess.open(user_data_dir)
 	dir.make_dir("gradients")
-	var gradient_dir_list = list_dir_contents(ProjectSettings.globalize_path("res://resources/gradients"))
+	var built_in_gradients = list_dir_contents("res://resources/gradients")
 	var external_gradients = list_dir_contents(user_data_dir+"/"+"gradients")
-	gradient_dir_list.append_array(external_gradients)
-	for i in gradient_dir_list:
+	built_in_gradients.append_array(external_gradients)
+	for i in built_in_gradients:
 		if i.get_extension() == "tres":
 			gradient_list.append(i)
 	
@@ -333,6 +334,6 @@ func get_absolute_path(path :String):  #TODO open forlder cli
 func screen_capture_setup():
 	available_capture_screens = DisplayServer.get_screen_count()
 	printt("Available screens", available_capture_screens)
-	for i in available_capture_screens:
-		printt("Current Screen ID: ", DisplayServer.window_get_current_screen())
+	#for i in available_capture_screens:
+	printt("Current Screen ID: ", DisplayServer.window_get_current_screen())
 		

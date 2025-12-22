@@ -15,7 +15,7 @@ extends CanvasLayer
 @onready var filename_display: Label = %Filename
 @onready var notifications: Label = %Notifications
 @onready var switch_status: HBoxContainer = %SwitchStatus
-@onready var parallax_settings: PanelContainer = %ParallaxSettings
+@onready var parallax_settings: Container = %ParallaxSettings
 @onready var ghosting_container: SubViewportContainer = %GhostingContainer
 
 
@@ -37,6 +37,12 @@ extends CanvasLayer
 @onready var theme_group = [settings,help,parallax_settings]
 @onready var hide_group = [settings,help,filename_display,notifications,switch_status] #parallax_settings not ready yet
 
+#Minimap
+@onready var minimap: SubViewportContainer = %Minimap
+@onready var minimap_camera_border: ReferenceRect = %MinimapCameraBorder
+@onready var minimap_preview: TextureRect = %Preview
+
+
 func _ready() -> void:
 	set_filetype_filters()
 	set_theme()
@@ -54,7 +60,9 @@ func set_filetype_filters():
 		open_files.filters = filters
 
 
-
+func _process(delta: float) -> void:
+	minimap_camera_border.position = camera.position /20 #FIXME Needs to be dynamic
+	minimap_preview.position = get_parent().position /20
 		
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_F1):
@@ -236,3 +244,15 @@ func _on_bloom_intensity_slider_value_changed(value: float) -> void:
 
 func _on_frame_skip_slider_value_changed(value: float) -> void:
 	ghosting_container.frame_skip = value
+
+
+func _on_frame_delay_slider_value_changed(value: float) -> void:
+	ghosting_container.frame_delay = value
+	pass
+
+
+func _on_mirroring_check_button_toggled(toggled_on: bool) -> void:
+	System.capture_desktop = toggled_on
+
+func _on_screens_available_value_changed(value: float) -> void:
+	System.capture_screen_selection = value

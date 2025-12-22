@@ -8,6 +8,7 @@ signal open_request(paths)
 signal new_file
 signal file_opened(path)
 signal file_saved
+signal displaying_new_image(texture)
 
 #Navigation
 signal index_changed(index)

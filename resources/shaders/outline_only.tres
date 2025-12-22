@@ -1,0 +1,45 @@
+[gd_resource type="Shader" format=3 uid="uid://c7p6ip5vk45wn"]
+
+[resource]
+code = "[gd_resource type=\"VisualShader\" load_steps=3 format=3 uid=\"uid://dxrwh4j5nnxat\"]
+
+[sub_resource type=\"VisualShaderNodeVectorOp\" id=\"VisualShaderNodeVectorOp_u5xji\"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(0.5, 0.5, 0.5)]
+operator = 7
+
+[sub_resource type=\"VisualShaderNodeTexture\" id=\"VisualShaderNodeTexture_xtc34\"]
+source = 2
+
+[resource]
+code = \"shader_type canvas_item;
+render_mode blend_mul;
+
+
+
+
+void fragment() {
+	vec4 n_out3p0;
+// Texture2D:3
+	n_out3p0 = texture(TEXTURE, UV);
+
+
+// VectorOp:2
+	vec3 n_in2p1 = vec3(0.50000, 0.50000, 0.50000);
+	vec3 n_out2p0 = min(vec3(n_out3p0.xyz), n_in2p1);
+
+
+// Output:0
+	COLOR.rgb = n_out2p0;
+
+
+}
+\"
+mode = 1
+modes/blend = 3
+flags/light_only = false
+nodes/fragment/2/node = SubResource(\"VisualShaderNodeVectorOp_u5xji\")
+nodes/fragment/2/position = Vector2(120, 200)
+nodes/fragment/3/node = SubResource(\"VisualShaderNodeTexture_xtc34\")
+nodes/fragment/3/position = Vector2(-220, 200)
+nodes/fragment/connections = PackedInt32Array(3, 0, 2, 0, 2, 0, 0, 0)
+"

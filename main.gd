@@ -25,7 +25,6 @@ enum filters {
 enum FIT_WINDOW_TOGGLE {X,Y,RESET}
 var fit_window_current = FIT_WINDOW_TOGGLE.X
 
-var capture_desktop := false
 
 var drag_sensibility = 1
 
@@ -142,7 +141,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			scale -= Vector2(0.1,0.1) 
 	
 	if Input.is_action_just_pressed("capture_desktop_toggle"):
-		capture_desktop = not capture_desktop
+		System.capture_desktop = not System.capture_desktop
+		if System.capture_desktop:
+			Signals.new_notification.emit("Mirroring Desktop %s" % System.capture_screen_selection)
+		else:
+			Signals.new_notification.emit("Desktop Mirroring OFF")
+		#Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX) #TODO capture screen indicator
 		
 	
 func save_screenshot():
@@ -285,6 +289,7 @@ func setup_image(image):
 		original_image.pivot_offset = image.get_size() * 0.5
 	if shaded_image.get_material().get_shader_parameter("tex"):
 		shaded_image.get_material().set_shader_parameter("tex",image)
+	Signals.displaying_new_image.emit(shaded_image.texture)
 
 
 func _on_open_files_files_selected(paths: PackedStringArray) -> void:
@@ -313,9 +318,10 @@ func _process(delta: float) -> void:
 	if ghosting_container.visible:
 		ghosting_container.update_ghosting()
 	#ghosting_effect_b()
-	if capture_desktop:
+	if System.capture_desktop:
+		images.clear()
 		var desktop_texture = ImageTexture.create_from_image(DisplayServer.screen_get_image(System.capture_screen_selection))
-		images = desktop_texture
+		#images.append(desktop_texture)
 		setup_image(desktop_texture)
 
 #func ghosting_effect_a():
@@ -341,7 +347,7 @@ func navigate_image_index(jump_to = 1):
 		index = wrap(index,0,images.size())
 		Signals.index_changed.emit(index)
 		while change_image(images[index],index):
-			index = index + (1 * jump_to.sign)
+			index = index + (1 * sign(jump_to))
 			index = wrap(index,0,images.size())
 			change_image(images[index],index)
 		#Signals.emit_signal("file_opened",images[index].name)

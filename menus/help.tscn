@@ -105,7 +105,7 @@ text = "6 or P = WORK IN PROGRESS Show Images as parallax layers starting from c
 
 [node name="Label40" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "7 or Y = Enable Ghosting (Intended for Game boy but freely usable), 
+text = "7 or Y = Enable Ghosting 
      Activating Postprocess effects (Bloom / Color Adjustment) resets the effect and conflicts with those"
 
 [node name="HSeparator" type="HSeparator" parent="ScrollContainer/Help"]

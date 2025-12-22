@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=7 format=3 uid="uid://bmakr0sl7o5uu"]
+[gd_resource type="Theme" load_steps=11 format=3 uid="uid://bmakr0sl7o5uu"]
 
 [ext_resource type="FontFile" uid="uid://dpic3yc81u685" path="res://ui/fonts/HomeVideo-BLG6G.ttf" id="1_2oioi"]
 
@@ -11,6 +11,28 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cvt6l"]
+bg_color = Color(0.8548469, 0.73337764, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 1
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrhg8"]
+bg_color = Color(1, 1, 1, 0)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8etkb"]
+bg_color = Color(0.8548469, 0.73337764, 0, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sjbt3"]
+bg_color = Color(0.8548469, 0.73337764, 0, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koilf"]
 bg_color = Color(0.749867, 0.570594, 0, 1)
@@ -25,6 +47,10 @@ default_font = ExtResource("1_2oioi")
 default_font_size = 24
 Button/styles/hover = SubResource("StyleBoxFlat_2oioi")
 Button/styles/normal = SubResource("StyleBoxFlat_l84ts")
+FoldableContainer/styles/focus = SubResource("StyleBoxFlat_cvt6l")
+FoldableContainer/styles/panel = SubResource("StyleBoxFlat_lrhg8")
+FoldableContainer/styles/title_hover_panel = SubResource("StyleBoxFlat_8etkb")
+FoldableContainer/styles/title_panel = SubResource("StyleBoxFlat_sjbt3")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_koilf")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_6tjce")
 PopupPanel/styles/panel = SubResource("StyleBoxFlat_trpas")
