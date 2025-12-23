@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://8x4t7473uuf5"]
+[gd_scene load_steps=45 format=3 uid="uid://8x4t7473uuf5"]
 
 [ext_resource type="Script" uid="uid://cxrti1w4fryp8" path="res://main.gd" id="1_3dxm6"]
 [ext_resource type="Texture2D" uid="uid://b2o0k1k68agqv" path="res://resources/overlays/lcd_back.webp" id="2_fpfj3"]
@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://ddfkhhrjk7uu8" path="res://menus/buttons/screenshot_folder_button.gd" id="11_c2ibq"]
 [ext_resource type="Script" uid="uid://wbguqt7xe5k5" path="res://menus/displays/filename.gd" id="12_5vvyt"]
 [ext_resource type="Script" uid="uid://df2d654a1nte6" path="res://menus/displays/notifications.gd" id="13_c6i3y"]
+[ext_resource type="Script" uid="uid://c62wfw3r1lgcc" path="res://menus/displays/title.gd" id="13_o7g6l"]
 [ext_resource type="Script" uid="uid://bg6q62hgd54n0" path="res://menus/buttons/theme_select_button.gd" id="15_3b0ty"]
 [ext_resource type="StyleBox" uid="uid://f80tjqnqxmus" path="res://ui/styleboxes/label_bg.tres" id="16_kjvhd"]
 [ext_resource type="Script" uid="uid://c65f22uteqpua" path="res://menus/buttons/color_correction_option_button.gd" id="17_w3rk5"]
@@ -31,7 +32,9 @@
 [ext_resource type="Script" uid="uid://wey7q71dfcsh" path="res://menus/displays/switch_status.gd" id="21_mxvw5"]
 [ext_resource type="Texture2D" uid="uid://b5ol76fscyeyq" path="res://resources/textures/switch_off.tres" id="23_hhcpw"]
 [ext_resource type="Texture2D" uid="uid://b6awlfpfkiwnx" path="res://resources/textures/switch_on.tres" id="24_mxvw5"]
+[ext_resource type="Script" uid="uid://c32ekf3d0xhu8" path="res://current_zoom.gd" id="26_gb15f"]
 [ext_resource type="Script" uid="uid://dluw4cqcipspl" path="res://experimental/minimap.gd" id="30_40n85"]
+[ext_resource type="Texture2D" uid="uid://bikotd3lb48qr" path="res://ui/icons/app/v3_vhs_minimap.png" id="32_sph85"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sc1dx"]
 shader = ExtResource("4_j4qnp")
@@ -252,10 +255,12 @@ vertical_scroll_mode = 3
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Title2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
+[node name="Title" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
+mouse_filter = 1
 text = "Lux's CRT Image viewer"
 horizontal_alignment = 1
+script = ExtResource("13_o7g6l")
 
 [node name="Open" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll"]
 layout_mode = 2
@@ -827,6 +832,7 @@ size_flags_horizontal = 3
 text = "Mirroring"
 
 [node name="MirroringCheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListAll/DesktopCapture/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 
@@ -1087,8 +1093,14 @@ layout_mode = 2
 theme_override_styles/normal = ExtResource("16_kjvhd")
 script = ExtResource("12_5vvyt")
 
-[node name="CurrentZoom" type="Label" parent="UI/BottomStatusBar"]
+[node name="VSeparator" type="VSeparator" parent="UI/BottomStatusBar"]
 layout_mode = 2
+
+[node name="CurrentZoom" type="Label" parent="UI/BottomStatusBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = ExtResource("16_kjvhd")
+script = ExtResource("26_gb15f")
 
 [node name="Dialogs" type="Node" parent="UI"]
 
@@ -1260,9 +1272,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_kjvhd")
+pivot_offset = Vector2(64, 64)
+texture = ExtResource("32_sph85")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/Minimap/Viewport/Preview"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "IMAGE"
 
 [node name="MinimapCameraBorder" type="ReferenceRect" parent="UI/Minimap/Viewport"]
 unique_name_in_owner = true

@@ -28,20 +28,22 @@ extends CanvasLayer
 @onready var bloom_button: CheckButton = %BloomCheckButton
 @onready var adjustments_button: CheckButton = %ColorCorrectionCheckButton
 @onready var texture_filter_option_button: OptionButton = %TextureFilterOptionButton
+@onready var mirroring_check_button: CheckButton = %MirroringCheckButton
 
 
 @onready var camera: Camera2D = $"../Camera2D"
 #--Theme--
 @onready var theme_button: OptionButton = %ThemeButton
 @onready var bg_color_button: ColorPickerButton = %BGColorPickerButton
-@onready var theme_group = [settings,help,parallax_settings]
-@onready var hide_group = [settings,help,filename_display,notifications,switch_status] #parallax_settings not ready yet
 
 #Minimap
 @onready var minimap: SubViewportContainer = %Minimap
 @onready var minimap_camera_border: ReferenceRect = %MinimapCameraBorder
 @onready var minimap_preview: TextureRect = %Preview
+@onready var current_zoom: Label = %CurrentZoom
 
+@onready var theme_group = [settings,help,parallax_settings]
+@onready var hide_group = [settings,help,filename_display,notifications,switch_status,minimap] #parallax_settings not ready yet
 
 func _ready() -> void:
 	set_filetype_filters()
@@ -61,9 +63,12 @@ func set_filetype_filters():
 
 
 func _process(delta: float) -> void:
-	minimap_camera_border.position = camera.position /20 #FIXME Needs to be dynamic
-	minimap_preview.position = get_parent().position /20
-		
+	minimap_camera_border.position = ( camera.position / 12.8 )#FIXME Needs to be dynamic
+	minimap_camera_border.position -= ( get_window().size /12.8 ) *0.5
+	minimap_preview.position = get_parent().position /12.8
+	current_zoom.update_zoom_display(camera.zoom.x)
+	
+
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_F1):
 		about.visible = true
@@ -98,7 +103,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ghosting_toggle"):
 		ghosting_container.visible = not ghosting_container.visible
 		ghosting_setup()
-		
+	
+	if Input.is_action_just_pressed("capture_desktop_toggle"):
+		System.capture_desktop = not System.capture_desktop
+		mirroring_check_button.button_pressed = System.capture_desktop
+		if System.capture_desktop:
+			Signals.new_notification.emit("Mirroring Desktop %s" % System.capture_screen_selection)
+		else:
+			Signals.new_notification.emit("Desktop Mirroring OFF")
+	
+	
 func ghosting_setup():
 		ghosting_toggle_button.button_pressed = ghosting_container.visible
 		if ghosting_container.visible:

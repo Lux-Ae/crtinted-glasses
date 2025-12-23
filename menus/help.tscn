@@ -105,8 +105,10 @@ text = "6 or P = WORK IN PROGRESS Show Images as parallax layers starting from c
 
 [node name="Label40" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "7 or Y = Enable Ghosting 
-     Activating Postprocess effects (Bloom / Color Adjustment) resets the effect and conflicts with those"
+text = "W = Toggle desktop screen capture mirroring
+ * it can create a feedback loop if this is application is on the center so try to resize and reposition it first
+ Due to the nature of the capture, there is a frame+ of delay,
+ It can also be setup to mirror from another screen in a dual screen setup *UNTESTED"
 
 [node name="HSeparator" type="HSeparator" parent="ScrollContainer/Help"]
 layout_mode = 2

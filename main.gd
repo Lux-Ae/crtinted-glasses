@@ -114,8 +114,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed("fit_image_toggle"):
 		fit_window_current = posmod(fit_window_current + 1, FIT_WINDOW_TOGGLE.size())
-		print("Fit image %s" % FIT_WINDOW_TOGGLE.keys()[fit_window_current])
 		Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
+		Signals.new_notification.emit("Fit image %s" % FIT_WINDOW_TOGGLE.keys()[fit_window_current])
 
 
 	if Input.is_action_pressed("left_click"):
@@ -140,12 +140,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if Input.is_action_just_pressed("scale_down"):
 			scale -= Vector2(0.1,0.1) 
 	
-	if Input.is_action_just_pressed("capture_desktop_toggle"):
-		System.capture_desktop = not System.capture_desktop
-		if System.capture_desktop:
-			Signals.new_notification.emit("Mirroring Desktop %s" % System.capture_screen_selection)
-		else:
-			Signals.new_notification.emit("Desktop Mirroring OFF")
+
 		#Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX) #TODO capture screen indicator
 		
 	

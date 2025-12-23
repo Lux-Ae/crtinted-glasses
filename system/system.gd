@@ -63,12 +63,13 @@ func list_gradients():
 	gradient_list.append(default_gradient)
 	var dir = DirAccess.open(user_data_dir)
 	dir.make_dir("gradients")
-	var built_in_gradients = list_dir_contents("res://resources/gradients")
+	var built_in_gradients = ResourceLoader.list_directory("res://resources/gradients")
 	var external_gradients = list_dir_contents(user_data_dir+"/"+"gradients")
 	built_in_gradients.append_array(external_gradients)
 	for i in built_in_gradients:
-		if i.get_extension() == "tres":
-			gradient_list.append(i)
+		#if i.get_extension() == "tres":
+			gradient_list.append("res://resources/gradients/"+i)
+	printt("Available color mappings:",gradient_list)
 	
 func open_file(file):
 	var license = Engine.get_copyright_info()
