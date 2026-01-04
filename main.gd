@@ -3,7 +3,7 @@ class_name ImageViewer
 
 @onready var shaded_image: TextureRect = %ShadedImage
 @onready var original_image: TextureRect = %OriginalImage
-@onready var overlay_image: TextureRect = %OverlayImage
+@onready var overlay_image: = %OverlayImage
 
 @onready var grid: ScrollContainer = %Grid
 @onready var parallax: Node2D = %Parallax
@@ -11,9 +11,15 @@ class_name ImageViewer
 
 @onready var camera_2d: Camera2D = $Camera2D
 
+
+@onready var file_reload_timer: Timer = %FileReloadTimer
+@onready var clipboard_monitor_timer: Timer = %ClipboardMonitorTimer
+
 var images = []
 var image_cache = []
 var index = 0
+
+var original_image_data : Image
 
 enum filters {
 	CRT,GB,DOT,BLOOM,
@@ -30,6 +36,9 @@ var drag_sensibility = 1
 
 var jump_size = 10
 
+@onready var overlay_stack_1: Control = %OverlayStack1 #HACK Do it right
+
+
 func _ready() -> void:
 	pivot_offset = get_window().size * 0.5
 	images.append(shaded_image.texture)
@@ -37,15 +46,16 @@ func _ready() -> void:
 	#get_viewport().render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER #FIXME The root viewport hack breaks this
 	parse_cli_arguments()
 	
+	
+	#apply_settings()
 	#print(InputMap.get_actions())
 	
+func apply_settings():
+	pass
 
 func _unhandled_input(event: InputEvent) -> void:
 	#if Input.is_key_pressed(KEY_F5):
 		#get_tree().reload_current_scene()
-		
-	if Input.is_action_just_pressed("quit"):
-		get_tree().quit()
 		
 	if Input.is_action_just_pressed("hide_image"):
 		original_image.visible = not original_image.visible
@@ -133,6 +143,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_F5):
 		position = Vector2.ZERO
 		scale = Vector2.ONE
+		
+		
+	if Input.is_action_just_pressed("clipboard_get_image"):
+		paste()
 	
 	if ghosting_container.visible:
 		if Input.is_action_just_pressed("scale_up"):
@@ -143,6 +157,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		#Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX) #TODO capture screen indicator
 		
+	#TODO Ugly workaround, needs a proper way for many overlays that use SCREEN_TEXTURE
+	if Input.is_physical_key_pressed(KEY_KP_1):
+		overlay_stack_1.visible = not overlay_stack_1.visible
 	
 func save_screenshot():
 	await RenderingServer.frame_post_draw
@@ -157,6 +174,7 @@ func resize_window():
 			
 			
 func on_files_dropped(files_dropped: PackedStringArray):
+		System.capture_desktop = false
 	#print("/f/iles dropped")
 	#if load_all_at_once:
 		#images = []
@@ -282,6 +300,7 @@ func setup_image(image):
 	if image is Texture2D:
 		shaded_image.pivot_offset = image.get_size() * 0.5
 		original_image.pivot_offset = image.get_size() * 0.5
+		
 	if shaded_image.get_material().get_shader_parameter("tex"):
 		shaded_image.get_material().set_shader_parameter("tex",image)
 	Signals.displaying_new_image.emit(shaded_image.texture)
@@ -303,38 +322,18 @@ func _on_open_folder_dir_selected(dir: String) -> void:
 func _on_open_folder_confirmed() -> void:
 	pass # Replace with function body.
 
-#func get_shader_params(shader):
-	#print(shader_get_parameter_default())
-	
-#@onready var ghosting_image: TextureRect = %Ghosting
-
 
 func _process(delta: float) -> void:
 	if ghosting_container.visible:
 		ghosting_container.update_ghosting()
-	#ghosting_effect_b()
+
 	if System.capture_desktop:
-		images.clear()
-		var desktop_texture = ImageTexture.create_from_image(DisplayServer.screen_get_image(System.capture_screen_selection))
-		#images.append(desktop_texture)
+		#external_capture_workaround()
+		#images.clear()
+		var desktop_texture = System.desktop_as_texture()
 		setup_image(desktop_texture)
-
-#func ghosting_effect_a():
-	#await RenderingServer.frame_post_draw
-	#ghosting_image.texture = get_viewport().get_texture()
-	#ghosting_image.modulate.a = 0.8
-	#await RenderingServer.frame_post_draw
-	#ghosting_image.modulate.a = 0.5
-	#await RenderingServer.frame_post_draw
-	#ghosting_image.modulate.a = 0.0
-
-
-#func ghosting_effect_b():
-	#await RenderingServer.frame_post_draw
-	#ghosting_image.texture = get_viewport().get_texture()
-	#ghosting_image.modulate.a = 0.5
-	#await RenderingServer.frame_post_draw
-	#ghosting_image.modulate.a = 0.0
+		
+	
 
 func navigate_image_index(jump_to = 1):
 	if images:
@@ -346,3 +345,35 @@ func navigate_image_index(jump_to = 1):
 			index = wrap(index,0,images.size())
 			change_image(images[index],index)
 		#Signals.emit_signal("file_opened",images[index].name)
+
+
+func paste(): #Works, slow, can break if clipboard data is invalid
+	var clipboard = System.get_clipboard_contents()
+	if clipboard is Texture2D:
+			setup_image(clipboard)
+
+#func external_capture_workaround(): #Didn't work
+	#var image_data = System.capture_desktop_custom_command()
+	#var image_resource = Image.new().load_png_from_buffer(image_data)
+	#var texture = System.image_to_texture(image_data)
+	#if texture is Texture2D:
+		#setup_image(texture)
+
+func reload_image():
+	var filepath = shaded_image.texture.get_meta("path","")
+	if filepath:
+		setup_image(System.image_to_texture(filepath))
+		
+func downscale_image():
+	var filepath = shaded_image.texture.get_meta("path","")
+	if filepath:
+		original_image_data = Image.load_from_file("path") #HACK Should capture image on original load and work from there, avoid reload file
+		
+	
+func _on_clipboard_monitor_timer_timeout() -> void:
+	if System.monitor_clipboard_for_images:
+		paste()
+
+func _on_file_reload_timer_timeout() -> void:
+	if System.reload_image_enabled:
+		reload_image()

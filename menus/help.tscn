@@ -75,13 +75,40 @@ text = "Or using xargs to pass image list, path/to/crtinted_glasses.x86_64 -- --
 [node name="HSeparator2" type="HSeparator" parent="ScrollContainer/Help"]
 layout_mode = 2
 
+[node name="Label44" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "OTHER SOURCES"
+
+[node name="Label40" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "W = Toggle desktop screen capture / mirroring (Linux X11, Windows, Mac requires permissions, no Wayland support yet)
+   * it can create a feedback loop if this is application is on the center so try to resize and reposition it first
+    Due to the nature of the capture, there is a frame+ of delay,
+    It can also be setup to mirror from another screen in a dual screen setup *UNTESTED"
+
+[node name="Label46" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Ctrl + V = Paste an image from clipboard, same image format limitations apply"
+
+[node name="Label45" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Switch to monitoring clipboard for images (like Image editors selection, copy file from File Explorers work too) 
+so copying to clipboard in that application with monitoring enabled should show the image in CRTinted Glasses"
+
+[node name="Label47" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Switch to monitoring a saved image file after opening it inside CRTinted once per OPENING IMAGES section"
+
+[node name="HSeparator5" type="HSeparator" parent="ScrollContainer/Help"]
+layout_mode = 2
+
 [node name="Label27" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
 text = "FILTERS"
 
 [node name="Label19" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "1 or SPACE or LClick = Show / Hide CRT vs Original Image"
+text = "1 or SPACE or LClick = Show / Hide Image with Shader vs Original Image"
 
 [node name="Label20" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -103,12 +130,10 @@ text = "5 = Enable Color Correction and adjustments for both images"
 layout_mode = 2
 text = "6 or P = WORK IN PROGRESS Show Images as parallax layers starting from current image and onwards"
 
-[node name="Label40" type="Label" parent="ScrollContainer/Help"]
+[node name="Label43" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "W = Toggle desktop screen capture mirroring
- * it can create a feedback loop if this is application is on the center so try to resize and reposition it first
- Due to the nature of the capture, there is a frame+ of delay,
- It can also be setup to mirror from another screen in a dual screen setup *UNTESTED"
+text = "7 = Toggle Ghosting, immediately setting zoom to 1x, 
+       Zoom in out with Ctrl+Scroll Wheel, Scrolling alone will result in missnaligned ghost images, recenter with C key"
 
 [node name="HSeparator" type="HSeparator" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -202,4 +227,28 @@ layout_mode = 2
 text = "Q = Quit"
 
 [node name="HSeparator4" type="HSeparator" parent="ScrollContainer/Help"]
+layout_mode = 2
+
+[node name="Label48" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "SLIDERS"
+
+[node name="Label49" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Right Click over a slider = Reset to default Value"
+
+[node name="Label50" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Double Click over a slider = Manually input value"
+
+[node name="HSeparator6" type="HSeparator" parent="ScrollContainer/Help"]
+layout_mode = 2
+
+[node name="Label51" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "To scroll down the panel you can click and drag up and down any text area.
+Or folding settings sections.
+Using the mouse scroll wheel will work, just be careful to not hover over a slider as it can change it's value by 1 step."
+
+[node name="HSeparator7" type="HSeparator" parent="ScrollContainer/Help"]
 layout_mode = 2

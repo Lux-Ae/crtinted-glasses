@@ -11,7 +11,8 @@ var frame_count = 0
 #var frameskip_enabled = true
 var frame_skip = 2
 
-const OUTLINE_ONLY = preload("uid://c7p6ip5vk45wn")
+const NAIVE_BEAM = preload("uid://sgre3verr2ag")
+
 
 
 
@@ -20,7 +21,7 @@ var ghost_shader
 #Ghost peristence 0.2 fade 0.4 is very dark and slow
 func _ready() -> void:
 	ghost_shader = ShaderMaterial.new()
-	ghost_shader.shader = OUTLINE_ONLY
+	ghost_shader.shader = NAIVE_BEAM
 	
 func update_ghosting():
 	if frame_skip: #DANGER Dangerous pulsating light
@@ -39,7 +40,9 @@ func create_ghost_frame():
 		var img = TextureRect.new()
 		img.set_anchors_preset(Control.PRESET_FULL_RECT)
 		img.texture = get_viewport().get_texture()
-		img.material = ghost_shader
+		#img.material = ghost_shader
+		#img.texture_repeat = true
+		#img.use_parent_material = true
 		#ghost_shader.set_shader_parameter("tex",img.texture)
 		#img.shader = GAMEBOY_MATRIX
 		#for i in frame_delay: #FIXME Should be after last texture created to be effective, or before add child frame

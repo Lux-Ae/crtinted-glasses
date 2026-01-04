@@ -12,8 +12,6 @@ shader_type canvas_item;
 	*/
 uniform sampler2D tex: filter_linear;
 
-uniform float blur: hint_range(0, 8) = 0.0;
-
 /**
 	Set the type of mask this CRT will have.
 	Dots: emulates a typical PC CRT monitor.
@@ -24,21 +22,21 @@ uniform float blur: hint_range(0, 8) = 0.0;
 	scanlines unless the input texture resolution is halved.
 	*/
 uniform int mask_type : hint_enum(
+	"Null:0",
 	"Dots:1",
 	"Aperture Grille:2",
 	"Wide Grille:3",
 	"Wide Soft Grille:4",
-	"Slot Mask:5",
-	"Null:0") = 1;
+	"Slot Mask:5") = 1;
 
-uniform float curve : hint_range(0, 1) = 0.05;
+uniform float curve : hint_range(0, 1) = 0.0;
 
 /**
 	Controlls how sharp the image is. Low values are fun with dithering, but a
 	value of 0.5 will destroy high frequency details and render small text
 	illegible, so use with care.
 	*/
-uniform float sharpness : hint_range(0.05, 1.0) = 0.6666666666666666666666666667;
+uniform float sharpness : hint_range(0.05, 1.0) = 0.667;
 
 /**
 	Use to offset color channels from each other.

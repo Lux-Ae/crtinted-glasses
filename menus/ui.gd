@@ -17,6 +17,7 @@ extends CanvasLayer
 @onready var switch_status: HBoxContainer = %SwitchStatus
 @onready var parallax_settings: Container = %ParallaxSettings
 @onready var ghosting_container: SubViewportContainer = %GhostingContainer
+@onready var bottom_status_bar: HBoxContainer = %BottomStatusBar
 
 
 @onready var open_files: FileDialog = %OpenFiles
@@ -40,27 +41,33 @@ extends CanvasLayer
 @onready var minimap: SubViewportContainer = %Minimap
 @onready var minimap_camera_border: ReferenceRect = %MinimapCameraBorder
 @onready var minimap_preview: TextureRect = %Preview
-@onready var current_zoom: Label = %CurrentZoom
+@onready var current_zoom:= %CurrentZoom
 
-@onready var theme_group = [settings,help,parallax_settings]
-@onready var hide_group = [settings,help,filename_display,notifications,switch_status,minimap] #parallax_settings not ready yet
+@onready var file_reload_timer: Timer = %FileReloadTimer
+@onready var clipboard_monitor_timer: Timer = %ClipboardMonitorTimer
+
+@onready var theme_group = [settings,help,parallax_settings] #about dialog should be always readable
+@onready var hide_group = [settings,help,bottom_status_bar,notifications,switch_status,minimap] #parallax_settings not ready yet
 
 func _ready() -> void:
 	set_filetype_filters()
 	set_theme()
+	Signals.shader_parameter_changed.connect(_on_shader_parameter_changed)
 
 func set_theme():
-	_on_bg_color_picker_button_color_changed(ThemeConfig.bg_color)
+	_on_bg_color_picker_button_color_changed(Settings.bg_color)
 	for i in theme_group:
-		i.theme = load(ThemeConfig.theme_list[ThemeConfig.current_theme])
-	ThemeConfig.save_theme_settings()
+		i.theme = load(Settings.theme_list[Settings.current_theme])
+	Settings.save_settings() #FIXME Saves immediately after loading, should be only on changes
 	
 func set_filetype_filters():
 	var filters = []
 	for i in System.valid_formats:
 		filters.append("*.%s" % i)
 		open_files.filters = filters
-
+		
+func apply_settings():
+	pass
 
 func _process(delta: float) -> void:
 	minimap_camera_border.position = ( camera.position / 12.8 )#FIXME Needs to be dynamic
@@ -108,7 +115,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		System.capture_desktop = not System.capture_desktop
 		mirroring_check_button.button_pressed = System.capture_desktop
 		if System.capture_desktop:
-			Signals.new_notification.emit("Mirroring Desktop %s" % System.capture_screen_selection)
+			Signals.new_notification.emit("Mirroring Desktop %s" % System.capture_screen_id)
 		else:
 			Signals.new_notification.emit("Desktop Mirroring OFF")
 	
@@ -144,13 +151,10 @@ func disable_vfx():
 
 
 func _on_shader_list_item_selected(index: int) -> void:
-	#print(System.shader_list[index])
-	var shader = ResourceLoader.load(System.shader_list[index])
+	var shader = ResourceLoader.load(Assets.shader_list[index])
 	shaded_image.get_material().set_shader(shader)
 	Signals.shader_changed.emit(shader)
 
-
-#shaded_image.get_material().set_shader_parameter("tex",new_image)
 
 
 
@@ -176,10 +180,7 @@ func _on_scanline_thickness_slider_value_changed(value: float) -> void:
 	shaded_image.get_material().set_shader_parameter("min_scanline_thickness",value)
 
 
-func _on_transparent_bg_toggled(toggled_on: bool) -> void:
-	#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",toggled_on)
-	#ProjectSettings.set_setting("display/window/size/transparent",toggled_on)
-	get_viewport().transparent_bg = toggled_on
+
 
 
 func _on_bg_color_picker_button_color_changed(color: Color) -> void:
@@ -214,7 +215,7 @@ func _on_saturation_slider_value_changed(value: float) -> void:
 
 
 func _on_theme_button_item_selected(index: int) -> void:
-	ThemeConfig.current_theme = index
+	Settings.current_theme = index
 	set_theme()
 
 
@@ -232,16 +233,15 @@ func _on_ghosting_toggle_button_toggled(toggled_on: bool) -> void:
 
 
 
-
 func _on_files_pressed() -> void:
 	open_files.popup_centered()
 func _on_folder_pressed() -> void:
 	open_folder.popup_centered()
-	pass # Replace with function body.
+
 
 
 func _on_color_correction_option_button_item_selected(index: int) -> void:
-	vfx.environment.adjustment_color_correction = load(System.gradient_list[index])
+	vfx.environment.adjustment_color_correction = load(Assets.gradient_list[index])
 
 
 func _on_wobble_slider_value_changed(value: float) -> void:
@@ -262,11 +262,61 @@ func _on_frame_skip_slider_value_changed(value: float) -> void:
 
 func _on_frame_delay_slider_value_changed(value: float) -> void:
 	ghosting_container.frame_delay = value
-	pass
 
 
 func _on_mirroring_check_button_toggled(toggled_on: bool) -> void:
 	System.capture_desktop = toggled_on
 
 func _on_screens_available_value_changed(value: float) -> void:
-	System.capture_screen_selection = value
+	System.capture_screen_id = value
+
+
+func _on_screen_scale_slider_value_changed(value: float) -> void:
+	System.capture_desktop_scale = value
+
+
+func _on_transparent_bg_button_toggled(toggled_on: bool) -> void:
+	#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",toggled_on)
+	ProjectSettings.set_setting("display/window/size/transparent",toggled_on)
+	get_viewport().transparent_bg = toggled_on
+
+
+func _on_opacity_slider_value_changed(value: float) -> void:
+	get_parent().modulate.a = value
+
+
+func _on_borderless_button_toggled(toggled_on: bool) -> void:
+	Settings.borderless = toggled_on
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS,Settings.borderless)
+
+
+func _on_remember_settings_button_toggled(toggled_on: bool) -> void:
+	Settings.remember_size_position = toggled_on
+
+
+func _on_resolution_slider_value_changed(value: float) -> void:
+	System.image_scaling_factor = value
+	
+func _on_exposure_slider_value_changed(value: float) -> void:
+	vfx.environment.tonemap_exposure = value
+
+#func _on_shader_parameter_changed(value,parameter):
+func _on_shader_parameter_changed(data):
+	shaded_image.get_material().set_shader_parameter(data[0],data[1])
+
+func _on_desktop_downscale_filter_option_button_item_selected(index: int) -> void:
+	System.capture_desktop_downscale_filtering = index
+
+func _on_clipboard_monitor_button_toggled(toggled_on: bool) -> void:
+	System.monitor_clipboard_for_images = toggled_on
+
+func _on_file_monitor_button_toggled(toggled_on: bool) -> void:
+	System.reload_image_enabled = toggled_on
+
+
+func _on_clipboard_refresh_slider_value_changed(value: float) -> void:
+	clipboard_monitor_timer.wait_time = value
+
+
+func _on_file_reload_slider_value_changed(value: float) -> void:
+	file_reload_timer.wait_time = value

@@ -34,14 +34,17 @@ func change_index(new_index :int):
 	index = new_index
 	setup()
 	
-func change_shader(new_shader, node):
+func change_shader(new_shader):
 	current_shader = new_shader
+	for i in get_tree().get_nodes_in_group("parallax_layers"):
+		var sprite = i.get_child(0)
+		sprite.material = shaded_image.material.duplicate()
+		if sprite.get_material().get_shader_parameter("tex"):
+			sprite.get_material().set_shader_parameter("tex",sprite.texture)
+		
 	#node.get_material().set_shader(current_shader)
-	node.material = shaded_image.material.duplicate()
 	#node.material = shaded_image.material
 	#for i in shaded_image.material.params #TODO Needs to copy parameter from sliders or shader
-	if node.get_material().get_shader_parameter("tex"):
-		node.get_material().set_shader_parameter("tex",node.texture)
 	
 	
 func center_position():
@@ -73,14 +76,16 @@ func setup(): #TODO it loads everything again, try to do less with the image arr
 		var sprite = Sprite2D.new()
 		add_child(parallax_layer)
 		parallax_layer.add_child(sprite)
-		
+		parallax_layer.add_to_group("parallax_layers")
 		sprite.texture = System.image_to_texture(parallax_images[i])
 	
 		
 		#Absolute or relative so you can keep what you want at center layer like 3rd of 5 or farthest is the anchor closest is the
-		parallax_layer.scroll_scale = Vector2.ONE #* ((i/anchor_layer) * scale_relative_to_anchor)
+		parallax_layer.scroll_scale = Vector2.ONE * remap(i,1,parallax_images.size(),0.5,2.0)# ((i/anchor_layer) * scale_relative_to_anchor)
+		
 		#parallax_layer.scroll_scale = Vector2.ONE * ((anchor_layer/1+i))
-		parallax_layer.scroll_scale = start_scale + Vector2(scale_increase_relative_to_anchor * i,scale_increase_relative_to_anchor * i)
+		
+		#parallax_layer.scroll_scale = start_scale + Vector2(scale_increase_relative_to_anchor * i,scale_increase_relative_to_anchor * i) #OK for default
 		#parallax_layer.scroll_scale.x = (1 + (anchor_layer/1+i)) #Works ok
 		#parallax_layer.scroll_scale.y = (1 + (anchor_layer/1+i)) #Works ok
 		#printt(i, parallax_layer.scroll_scale)
@@ -91,7 +96,7 @@ func setup(): #TODO it loads everything again, try to do less with the image arr
 		if sprite.texture:
 			parallax_layer.repeat_size.x = sprite.texture.get_size().x
 			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-			change_shader(current_shader,sprite)
+			change_shader(current_shader)
 		#parallax_layer.repeat_size = sprite.texture.get_size()
 		#parallax_layer.position.x += i * 10
 		

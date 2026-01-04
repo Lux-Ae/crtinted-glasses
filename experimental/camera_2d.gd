@@ -15,7 +15,7 @@ var rotation_sensibility = 200
 func _ready() -> void:
 	position += get_viewport().size*0.5
 	Signals.connect("window_resized",center_camera)
-	#Signals.connect("zoom_changed",_on_zoom_slider_value_changed)
+	Signals.connect("reset_zoom",reset_zoom)
 	Signals.fit_image_to_window.connect(fit_image)
 	#print(get_window().get_viewport().get_size().y)
 	#print(get_viewport().get_size().y)

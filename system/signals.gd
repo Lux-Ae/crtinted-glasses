@@ -15,7 +15,7 @@ signal index_changed(index)
 
 #Shaders
 signal shader_changed(shader)
-
+signal shader_parameter_changed(parameter,value)
 
 #Overlays
 signal grid_size_changed(grid_size)
@@ -27,6 +27,10 @@ signal snap_to_grid_toggle(toggle)
 signal active_color_changed(color)
 signal active_gradient_changed(gradient)
 signal active_gradientmap_changed(gradient)
+
+#Image handling
+signal image_scale_changed(scaling_factor)
+
 
 #Camera
 signal reset_zoom

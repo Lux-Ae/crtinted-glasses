@@ -1,5 +1,7 @@
 extends Node
 
+#TODO Better image handling from loading to filtering
+
 var engine_cli_arguments := []
 var cli_arguments := []
 
@@ -7,11 +9,10 @@ var user_cache_dir = OS.get_cache_dir()
 var user_data_dir = ProjectSettings.globalize_path("user://")
 
 #var user_data_dir = OS.get_user_data_dir()
-var shader_list = []
-var gradient_list = []
+
 var root_window
 
-const PLACEHOLDER = preload("res://placeholders/ti-99-4a.png")
+const PLACEHOLDER = preload("res://resources/placeholders/ti-99-4a.png")
 
 
 #Image handling
@@ -19,15 +20,27 @@ var valid_formats =["png","jpeg","jpg","jfif","webp","svg","gif","bmp","tga"]
 
 #Screen capture
 var capture_desktop := false
-var capture_screen_selection = 0
+var capture_screen_id = 0
+var capture_desktop_scale = 1.0
+var capture_desktop_downscale_filtering = Image.INTERPOLATE_NEAREST
+var capture_desktop_texture_filtering = Image.INTERPOLATE_NEAREST
 var available_capture_screens
 
+var monitor_clipboard_for_images := false
+var clipboard_contents
+var reload_image_enabled = false
+
+
+var image_scaling_factor = 1.0
+var image_interpolation = Image.INTERPOLATE_NEAREST
+
+var transparent_bg = true
+
 func _ready() -> void:
+	#setup_transparent_window() #TODO Set Transparent at runtime
 	PLACEHOLDER.set_meta("path","Error: Could not load image")
 	get_cli_arguments()
 	root_window_resize_workaround()
-	list_shaders()
-	list_gradients()
 	var dir = DirAccess.open(user_data_dir)
 	dir.make_dir("screenshots")
 	screen_capture_setup()
@@ -46,30 +59,8 @@ func root_window_resize_workaround():
 	$"/root".set_script(load("res://system/root_window_workaround.gd"))
 	root_window = get_window()
 
-func list_shaders():
-	var default_shader = "res://resources/shaders/cc0_crt_luminance_custom.gdshader"
-	shader_list.append(default_shader)
-	var dir = DirAccess.open(user_data_dir)
-	dir.make_dir("shaders")
-	var shader_dir_list = list_dir_contents("res://resources/shaders")
-	var external_shaders = list_dir_contents(user_data_dir+"/"+"shaders")
-	shader_dir_list.append_array(external_shaders)
-	for i in shader_dir_list:
-		if i.get_extension() == "gdshader":
-			shader_list.append(i)
 
-func list_gradients():
-	var default_gradient = "res://resources/gradients/warm.tres"
-	gradient_list.append(default_gradient)
-	var dir = DirAccess.open(user_data_dir)
-	dir.make_dir("gradients")
-	var built_in_gradients = ResourceLoader.list_directory("res://resources/gradients")
-	var external_gradients = list_dir_contents(user_data_dir+"/"+"gradients")
-	built_in_gradients.append_array(external_gradients)
-	for i in built_in_gradients:
-		#if i.get_extension() == "tres":
-			gradient_list.append("res://resources/gradients/"+i)
-	printt("Available color mappings:",gradient_list)
+	
 	
 func open_file(file):
 	var license = Engine.get_copyright_info()
@@ -141,7 +132,8 @@ func load_image(filepath : String):
 	var extension = filepath.get_extension().to_lower()
 	if extension in valid_formats:
 		var image = Image.load_from_file(filepath)
-		return image
+		if image:
+			return image
 	else:
 		return FAILED
 
@@ -177,7 +169,7 @@ func image_to_texture(filepath :String):
 				#else:
 					#var texture = load_image_incorrect_extension_fallback(filepath)
 
-
+#FAILED
 func load_image_incorrect_extension_fallback(filepath): #TODO Brute forced, check first bytes to determine format instead
 	var image_data = FileAccess.open(filepath,FileAccess.READ)
 	var buffer = image_data.get_buffer(image_data.get_length())
@@ -278,17 +270,23 @@ func generate_thumbnail(image :Image):
 
 
 func get_clipboard_contents():
-	var clipboard_contents = DisplayServer.clipboard_get()
-	if DisplayServer.clipboard_has_image():
-		var clipboard = DisplayServer.clipboard_get_image()
-		var texture = ImageTexture.create_from_image(clipboard)
-		return texture
-	elif str(clipboard_contents).is_absolute_path():
-		print(clipboard_contents)
-		var texture = image_to_texture(clipboard_contents)
-		return texture
-	else:
-		return clipboard_contents
+	#Fails sometimes, probably data is the same size and doesn't update
+	#Fails after some tries, could be better limited to has image
+	#if not clipboard_contents == DisplayServer.clipboard_get():
+	 
+		clipboard_contents = DisplayServer.clipboard_get()
+		if DisplayServer.clipboard_has_image():
+			var clipboard = DisplayServer.clipboard_get_image()
+			#clipboard.resize(clipboard.get_width()*0.5,clipboard.get_height()*0.5)
+			var texture = ImageTexture.create_from_image(clipboard)
+			return texture
+		elif str(clipboard_contents).is_absolute_path():
+			#print(clipboard_contents)
+			var texture = image_to_texture(clipboard_contents)
+			if texture:
+				return texture
+		#else:
+			#return clipboard_contents
 		
 func copy_to_clipboard(content_path):
 	DisplayServer.clipboard_set(content_path)
@@ -338,3 +336,40 @@ func screen_capture_setup():
 	#for i in available_capture_screens:
 	printt("Current Screen ID: ", DisplayServer.window_get_current_screen())
 		
+
+func desktop_as_texture():
+	#var desktop_texture = ImageTexture.create_from_image(DisplayServer.screen_get_image(System.capture_screen_id))
+	var desktop_capture = DisplayServer.screen_get_image(System.capture_screen_id)
+	desktop_capture.resize(desktop_capture.get_width() * capture_desktop_scale,desktop_capture.get_height()* capture_desktop_scale, capture_desktop_downscale_filtering)
+	var desktop_texture = ImageTexture.create_from_image(desktop_capture)
+	#images.append(desktop_texture)
+	return desktop_texture
+	
+func capture_desktop_custom_command():
+	var output = []
+	var window_name = "root"
+	if OS.has_feature("linux"):
+		var exit_code = OS.execute("import", ["-window","root","-geometry","5%","PNG:-"], output)
+		#var exit_code = OS.execute("import", ["-window","root","JPEG:-","|","xclip -sel clip -t image/jpeg"], output)
+		#var exit_code = OS.execute("import", ["-window",window_name,"PNG:-"], output)
+		#var exit_code = OS.execute("scrot", ["-u","--silent","-","|"], output)
+		return output[0]
+	else:
+		return FAILED
+	
+func reload_image():
+	pass
+	
+func downscale_image(image :Image): #TODO Could be better to keep original image loaded and resize from that
+	image.resize(image.get_width() * image_scaling_factor,image.get_height() * image_scaling_factor,image_interpolation)
+	var texture = ImageTexture.create_from_image(image)
+	return texture
+
+
+func setup_transparent_window():
+	#if System.cli_arguments and System.cli_arguments.has("--transparent"):
+		#print("Transparent window enabled")
+	if transparent_bg:
+		ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",true)
+		ProjectSettings.set_setting("display/window/size/transparent",true)
+		get_viewport().transparent_bg = true

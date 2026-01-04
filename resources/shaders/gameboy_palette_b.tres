@@ -1,0 +1,61 @@
+[gd_resource type="VisualShader" load_steps=5 format=3 uid="uid://r4gcjaykld25"]
+
+[ext_resource type="Script" uid="uid://be15crrxtyeuw" path="res://addons/shaderV/rgba/turnGBPalette.gd" id="1_utyhl"]
+
+[sub_resource type="VisualShaderNodeTexture" id="412"]
+output_port_for_preview = 0
+expanded_output_ports = [0]
+source = 2
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="461"]
+constant = 1.6
+
+[sub_resource type="VisualShaderNodeCustom" id="462"]
+default_input_values = [1, 1.5]
+initialized = true
+script = ExtResource("1_utyhl")
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+
+
+// TurnGameBoyPalette
+#include \"res://addons/shaderV/rgba/turnGBPalette.gdshaderinc\"
+
+void fragment() {
+	vec4 n_out3p0;
+// Texture2D:3
+	n_out3p0 = texture(TEXTURE, UV);
+	float n_out3p4 = n_out3p0.a;
+
+
+// FloatConstant:32
+	float n_out32p0 = 1.600000;
+
+
+	vec3 n_out33p0;
+// TurnGameBoyPalette:33
+	{
+		n_out33p0 = _gameboyPaletteFunc(vec3(n_out3p0.xyz), n_out32p0);
+	}
+
+
+// Output:0
+	COLOR.rgb = n_out33p0;
+	COLOR.a = n_out3p4;
+
+
+}
+"
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(800, -200)
+nodes/fragment/3/node = SubResource("412")
+nodes/fragment/3/position = Vector2(280, -200)
+nodes/fragment/32/node = SubResource("461")
+nodes/fragment/32/position = Vector2(280, -320)
+nodes/fragment/33/node = SubResource("462")
+nodes/fragment/33/position = Vector2(540, -300)
+nodes/fragment/connections = PackedInt32Array(32, 0, 33, 1, 3, 0, 33, 0, 33, 0, 0, 0, 3, 4, 0, 1)

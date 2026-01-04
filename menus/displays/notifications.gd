@@ -13,6 +13,6 @@ func fade_alpha():
 	if anim:
 		anim.kill()
 	anim = create_tween()
-	anim.tween_property(self,"self_modulate:a",1,time*.25)
+	anim.tween_property(self,"self_modulate:a",1,time*.2)
 	anim.set_trans(Tween.TRANS_EXPO)
 	anim.tween_property(self,"self_modulate:a",0,time*2)

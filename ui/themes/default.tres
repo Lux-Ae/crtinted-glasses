@@ -38,6 +38,7 @@ corner_radius_bottom_left = 12
 [resource]
 Button/styles/normal = SubResource("StyleBoxFlat_l84ts")
 CheckButton/colors/button_unchecked_color = Color(1, 1, 1, 1)
+FoldableContainer/font_sizes/font_size = 18
 FoldableContainer/styles/focus = SubResource("StyleBoxEmpty_trpas")
 FoldableContainer/styles/panel = SubResource("StyleBoxFlat_4a5x1")
 FoldableContainer/styles/title_panel = SubResource("StyleBoxFlat_jkqby")

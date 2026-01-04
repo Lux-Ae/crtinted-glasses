@@ -2,3 +2,4 @@
 
 [resource]
 bg_color = Color(0.105882, 0.105882, 0.105882, 0.901961)
+expand_margin_right = 4.0
