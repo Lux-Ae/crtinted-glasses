@@ -26,6 +26,9 @@ var capture_desktop_downscale_filtering = Image.INTERPOLATE_NEAREST
 var capture_desktop_texture_filtering = Image.INTERPOLATE_NEAREST
 var available_capture_screens
 
+#Video Stream Capture
+var capture_camera_feed := false
+
 var monitor_clipboard_for_images := false
 var clipboard_contents
 var reload_image_enabled = false
@@ -34,7 +37,9 @@ var reload_image_enabled = false
 var image_scaling_factor = 1.0
 var image_interpolation = Image.INTERPOLATE_NEAREST
 
-var transparent_bg = true
+var allow_transparent_bg = false
+
+var allow_mouse_passthrough := false: set = setup_mouse_passthrough
 
 func _ready() -> void:
 	#setup_transparent_window() #TODO Set Transparent at runtime
@@ -369,7 +374,20 @@ func downscale_image(image :Image): #TODO Could be better to keep original image
 func setup_transparent_window():
 	#if System.cli_arguments and System.cli_arguments.has("--transparent"):
 		#print("Transparent window enabled")
-	if transparent_bg:
-		ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",true)
-		ProjectSettings.set_setting("display/window/size/transparent",true)
-		get_viewport().transparent_bg = true
+	if allow_transparent_bg:
+		get_window().set_flag(Window.FLAG_TRANSPARENT,allow_transparent_bg) #FAIL Can't be set at runtime but it needs to
+		#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",true)
+		ProjectSettings.set_setting("display/window/size/transparent",allow_transparent_bg)
+		get_viewport().transparent_bg = allow_transparent_bg
+
+func setup_mouse_passthrough(new_value : bool) -> void: #TEST Can't turn off once allowed
+	allow_mouse_passthrough = new_value
+	#print(allow_mouse_passthrough)
+	get_window().set_flag(Window.FLAG_MOUSE_PASSTHROUGH, allow_mouse_passthrough)
+	#print(get_window().get_flag(Window.FLAG_MOUSE_PASSTHROUGH))
+
+		
+func setup_camera_capture():
+	if capture_camera_feed:
+		pass
+	pass

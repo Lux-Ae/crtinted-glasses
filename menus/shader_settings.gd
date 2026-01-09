@@ -22,21 +22,34 @@ func setup_shader(new_shader):
 	
 func list_shader_parameters():
 	parameters = current_shader.get_shader_uniform_list()
-	print(parameters)
+	#print(parameters)
 	for i in parameters:
-		#print(i)
+		print(i)
 		printt(i.name)
-		printt("hint:",i.hint)
-		printt("hint_string:",i.hint_string)
+		#printt("hint:",i.hint)
+		#printt("hint_string:",i.hint_string)
+		parameters_container.material.get_shader_parameter(i.name)
 
 func populate_parameters_list():
 	clear_list()
+	var shader_sample = ColorRect.new()
+	shader_sample.custom_minimum_size.x = 16
+	shader_sample.custom_minimum_size.y = 24
+	var shader_material = ShaderMaterial.new()
+	shader_material.set_shader(current_shader)
+	shader_sample.material = shader_material
+	parameters_container.add_child(shader_sample)
+	print(shader_sample.material)
+	print(shader_sample.material.get_shader_parameter("size"))
+	prints("Shader name:",shader_sample.material.shader.resource_name)
+	
+	System.wait(1)
 	if parameters.is_empty():
 		var label = Label.new()
 		label.text = "No Parameters can be adjusted"
 		#label.mouse_filter = Control.MOUSE_FILTER_PASS
 		parameters_container.add_child(label)
-	
+		return
 	#Everything starts at min value or disabled
 	for i in parameters:
 		var parameter_section = VBoxContainer.new()
@@ -96,7 +109,11 @@ func populate_parameters_list():
 				button.focus_mode = Control.FOCUS_NONE
 				button.custom_minimum_size = Vector2.ONE * 24
 				button.focus_mode = Control.FOCUS_NONE
-				button.color = Color.WHITE
+				#Set default value if found
+				#button.color = Color.WHITE #Force this default
+				if parameters_container.material.get_shader_parameter(str(i.name)):
+					button.color = parameters_container.get_material().get_shader_parameter(str(i.name))
+					
 				parameter_section.add_child(button)
 				button.color_changed.connect(parameter_changed.bind([i.name]))
 				
@@ -121,8 +138,14 @@ func create_slider_parameter(i,parameter_section):
 	slider.min_value = float(i.hint_string.split_floats(",",false)[0])
 	slider.max_value = float(i.hint_string.split_floats(",",false)[1])
 	slider.step = float(i.hint_string.split_floats(",",false)[2])
-	slider.value = float(i.hint_string.split_floats(",",false)[0]) #HACK Min value for everything to be safe, assuming high values can flash
+	#Set default value if found
+	#slider.value = float(i.hint_string.split_floats(",",false)[0]) #HACK Min value for everything to be safe, assuming high values can flash
 	#slider.value = lerp(float(i.hint_string.split_floats(",",false)[0]) , float(i.hint_string.split_floats(",",false)[1]),0.5)
+	printt(i.name)
+	print(parameters_container.get_material().get_shader_parameter(i.name))
+	if parameters_container.get_material().get_shader_parameter(i.name):
+		printt("Default value:", parameters_container.get_material().get_shader_parameter(i.name))
+		slider.value = parameters_container.get_material().get_shader_parameter(i.name)
 	parameter_section.add_child(slider)
 
 	
@@ -146,6 +169,7 @@ func parameter_changed(value,parameter):
 #func parameter_changed(new_value,parameter):
 	#Signals.emit_signal("shader_parameter_changed",[data[0],data[1]])
 	Signals.emit_signal("shader_parameter_changed",[parameter[0],value])
+
 	
 func save_preset():
 	pass

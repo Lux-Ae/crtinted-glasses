@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+#TODO Style guide, separators in or out of subsection or none at all
+#TODO Nodes named as XXsection or remove suffix
+
 @onready var about: AcceptDialog = %About
 
 @onready var shaded_image: TextureRect = %ShadedImage
@@ -32,7 +35,8 @@ extends CanvasLayer
 @onready var mirroring_check_button: CheckButton = %MirroringCheckButton
 
 
-@onready var camera: Camera2D = $"../Camera2D"
+@onready var camera: Camera2D = %Camera2D
+
 #--Theme--
 @onready var theme_button: OptionButton = %ThemeButton
 @onready var bg_color_button: ColorPickerButton = %BGColorPickerButton
@@ -49,28 +53,40 @@ extends CanvasLayer
 @onready var theme_group = [settings,help,parallax_settings] #about dialog should be always readable
 @onready var hide_group = [settings,help,bottom_status_bar,notifications,switch_status,minimap] #parallax_settings not ready yet
 
+#Subsections
+@onready var desktop_capture: FoldableContainer = %DesktopCapture
+
+@onready var mouse_passthrough_button: CheckButton = %MousePassthroughButton
+
+
 func _ready() -> void:
 	set_filetype_filters()
 	set_theme()
 	Signals.shader_parameter_changed.connect(_on_shader_parameter_changed)
-
-func set_theme():
-	_on_bg_color_picker_button_color_changed(Settings.bg_color)
-	for i in theme_group:
-		i.theme = load(Settings.theme_list[Settings.current_theme])
-	Settings.save_settings() #FIXME Saves immediately after loading, should be only on changes
+	hide_unsupported_features()
 	
+
 func set_filetype_filters():
 	var filters = []
 	for i in System.valid_formats:
 		filters.append("*.%s" % i)
 		open_files.filters = filters
 		
+func set_theme():
+	_on_bg_color_picker_button_color_changed(Settings.bg_color)
+	for i in theme_group:
+		i.theme = load(Settings.theme_list[Settings.current_theme])
+	Settings.save_settings() #FIXME Saves immediately after loading, should be only on changes
+
+func hide_unsupported_features():
+	if DisplayServer.get_name() == "Wayland":
+		desktop_capture.hide()
+	
 func apply_settings():
 	pass
 
 func _process(delta: float) -> void:
-	minimap_camera_border.position = ( camera.position / 12.8 )#FIXME Needs to be dynamic
+	minimap_camera_border.position = ( camera.position / 12.8 )#FIXME Needs to be dynamic, not random number
 	minimap_camera_border.position -= ( get_window().size /12.8 ) *0.5
 	minimap_preview.position = get_parent().position /12.8
 	current_zoom.update_zoom_display(camera.zoom.x)
@@ -114,12 +130,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("capture_desktop_toggle"):
 		System.capture_desktop = not System.capture_desktop
 		mirroring_check_button.button_pressed = System.capture_desktop
+
 		if System.capture_desktop:
 			Signals.new_notification.emit("Mirroring Desktop %s" % System.capture_screen_id)
 		else:
 			Signals.new_notification.emit("Desktop Mirroring OFF")
 	
-	
+	if Input.is_action_just_pressed("mouse_passthrough_toggle"):
+		System.allow_mouse_passthrough = not System.allow_mouse_passthrough
+		mouse_passthrough_button.set_pressed_no_signal(System.allow_mouse_passthrough)
+		if System.allow_mouse_passthrough:
+			Signals.new_notification.emit("Mouse Passthrough Enabled")
+		else:
+			Signals.new_notification.emit("Mouse Passthrough Disabled")
 func ghosting_setup():
 		ghosting_toggle_button.button_pressed = ghosting_container.visible
 		if ghosting_container.visible:
@@ -151,7 +174,11 @@ func disable_vfx():
 
 
 func _on_shader_list_item_selected(index: int) -> void:
-	var shader = ResourceLoader.load(Assets.shader_list[index])
+	var shader
+	if "res://" in Assets.shader_list[index]:
+		shader = ResourceLoader.load(Assets.shader_list[index])
+	else:
+		shader = load(Assets.shader_list[index])
 	shaded_image.get_material().set_shader(shader)
 	Signals.shader_changed.emit(shader)
 
@@ -276,10 +303,10 @@ func _on_screen_scale_slider_value_changed(value: float) -> void:
 
 
 func _on_transparent_bg_button_toggled(toggled_on: bool) -> void:
-	#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",toggled_on)
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_TRANSPARENT,toggled_on)
+		#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",toggled_on)
 	ProjectSettings.set_setting("display/window/size/transparent",toggled_on)
 	get_viewport().transparent_bg = toggled_on
-
 
 func _on_opacity_slider_value_changed(value: float) -> void:
 	get_parent().modulate.a = value
@@ -320,3 +347,27 @@ func _on_clipboard_refresh_slider_value_changed(value: float) -> void:
 
 func _on_file_reload_slider_value_changed(value: float) -> void:
 	file_reload_timer.wait_time = value
+
+
+func _on_mouse_passthrough_button_toggled(toggled_on: bool) -> void:
+	System.allow_mouse_passthrough = toggled_on
+
+
+func _on_video_stream_check_button_toggled(toggled_on: bool) -> void:
+	System.capture_camera_feed = toggled_on
+
+
+func _on_glass_mode_button_toggled(toggled_on: bool) -> void:
+	#if OS.has_feature("windows") or OS.has_feature("macos"):
+	get_window().set_flag(Window.FLAG_EXCLUDE_FROM_CAPTURE, toggled_on)
+
+
+func _on_always_on_top_button_toggled(toggled_on: bool) -> void:
+	get_window().set_flag(Window.FLAG_ALWAYS_ON_TOP, toggled_on)
+
+
+func _on_fullscreen_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		get_window().set_mode(Window.MODE_FULLSCREEN)
+	else:
+		get_window().set_mode(Window.MODE_WINDOWED)

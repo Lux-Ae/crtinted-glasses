@@ -36,15 +36,18 @@ var drag_sensibility = 1
 
 var jump_size = 10
 
-@onready var overlay_stack_1: Control = %OverlayStack1 #HACK Do it right
+@onready var overlay_stack: Control = %OverlayStack #HACK Do it right
 
 
 func _ready() -> void:
+	Signals.camera_feed_enabled.connect(setup_image)
 	pivot_offset = get_window().size * 0.5
 	images.append(shaded_image.texture)
 	get_window().files_dropped.connect(on_files_dropped)
 	#get_viewport().render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER #FIXME The root viewport hack breaks this
 	parse_cli_arguments()
+
+
 	
 	
 	#apply_settings()
@@ -157,9 +160,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		#Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX) #TODO capture screen indicator
 		
-	#TODO Ugly workaround, needs a proper way for many overlays that use SCREEN_TEXTURE
+	#TODO Ugly workaround, needs a proper way for many overlay stacks that use SCREEN_TEXTURE
 	if Input.is_physical_key_pressed(KEY_KP_1):
-		overlay_stack_1.visible = not overlay_stack_1.visible
+		overlay_stack.visible = not overlay_stack.visible
 	
 func save_screenshot():
 	await RenderingServer.frame_post_draw

@@ -12,7 +12,7 @@ config_version=5
 
 config/name="CRTintedGlasses"
 config/description="Image viewer with custom shaders to simulate CRT effects and blending, and other retro artifacts, also useable as a generic image viewer with postprocesing."
-config/version="1.3.98"
+config/version="1.4"
 run/main_scene="uid://8x4t7473uuf5"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="CRTinted_glasses"
@@ -272,6 +272,11 @@ clipboard_get_image={
 clipboard_set_image={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"command_or_control_autoremap":true,"alt_pressed":false,"shift_pressed":false,"pressed":false,"keycode":0,"physical_keycode":67,"key_label":0,"unicode":99,"location":0,"echo":false,"script":null)
+]
+}
+mouse_passthrough_toggle={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"command_or_control_autoremap":true,"alt_pressed":false,"shift_pressed":true,"pressed":false,"keycode":0,"physical_keycode":73,"key_label":0,"unicode":73,"location":0,"echo":false,"script":null)
 ]
 }
 

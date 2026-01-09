@@ -2,16 +2,16 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://b3b5l387lsm46"
-path="res://.godot/imported/lut-sweetie-16-dither-only.png-dcc0225ac14e0ac20662f6ced2002d91.ctex3d"
+uid="uid://b5ho5mqi8yxmt"
+path="res://.godot/imported/palette-cga-palette-0-high.png-5d825559984907ce257d98126eea165f.ctex3d"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/luts/lut-sweetie-16-dither-only.png"
-dest_files=["res://.godot/imported/lut-sweetie-16-dither-only.png-dcc0225ac14e0ac20662f6ced2002d91.ctex3d"]
+source_file="res://resources/luts/palette-cga-palette-0-high.png"
+dest_files=["res://.godot/imported/palette-cga-palette-0-high.png-5d825559984907ce257d98126eea165f.ctex3d"]
 
 [params]
 
@@ -25,4 +25,4 @@ compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
 slices/horizontal=16
-slices/vertical=2
+slices/vertical=4

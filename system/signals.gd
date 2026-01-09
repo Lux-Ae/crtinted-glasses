@@ -31,6 +31,9 @@ signal active_gradientmap_changed(gradient)
 #Image handling
 signal image_scale_changed(scaling_factor)
 
+#Other sources
+signal camera_feed_enabled(camera_Texture)
+
 
 #Camera
 signal reset_zoom

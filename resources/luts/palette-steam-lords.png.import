@@ -2,16 +2,16 @@
 
 importer="3d_texture"
 type="CompressedTexture3D"
-uid="uid://cm1px5i11ftc6"
-path="res://.godot/imported/Scale_ordered_dither.png-7c085b4f466b15caf4383f07dc8d2c3f.ctex3d"
+uid="uid://cworg4qthy5dr"
+path="res://.godot/imported/palette-steam-lords.png-5913cc50d4ed8b351502a4455fe41a0f.ctex3d"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/luts/Scale_ordered_dither.png"
-dest_files=["res://.godot/imported/Scale_ordered_dither.png-7c085b4f466b15caf4383f07dc8d2c3f.ctex3d"]
+source_file="res://resources/luts/palette-steam-lords.png"
+dest_files=["res://.godot/imported/palette-steam-lords.png-5913cc50d4ed8b351502a4455fe41a0f.ctex3d"]
 
 [params]
 
@@ -24,5 +24,5 @@ compress/hdr_compression=1
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
-slices/horizontal=2
-slices/vertical=1
+slices/horizontal=16
+slices/vertical=4

@@ -1,3 +1,6 @@
+//**CC0 Ultimate Gameboy (Color) Shader**//
+//** https://godotshaders.com/shader/ultimate-gameboy-color-shader/ **//
+
 shader_type canvas_item;
 render_mode blend_mix;
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
