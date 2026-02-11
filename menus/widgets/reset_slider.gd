@@ -9,8 +9,15 @@ func _ready() -> void:
 	self.mouse_entered.connect(mouse_hover_enter)
 	#self.mouse_exited.connect(func():mouse_hover = false) #Error on instances
 	self.mouse_exited.connect(mouse_hover_exit)
+	#mouse_filter = Control.MOUSE_FILTER_PASS
 	tooltip_text = "Right click to reset to default value"
 	default_value = value
+
+#func _gui_input(event: InputEvent) -> void:
+	#if event is InputEventMouseButton:
+		#if event.button_index in [4,5]:
+			#accept_event()
+			#
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and mouse_hover:# and InputEventMouseButton.button_index == 2:

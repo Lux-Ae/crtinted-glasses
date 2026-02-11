@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
 group_uniforms Wiggle;
-uniform float wiggle : hint_range(0.0, 1.5, 0.01) = 0.03;
+uniform float wiggle : hint_range(0.0, 1.5, 0.01) = 0.0;
 uniform float wiggle_speed : hint_range(0.0, 100.0, 1.0) = 25;
 group_uniforms Smear;
 uniform float smear : hint_range(0.0, 2.0) = 1.0;

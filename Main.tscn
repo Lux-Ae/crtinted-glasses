@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://8x4t7473uuf5"]
+[gd_scene load_steps=71 format=3 uid="uid://8x4t7473uuf5"]
 
 [ext_resource type="Script" uid="uid://cxrti1w4fryp8" path="res://main.gd" id="1_3dxm6"]
 [ext_resource type="Material" uid="uid://c1g0sd4ndct2m" path="res://resources/materials/default_dot_matrix.tres" id="1_x3yn0"]
@@ -6,57 +6,69 @@
 [ext_resource type="Script" uid="uid://bhytki2na8e7k" path="res://menus/ui.gd" id="3_cm0pq"]
 [ext_resource type="Script" uid="uid://dab5pws5esp7p" path="res://experimental/camera_2d.gd" id="3_fos0i"]
 [ext_resource type="PackedScene" uid="uid://s30r4cb8idok" path="res://menus/dialogs/about.tscn" id="3_r0du0"]
-[ext_resource type="Shader" uid="uid://d38fkkks2gdjq" path="res://resources/overlays/cc0_gameboy_recolor_overlay_by_grau.gdshader" id="4_03owx"]
 [ext_resource type="Texture2D" uid="uid://dbg21jwaqota2" path="res://ui/icons/app/v3_vhs_halfsize.png" id="5_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://dnhval71xua26" path="res://experimental/ghosting_container.tscn" id="6_hri7i"]
 [ext_resource type="Script" uid="uid://car5uvtgtew4l" path="res://experimental/parallax.gd" id="6_sqvbp"]
 [ext_resource type="Texture2D" uid="uid://cm7g8r6im0w1u" path="res://ui/icons/app/v5vhs.png" id="7_hri7i"]
 [ext_resource type="Script" uid="uid://busg5c3ojxloa" path="res://menus/widgets/reset_slider.gd" id="7_wkp8b"]
 [ext_resource type="Script" uid="uid://6ruyi64tqrkn" path="res://menus/buttons/shader_list.gd" id="8_03owx"]
-[ext_resource type="Shader" uid="uid://brdm7u0xr2uhj" path="res://resources/overlays/cc0_dot_led_grid.gdshader" id="9_vi5kq"]
+[ext_resource type="Texture2D" uid="uid://btlj73lih4lwj" path="res://resources/screen_shaders/asciirola/edgesASCII.png" id="9_f4ese"]
+[ext_resource type="Shader" uid="uid://brdm7u0xr2uhj" path="res://resources/screen_shaders/cc0_dot_led_grid.gdshader" id="9_vi5kq"]
 [ext_resource type="Script" uid="uid://d1xyqpnjsyhcj" path="res://menus/buttons/data_folder_button.gd" id="9_wkp8b"]
-[ext_resource type="Shader" uid="uid://d0b0mrchorl8b" path="res://resources/overlays/pixelate.gdshader" id="10_ny7u2"]
+[ext_resource type="Shader" uid="uid://d0b0mrchorl8b" path="res://resources/screen_shaders/cc0-pixelate.gdshader" id="10_ny7u2"]
 [ext_resource type="Script" uid="uid://67se0dvw8xvv" path="res://experimental/reveal_light.gd" id="11_20pc6"]
 [ext_resource type="Script" uid="uid://ddfkhhrjk7uu8" path="res://menus/buttons/screenshot_folder_button.gd" id="11_c2ibq"]
 [ext_resource type="Script" uid="uid://wbguqt7xe5k5" path="res://menus/displays/filename.gd" id="12_5vvyt"]
+[ext_resource type="Shader" uid="uid://6ywhilchte8x" path="res://resources/screen_shaders/mit_sobel_arlez80.gdshader" id="12_gngx1"]
 [ext_resource type="Script" uid="uid://df2d654a1nte6" path="res://menus/displays/notifications.gd" id="13_c6i3y"]
 [ext_resource type="Script" uid="uid://c62wfw3r1lgcc" path="res://menus/displays/title.gd" id="13_o7g6l"]
+[ext_resource type="Texture2D" uid="uid://dvd7muuo4ll4p" path="res://resources/frame_bezels/test_frame_rounded.png" id="13_x3yn0"]
 [ext_resource type="Texture2D" uid="uid://bpbn081v4m2xg" path="res://resources/gradients/warm_soft.tres" id="14_5mkgo"]
+[ext_resource type="Shader" uid="uid://byslpuwnx5q8r" path="res://resources/screen_shaders/asciirola/mit-acerola_ascii_no_edge_detect-by-dan-custom.gdshader" id="14_c2s76"]
+[ext_resource type="Shader" uid="uid://cpndn0i344i" path="res://resources/screen_shaders/n64_rdp/mit-n64-rdp-layer2.gdshader" id="14_rchyr"]
 [ext_resource type="Script" uid="uid://bg6q62hgd54n0" path="res://menus/buttons/theme_select_button.gd" id="15_3b0ty"]
+[ext_resource type="Texture2D" uid="uid://chfeot0onocn6" path="res://resources/screen_shaders/asciirola/ascii.png" id="15_f4ese"]
+[ext_resource type="Shader" uid="uid://bh1fjvhqu3mw2" path="res://resources/screen_shaders/n64_rdp/mit-n64-rdp-layer1.gdshader" id="15_pljue"]
 [ext_resource type="StyleBox" uid="uid://f80tjqnqxmus" path="res://ui/styleboxes/label_bg.tres" id="16_kjvhd"]
 [ext_resource type="Script" uid="uid://c65f22uteqpua" path="res://menus/buttons/color_correction_option_button.gd" id="17_w3rk5"]
 [ext_resource type="Script" uid="uid://cglnelekdre8b" path="res://menus/buttons/tone_mapping_option_button.gd" id="18_5mvff"]
 [ext_resource type="Script" uid="uid://mmsgk74no4uy" path="res://menus/displays/help.gd" id="18_hri7i"]
+[ext_resource type="Script" uid="uid://b4o44qpukqboh" path="res://experimental/bezel_container.gd" id="18_pljue"]
+[ext_resource type="Texture2D" uid="uid://x13hopgmo23w" path="res://ui/icons/app/icon.png" id="18_rchyr"]
 [ext_resource type="StyleBox" uid="uid://dfnfk0ilksm25" path="res://ui/styleboxes/black_panel.tres" id="19_2gh4u"]
 [ext_resource type="Script" uid="uid://dk7bimbqepqh8" path="res://menus/displays/thumbnail_grid.gd" id="19_5tuhn"]
 [ext_resource type="Script" uid="uid://beuiwy7kun22b" path="res://menus/buttons/screens_available.gd" id="20_oye8v"]
 [ext_resource type="Script" uid="uid://c615doth6wedl" path="res://menus/shader_settings.gd" id="21_3ccbu"]
 [ext_resource type="Script" uid="uid://wey7q71dfcsh" path="res://menus/displays/switch_status.gd" id="21_mxvw5"]
 [ext_resource type="Texture2D" uid="uid://b5ol76fscyeyq" path="res://resources/textures/switch_off.tres" id="23_hhcpw"]
+[ext_resource type="Texture2D" uid="uid://bgurbhtyo0klj" path="res://ui/icons/material_icons/content_copy_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="24_38apo"]
 [ext_resource type="Texture2D" uid="uid://b6awlfpfkiwnx" path="res://resources/textures/switch_on.tres" id="24_mxvw5"]
+[ext_resource type="Texture2D" uid="uid://fbltbgj8dkad" path="res://ui/icons/material_icons/content_paste_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="25_khphd"]
 [ext_resource type="Script" uid="uid://dykdw6c42pauh" path="res://menus/buttons/glass_mode_button.gd" id="26_1w2xm"]
+[ext_resource type="Texture2D" uid="uid://c1je3b0g4gcsf" path="res://ui/icons/material_icons/screenshot_frame_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="26_g4yo4"]
 [ext_resource type="Script" uid="uid://c32ekf3d0xhu8" path="res://menus/buttons/current_zoom.gd" id="26_gb15f"]
+[ext_resource type="Script" uid="uid://c8tiruph4fqcb" path="res://menus/buttons/paste.gd" id="26_im7ls"]
 [ext_resource type="Script" uid="uid://dbt3rshxg4s1h" path="res://experimental/camera_capture.gd" id="26_x3yn0"]
+[ext_resource type="Script" uid="uid://jjh1n0jkm5r6" path="res://menus/buttons/take_screenshot.gd" id="27_khphd"]
+[ext_resource type="Script" uid="uid://cuu32mpfucvot" path="res://menus/buttons/target_fps.gd" id="28_1w2xm"]
+[ext_resource type="Texture2D" uid="uid://bfm84srjkdhum" path="res://ui/icons/material_icons/folder_open_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="29_im7ls"]
 [ext_resource type="Script" uid="uid://dluw4cqcipspl" path="res://experimental/minimap.gd" id="30_40n85"]
 [ext_resource type="Texture2D" uid="uid://bikotd3lb48qr" path="res://ui/icons/app/v3_vhs_minimap.png" id="32_sph85"]
-
-[sub_resource type="Gradient" id="Gradient_wkp8b"]
-offsets = PackedFloat32Array(0.878261)
-colors = PackedColorArray(0.955963, 0.955963, 0.955963, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_20pc6"]
-gradient = SubResource("Gradient_wkp8b")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-metadata/_snap_enabled = true
+[ext_resource type="Texture2D" uid="uid://bjbtqsey16cp0" path="res://ui/icons/material_icons/menu_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="41_jt61w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kjvhd"]
-shader = ExtResource("4_03owx")
-shader_parameter/whiteColor = Color(0.961, 0.98, 0.937, 1)
-shader_parameter/lightGreyColor = Color(0.549, 0.749, 0.039, 1)
-shader_parameter/darkGreyColor = Color(0.18, 0.451, 0.125, 1)
-shader_parameter/blackColor = Color(0, 0.247, 0, 1)
+shader = ExtResource("15_pljue")
+shader_parameter/dither_mode = 0
+shader_parameter/enable_dither = true
+shader_parameter/random_dither_animate = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rchyr"]
+shader = ExtResource("14_c2s76")
+shader_parameter/_enable_color = true
+shader_parameter/_ascii_tex = ExtResource("15_f4ese")
+shader_parameter/_ascii_edge_tex = ExtResource("9_f4ese")
+shader_parameter/_char_size = 12.0
+shader_parameter/_char_count = 10.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x3yn0"]
 shader = ExtResource("10_ny7u2")
@@ -79,9 +91,45 @@ shader_parameter/curvature = 0.0
 shader_parameter/enable_dither = true
 shader_parameter/enable_flicker = true
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jt61w"]
+shader = ExtResource("12_gngx1")
+shader_parameter/alpha = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y1tbi"]
+shader = ExtResource("14_rchyr")
+shader_parameter/enable_dither_filter = true
+shader_parameter/enable_horizontal_blur = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nx4yo"]
+shader = ExtResource("14_rchyr")
+shader_parameter/enable_dither_filter = true
+shader_parameter/enable_horizontal_blur = true
+
+[sub_resource type="Environment" id="Environment_pljue"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 2.0
+glow_strength = 0.79
+glow_bloom = 0.5
+glow_blend_mode = 3
+
+[sub_resource type="World3D" id="World3D_nx4yo"]
+environment = SubResource("Environment_pljue")
+
+[sub_resource type="Gradient" id="Gradient_wkp8b"]
+offsets = PackedFloat32Array(0.878261)
+colors = PackedColorArray(0.955963, 0.955963, 0.955963, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_20pc6"]
+gradient = SubResource("Gradient_wkp8b")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
 [sub_resource type="Environment" id="Environment_uu6xs"]
 glow_levels/1 = 1.6
-glow_intensity = 0.62
+glow_intensity = 0.5
 glow_strength = 0.92
 glow_bloom = 0.15
 glow_blend_mode = 1
@@ -144,6 +192,140 @@ grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("5_kjvhd")
+
+[node name="ShaderStack" type="Control" parent="ShadedImage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OverlayImage" type="ColorRect" parent="ShadedImage/ShaderStack"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_kjvhd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(32, 32)
+mouse_filter = 2
+
+[node name="OverlayStack" type="Control" parent="ShadedImage/ShaderStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackBufferCopy5" type="BackBufferCopy" parent="ShadedImage/ShaderStack/OverlayStack"]
+copy_mode = 2
+
+[node name="OverlayStack" type="ColorRect" parent="ShadedImage/ShaderStack/OverlayStack/BackBufferCopy5"]
+material = SubResource("ShaderMaterial_rchyr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 3786.0
+offset_bottom = 3786.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackBufferCopy2" type="BackBufferCopy" parent="ShadedImage/ShaderStack/OverlayStack"]
+visible = false
+copy_mode = 2
+
+[node name="OverlayStack" type="ColorRect" parent="ShadedImage/ShaderStack/OverlayStack/BackBufferCopy2"]
+material = SubResource("ShaderMaterial_x3yn0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 3786.0
+offset_bottom = 3786.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="ShadedImage/ShaderStack/OverlayStack"]
+visible = false
+copy_mode = 2
+
+[node name="OverlayStack" type="ColorRect" parent="ShadedImage/ShaderStack/OverlayStack/BackBufferCopy"]
+material = SubResource("ShaderMaterial_5mkgo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 3786.0
+offset_bottom = 3786.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackBufferCopy3" type="BackBufferCopy" parent="ShadedImage/ShaderStack/OverlayStack"]
+visible = false
+copy_mode = 2
+
+[node name="OverlayStack" type="ColorRect" parent="ShadedImage/ShaderStack/OverlayStack/BackBufferCopy3"]
+material = SubResource("ShaderMaterial_jt61w")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 3786.0
+offset_bottom = 3786.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackBufferCopy4" type="BackBufferCopy" parent="ShadedImage/ShaderStack/OverlayStack"]
+visible = false
+copy_mode = 2
+
+[node name="OverlayStack" type="ColorRect" parent="ShadedImage/ShaderStack/OverlayStack/BackBufferCopy4"]
+material = SubResource("ShaderMaterial_y1tbi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 3786.0
+offset_bottom = 3786.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackBufferCopy6" type="BackBufferCopy" parent="ShadedImage/ShaderStack/OverlayStack"]
+visible = false
+copy_mode = 2
+
+[node name="OverlayStack" type="ColorRect" parent="ShadedImage/ShaderStack/OverlayStack/BackBufferCopy6"]
+material = SubResource("ShaderMaterial_nx4yo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 3786.0
+offset_bottom = 3786.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Parallax" type="Node2D" parent="."]
 unique_name_in_owner = true
@@ -210,32 +392,18 @@ stretch_mode = 3
 unique_name_in_owner = true
 top_level = true
 ignore_rotation = false
+position_smoothing_speed = 16.0
 script = ExtResource("3_fos0i")
-
-[node name="RevealLight" type="PointLight2D" parent="."]
-visible = false
-blend_mode = 2
-shadow_enabled = true
-texture = SubResource("GradientTexture2D_20pc6")
-texture_scale = 2.0
-script = ExtResource("11_20pc6")
 
 [node name="Overlays" type="CanvasLayer" parent="."]
 
-[node name="OverlayImage" type="ColorRect" parent="Overlays"]
+[node name="GhostingContainer" parent="Overlays" instance=ExtResource("6_hri7i")]
 unique_name_in_owner = true
 visible = false
-material = SubResource("ShaderMaterial_kjvhd")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(32, 32)
-mouse_filter = 2
+top_level = true
+texture_repeat = 2
 
-[node name="OverlayStack" type="Control" parent="Overlays"]
-unique_name_in_owner = true
+[node name="Bezel" type="Control" parent="Overlays"]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -245,44 +413,108 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="BackBufferCopy2" type="BackBufferCopy" parent="Overlays/OverlayStack"]
-visible = false
-copy_mode = 2
+[node name="Bezel" type="TextureRect" parent="Overlays/Bezel"]
+self_modulate = Color(1, 1, 1, 0.95000005)
+clip_children = 2
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_x3yn0")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="OverlayStack" type="ColorRect" parent="Overlays/OverlayStack/BackBufferCopy2"]
-material = SubResource("ShaderMaterial_x3yn0")
+[node name="BezelContainer" type="SubViewportContainer" parent="Overlays/Bezel/Bezel"]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -100.0
-offset_right = 3786.0
-offset_bottom = 3786.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+stretch = true
+script = ExtResource("18_pljue")
 
-[node name="BackBufferCopy" type="BackBufferCopy" parent="Overlays/OverlayStack"]
-copy_mode = 2
+[node name="SubViewport" type="SubViewport" parent="Overlays/Bezel/Bezel/BezelContainer"]
+disable_3d = true
+own_world_3d = true
+world_3d = SubResource("World3D_nx4yo")
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1280, 960)
+render_target_update_mode = 0
 
-[node name="OverlayStack" type="ColorRect" parent="Overlays/OverlayStack/BackBufferCopy"]
-material = SubResource("ShaderMaterial_5mkgo")
+[node name="HBoxContainer" type="HBoxContainer" parent="Overlays/Bezel/Bezel/BezelContainer/SubViewport"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -100.0
-offset_right = 3786.0
-offset_bottom = 3786.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+theme_override_constants/separation = 1024
+alignment = 1
 
-[node name="GhostingContainer" parent="Overlays" instance=ExtResource("6_hri7i")]
+[node name="ReflectionL" type="TextureRect" parent="Overlays/Bezel/Bezel/BezelContainer/SubViewport/HBoxContainer"]
 unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("18_rchyr")
+
+[node name="ReflectionR" type="TextureRect" parent="Overlays/Bezel/Bezel/BezelContainer/SubViewport/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("18_rchyr")
+flip_h = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlays/Bezel/Bezel/BezelContainer/SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 720
+alignment = 1
+
+[node name="ReflectionU" type="TextureRect" parent="Overlays/Bezel/Bezel/BezelContainer/SubViewport/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("18_rchyr")
+flip_v = true
+
+[node name="ReflectionD" type="TextureRect" parent="Overlays/Bezel/Bezel/BezelContainer/SubViewport/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("18_rchyr")
+
+[node name="Bezel2" type="TextureRect" parent="Overlays/Bezel"]
+self_modulate = Color(1, 1, 1, 0.5)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_x3yn0")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BezelRoot" type="TextureRect" parent="Overlays"]
 visible = false
-top_level = true
-texture_repeat = 2
+texture_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_x3yn0")
+stretch_mode = 6
+
+[node name="RevealLight" type="PointLight2D" parent="."]
+visible = false
+blend_mode = 2
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_20pc6")
+texture_scale = 2.0
+script = ExtResource("11_20pc6")
 
 [node name="NodeOnly" type="Node" parent="."]
 
@@ -307,10 +539,8 @@ script = ExtResource("3_cm0pq")
 
 [node name="Settings" type="PanelContainer" parent="UI"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 128)
-anchors_preset = -1
-anchor_left = -0.00078125
-anchor_right = -0.00078125
+custom_minimum_size = Vector2(272, 128)
+anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 272.0
 grow_vertical = 2
@@ -320,10 +550,10 @@ metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/Settings"]
 layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/Settings/MarginContainer"]
 layout_mode = 2
@@ -331,9 +561,10 @@ horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
 [node name="ListSections" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer"]
+custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
 layout_mode = 2
@@ -342,26 +573,57 @@ text = "Lux's CRT Image viewer"
 horizontal_alignment = 1
 script = ExtResource("13_o7g6l")
 
-[node name="Open" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
+[node name="Open" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
 layout_mode = 2
 
-[node name="Files" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open"]
+[node name="Hbox" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open"]
+layout_mode = 2
+
+[node name="Files" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open/Hbox"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "Open File"
 
-[node name="Folder" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open"]
+[node name="Folder" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open/Hbox"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "Open Folder"
 
-[node name="ScreenshotFolderButton" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
+[node name="Hbox2" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open"]
+layout_mode = 2
+
+[node name="Copy" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open/Hbox2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Copy"
+icon = ExtResource("24_38apo")
+
+[node name="Paste" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open/Hbox2"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Paste"
+icon = ExtResource("25_khphd")
+script = ExtResource("26_im7ls")
+
+[node name="TakeScreenshot" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open"]
+layout_mode = 2
+tooltip_text = "Saved captures from CRTinted Glasses go here"
+focus_mode = 0
+text = "Save Screenshot"
+icon = ExtResource("26_g4yo4")
+script = ExtResource("27_khphd")
+
+[node name="ScreenshotFolderButton" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open"]
 layout_mode = 2
 tooltip_text = "Saved captures from CRTinted Glasses go here"
 focus_mode = 0
 text = "Open screenshot folder"
+icon = ExtResource("29_im7ls")
 script = ExtResource("11_c2ibq")
 
 [node name="HSeparator" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
@@ -412,7 +674,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 focus_mode = 0
 max_value = 8.0
-step = 0.1
+step = 0.05
 value = 1.0
 script = ExtResource("7_wkp8b")
 
@@ -431,7 +693,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 focus_mode = 0
 max_value = 8.0
-step = 0.1
+step = 0.05
 value = 1.0
 script = ExtResource("7_wkp8b")
 
@@ -498,30 +760,7 @@ popup/item_0/id = 1
 popup/item_1/text = "LINEAR"
 popup/item_1/id = 4
 
-[node name="HSeparator3" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
-layout_mode = 2
-mouse_filter = 1
-
-[node name="ShaderList2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
-layout_mode = 2
-text = "Shaders"
-horizontal_alignment = 1
-
-[node name="ShaderList" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
-custom_minimum_size = Vector2(0, 16)
-layout_mode = 2
-focus_mode = 0
-script = ExtResource("8_03owx")
-
-[node name="DataFolderButton" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
-layout_mode = 2
-tooltip_text = "Add custom 2D shaders  compatible with Godot 4.4
-Custom shaders can't be adjusted"
-focus_mode = 0
-text = "Open shader folder"
-script = ExtResource("9_wkp8b")
-
-[node name="HSeparator4" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
+[node name="HSeparator3" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ImageProperties"]
 layout_mode = 2
 mouse_filter = 1
 
@@ -531,24 +770,73 @@ mouse_filter = 1
 title = "Shader Parameters"
 script = ExtResource("21_3ccbu")
 
-[node name="ParametersContainer" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings"]
+layout_mode = 2
+
+[node name="ShadersMenu" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer"]
+layout_mode = 2
+
+[node name="ShaderList2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu"]
+layout_mode = 2
+text = "Shader List"
+horizontal_alignment = 1
+
+[node name="ShaderList" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+focus_mode = 0
+clip_text = true
+fit_to_longest_item = false
+script = ExtResource("8_03owx")
+
+[node name="Spacer" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="SaveShaderPreset" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu"]
+layout_mode = 2
+focus_mode = 0
+text = "Save Preset"
+
+[node name="LoadShaderPreset" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu"]
+layout_mode = 2
+focus_mode = 0
+text = "Load Preset"
+
+[node name="DataFolderButton" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu"]
+layout_mode = 2
+tooltip_text = "Add custom shaders in this folder
+gdshaders for canvas_item compatible with Godot 4.4"
+focus_mode = 0
+text = "Open shader folder"
+script = ExtResource("9_wkp8b")
+
+[node name="HSeparator" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu"]
+layout_mode = 2
+
+[node name="ShaderParams" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu"]
+layout_mode = 2
+text = "Shader Parameters"
+horizontal_alignment = 1
+
+[node name="ParametersContainer" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer"]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_3ccbu")
 layout_mode = 2
 
-[node name="ShaderInfoExample" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="ShaderInfoExample" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 visible = false
 layout_mode = 2
 text = "Title -Author-Source"
 
-[node name="Parameter" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="Parameter" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter"]
 layout_mode = 2
 text = "Mask Type"
 
-[node name="Option" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter"]
+[node name="Option" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -567,14 +855,14 @@ popup/item_4/id = 4
 popup/item_5/text = "Slot Mask"
 popup/item_5/id = 5
 
-[node name="Parameter2" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="Parameter2" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter2"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter2"]
 layout_mode = 2
 text = "Screen Curvature"
 
-[node name="LensSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter2"]
+[node name="LensSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter2"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -583,14 +871,14 @@ step = 0.01
 script = ExtResource("7_wkp8b")
 default_value = 0.0
 
-[node name="Parameter3" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="Parameter3" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter3"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter3"]
 layout_mode = 2
 text = "Sharpness"
 
-[node name="SharpnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter3"]
+[node name="SharpnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter3"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -601,14 +889,14 @@ value = 0.5
 script = ExtResource("7_wkp8b")
 default_value = 0.5
 
-[node name="Parameter4" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="Parameter4" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter4"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter4"]
 layout_mode = 2
 text = "Color Offset"
 
-[node name="ColorOffsetSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter4"]
+[node name="ColorOffsetSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter4"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -619,14 +907,14 @@ value = 0.3999999999999999
 script = ExtResource("7_wkp8b")
 default_value = 0.4
 
-[node name="Parameter5" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="Parameter5" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter5"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter5"]
 layout_mode = 2
 text = "Brightness"
 
-[node name="ShaderBrightnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter5"]
+[node name="ShaderBrightnessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter5"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -635,16 +923,16 @@ step = 0.01
 value = 1.0
 script = ExtResource("7_wkp8b")
 
-[node name="Parameter6" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="Parameter6" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter6"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter6"]
 layout_mode = 2
 tooltip_text = "Not sure but it's an option"
 mouse_filter = 1
 text = "Aspect"
 
-[node name="AspectSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter6"]
+[node name="AspectSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter6"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -655,16 +943,16 @@ value = 0.75
 script = ExtResource("7_wkp8b")
 default_value = 0.75
 
-[node name="Parameter7" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="Parameter7" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter7"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter7"]
 layout_mode = 2
 tooltip_text = "Move to the right when you have oval shaped artifacts"
 mouse_filter = 1
 text = "Min Scanline Thickness"
 
-[node name="ScanlineThicknessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter7"]
+[node name="ScanlineThicknessSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter7"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -675,16 +963,16 @@ value = 0.6
 script = ExtResource("7_wkp8b")
 default_value = 0.6
 
-[node name="Parameter8" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="Parameter8" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter8"]
+[node name="Name" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter8"]
 layout_mode = 2
 tooltip_text = "Please don't"
 mouse_filter = 1
 text = "Screen Wobble"
 
-[node name="WobbleSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter8"]
+[node name="WobbleSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter8"]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -693,19 +981,7 @@ step = 0.01
 script = ExtResource("7_wkp8b")
 default_value = 0.0
 
-[node name="SaveShaderPreset" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
-visible = false
-layout_mode = 2
-focus_mode = 0
-text = "Save Preset"
-
-[node name="LoadShaderPreset" type="Button" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
-visible = false
-layout_mode = 2
-focus_mode = 0
-text = "Load Preset"
-
-[node name="HSeparator2" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer"]
+[node name="HSeparator2" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer"]
 layout_mode = 2
 
 [node name="PostprocessingSection" type="FoldableContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
@@ -745,9 +1021,9 @@ focus_mode = 0
 min_value = 0.1
 max_value = 1.0
 step = 0.01
-value = 0.62
+value = 0.5
 script = ExtResource("7_wkp8b")
-default_value = 0.62
+default_value = 0.5
 
 [node name="ColorCorrection2" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/PostprocessingSection/PostprocessingList"]
 layout_mode = 2
@@ -771,6 +1047,7 @@ focus_mode = 0
 [node name="ColorCorrectionOptionButton" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/PostprocessingSection/PostprocessingList/ColorCorrection2"]
 unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
 script = ExtResource("17_w3rk5")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/PostprocessingSection/PostprocessingList/ColorCorrection2"]
@@ -884,7 +1161,7 @@ size_flags_horizontal = 3
 tooltip_text = "Warning can make sudden flashing screens and other trippy effects"
 mouse_filter = 1
 mouse_default_cursor_shape = 6
-text = "Ghosting !!!"
+text = "Ghosting"
 
 [node name="GhostingToggleButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -922,29 +1199,45 @@ text = "Fade time"
 layout_mode = 2
 focus_mode = 0
 min_value = 0.05
-max_value = 0.8
+max_value = 1.0
 step = 0.01
 value = 0.16
 script = ExtResource("7_wkp8b")
 default_value = 0.16
 
-[node name="FrameDelay" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer"]
+[node name="HSeparator7" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer"]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/FrameDelay"]
+[node name="TargetFPS" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer"]
 layout_mode = 2
-mouse_filter = 1
-text = "Frame Delay WIP"
+script = ExtResource("28_1w2xm")
 
-[node name="FrameDelaySlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/FrameDelay"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/TargetFPS"]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/TargetFPS/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Target FPS"
+
+[node name="CheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/TargetFPS/HBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="TargetFPSSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/TargetFPS"]
+layout_mode = 2
+tooltip_text = "0 = Uncapped"
 focus_mode = 0
-max_value = 30.0
+max_value = 60.0
+step = 0.01
+value = 60.0
 script = ExtResource("7_wkp8b")
 default_value = 0.0
 
-[node name="HSeparator7" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer"]
+[node name="Warning" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/TargetFPS"]
 layout_mode = 2
+size_flags_horizontal = 3
+text = "Low FPS affect App responsiveness"
 
 [node name="DesktopCapture" type="FoldableContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
 unique_name_in_owner = true
@@ -976,9 +1269,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Source Screen"
 
-[node name="ScreensAvailable" type="SpinBox" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/HBoxContainer"]
+[node name="ScreensAvailable" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-max_value = 0.0
+size_flags_horizontal = 3
+focus_mode = 0
 alignment = 1
 script = ExtResource("20_oye8v")
 
@@ -992,6 +1286,7 @@ text = "Source Scale"
 
 [node name="ScreenScaleSlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/HBoxContainer3"]
 layout_mode = 2
+focus_mode = 0
 min_value = 0.01
 max_value = 1.0
 step = 0.01
@@ -1120,6 +1415,7 @@ text = "Feed Image Format"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+focus_mode = 0
 alignment = 1
 selected = 0
 item_count = 4
@@ -1150,25 +1446,25 @@ stretch_mode = 5
 layout_mode = 2
 mouse_filter = 1
 
-[node name="ThemeSection" type="FoldableContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
+[node name="Theme" type="FoldableContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections"]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 mouse_filter = 1
 title = "Theme"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme"]
 layout_mode = 2
 
-[node name="Theme" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer"]
+[node name="Theme" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer/Theme"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Theme"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 text = "Theme"
 
-[node name="ThemeButton" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer/Theme"]
+[node name="ThemeButton" type="OptionButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Theme"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1176,29 +1472,29 @@ focus_mode = 0
 alignment = 2
 script = ExtResource("15_3b0ty")
 
-[node name="Background" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer"]
+[node name="Background" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer"]
 layout_mode = 2
 
-[node name="Color" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer/Background"]
+[node name="Color" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Background"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer/Background/Color"]
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Background/Color"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 text = "Background Color"
 
-[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer/Background/Color"]
+[node name="BGColorPickerButton" type="ColorPickerButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Background/Color"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_sqvbp")
 
-[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer/Background/Color"]
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Background/Color"]
 layout_mode = 2
 
-[node name="Spacer3" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer"]
+[node name="Spacer3" type="HSeparator" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer"]
 layout_mode = 2
 mouse_filter = 1
 
@@ -1363,7 +1659,8 @@ layout_mode = 2
 
 [node name="Disclaimer" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
 layout_mode = 2
-text = "Features below are WIP"
+text = "Features below are WIP
+or planned"
 
 [node name="TransparentBG" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
 layout_mode = 2
@@ -1397,6 +1694,73 @@ script = ExtResource("7_wkp8b")
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 mouse_filter = 2
+
+[node name="HDR2D2" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/HDR2D2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/HDR2D2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "HDR2D"
+
+[node name="CheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/HDR2D2/HBoxContainer"]
+layout_mode = 2
+
+[node name="GlassModeFollow" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/GlassModeFollow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/GlassModeFollow/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Glass Mode Hover"
+
+[node name="CheckButton" type="CheckButton" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/GlassModeFollow/HBoxContainer"]
+layout_mode = 2
+
+[node name="Placeholder3" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+text = "VSync"
+
+[node name="Placeholder4" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+text = "(Glass Mode) Follow Window"
+
+[node name="Placeholder5" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+text = "Recently used"
+
+[node name="Placeholder6" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+text = "Start with last used preset"
+
+[node name="Placeholder8" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+text = "Shader Preset"
+
+[node name="Placeholder9" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+text = "Config Preset"
+
+[node name="FrameDelay" type="VBoxContainer" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/FrameDelay"]
+layout_mode = 2
+mouse_filter = 1
+text = "Ghosting Frame Delay"
+
+[node name="FrameDelaySlider" type="HSlider" parent="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/FrameDelay"]
+layout_mode = 2
+focus_mode = 0
+max_value = 30.0
+script = ExtResource("7_wkp8b")
+default_value = 0.0
 
 [node name="ParallaxSettings" type="FoldableContainer" parent="UI"]
 unique_name_in_owner = true
@@ -1819,6 +2183,17 @@ border_color = Color(1, 1, 1, 1)
 border_width = 1.5
 editor_only = false
 
+[node name="HideUI" type="Button" parent="UI"]
+self_modulate = Color(1, 1, 1, 0.5)
+custom_minimum_size = Vector2(32, 32)
+offset_right = 28.0
+offset_bottom = 28.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+focus_mode = 0
+icon = ExtResource("41_jt61w")
+icon_alignment = 1
+
 [node name="ImageGrid" type="CanvasLayer" parent="."]
 layer = 3
 
@@ -1844,21 +2219,21 @@ script = ExtResource("19_5tuhn")
 
 [connection signal="timeout" from="NodeOnly/FileReloadTimer" to="." method="_on_file_reload_timer_timeout"]
 [connection signal="timeout" from="NodeOnly/ClipboardMonitorTimer" to="." method="_on_clipboard_monitor_timer_timeout"]
-[connection signal="pressed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open/Files" to="UI" method="_on_files_pressed"]
-[connection signal="pressed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open/Folder" to="UI" method="_on_folder_pressed"]
+[connection signal="pressed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open/Hbox/Files" to="UI" method="_on_files_pressed"]
+[connection signal="pressed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Open/Hbox/Folder" to="UI" method="_on_folder_pressed"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ImageProperties/Resolution/ResolutionSlider" to="UI" method="_on_resolution_slider_value_changed"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ImageProperties/Scale/ScaleXSlider" to="UI" method="_on_scale_x_slider_value_changed"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ImageProperties/Scale2/ScaleYSlider" to="UI" method="_on_scale_y_slider_value_changed"]
 [connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ImageProperties/HBoxContainer/TextureFilterOptionButton" to="UI" method="_on_texture_filter_option_button_item_selected"]
-[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderList" to="UI" method="_on_shader_list_item_selected"]
-[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter/Option" to="UI" method="_on_option_item_selected"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter2/LensSlider" to="UI" method="_on_lens_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter3/SharpnessSlider" to="UI" method="_on_sharpness_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter4/ColorOffsetSlider" to="UI" method="_on_color_offset_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter5/ShaderBrightnessSlider" to="UI" method="_on_shader_brightness_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter6/AspectSlider" to="UI" method="_on_aspect_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter7/ScanlineThicknessSlider" to="UI" method="_on_scanline_thickness_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/ParametersContainer/Parameter8/WobbleSlider" to="UI" method="_on_wobble_slider_value_changed"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ShadersMenu/ShaderList" to="UI" method="_on_shader_list_item_selected"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter/Option" to="UI" method="_on_option_item_selected"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter2/LensSlider" to="UI" method="_on_lens_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter3/SharpnessSlider" to="UI" method="_on_sharpness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter4/ColorOffsetSlider" to="UI" method="_on_color_offset_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter5/ShaderBrightnessSlider" to="UI" method="_on_shader_brightness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter6/AspectSlider" to="UI" method="_on_aspect_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter7/ScanlineThicknessSlider" to="UI" method="_on_scanline_thickness_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ShaderSettings/VBoxContainer/ParametersContainer/Parameter8/WobbleSlider" to="UI" method="_on_wobble_slider_value_changed"]
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/PostprocessingSection/PostprocessingList/BloomSettings/Bloom/BloomCheckButton" to="UI" method="_on_bloom_check_button_toggled"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/PostprocessingSection/PostprocessingList/BloomSettings/BloomIntensitySlider" to="UI" method="_on_bloom_intensity_slider_value_changed"]
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/PostprocessingSection/PostprocessingList/ColorCorrection2/ColorCorrection/ColorCorrectionCheckButton" to="UI" method="_on_color_correction_check_button_toggled"]
@@ -1871,15 +2246,15 @@ script = ExtResource("19_5tuhn")
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/HBoxContainer/GhostingToggleButton" to="UI" method="_on_ghosting_toggle_button_toggled"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/Persistence/GhostingPersistenceSlider" to="UI" method="_on_ghosting_persistence_slider_value_changed"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/FadeTime/GhostingFadeOutSlider" to="UI" method="_on_ghosting_fade_out_slider_value_changed"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/FrameDelay/FrameDelaySlider" to="UI" method="_on_frame_delay_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/TargetFPS/TargetFPSSlider" to="UI" method="_on_target_fps_slider_value_changed"]
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/HBoxContainer2/MirroringCheckButton" to="UI" method="_on_mirroring_check_button_toggled"]
-[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/HBoxContainer/ScreensAvailable" to="UI" method="_on_screens_available_value_changed"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/HBoxContainer/ScreensAvailable" to="UI" method="_on_screens_available_item_selected"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/HBoxContainer3/ScreenScaleSlider" to="UI" method="_on_screen_scale_slider_value_changed"]
 [connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/HBoxContainer4/DesktopDownscaleFilterOptionButton" to="UI" method="_on_desktop_downscale_filter_option_button_item_selected"]
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/DesktopCapture/VBoxContainer/GlassMode/GlassModeButton" to="UI" method="_on_glass_mode_button_toggled"]
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/CameraCapture/VBoxContainer/HBoxContainer2/VideoStreamCheckButton" to="UI" method="_on_video_stream_check_button_toggled"]
-[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer/Theme/ThemeButton" to="UI" method="_on_theme_button_item_selected"]
-[connection signal="color_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/ThemeSection/VBoxContainer/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
+[connection signal="item_selected" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Theme/ThemeButton" to="UI" method="_on_theme_button_item_selected"]
+[connection signal="color_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/MonitorSources/VBoxContainer/Clipboard/ClipboardMonitorButton" to="UI" method="_on_clipboard_monitor_button_toggled"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/MonitorSources/VBoxContainer/Clipboard2/ClipboardRefreshSlider" to="UI" method="_on_clipboard_refresh_slider_value_changed"]
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/MonitorSources/VBoxContainer/MonitorFile/FileMonitorButton" to="UI" method="_on_file_monitor_button_toggled"]
@@ -1891,6 +2266,8 @@ script = ExtResource("19_5tuhn")
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Window/VBoxContainer/RememberSettings/RememberSettingsButton" to="UI" method="_on_remember_settings_button_toggled"]
 [connection signal="toggled" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/TransparentBG/TransparentBGButton" to="UI" method="_on_transparent_bg_button_toggled"]
 [connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/Opacity/OpacitySlider" to="UI" method="_on_opacity_slider_value_changed"]
+[connection signal="value_changed" from="UI/Settings/MarginContainer/ScrollContainer/ListSections/Experimental/VBoxContainer/FrameDelay/FrameDelaySlider" to="UI" method="_on_frame_delay_slider_value_changed"]
 [connection signal="files_selected" from="UI/Dialogs/OpenFiles" to="." method="_on_open_files_files_selected"]
 [connection signal="confirmed" from="UI/Dialogs/OpenFolder" to="." method="_on_open_folder_confirmed"]
 [connection signal="dir_selected" from="UI/Dialogs/OpenFolder" to="." method="_on_open_folder_dir_selected"]
+[connection signal="pressed" from="UI/HideUI" to="UI" method="_on_hide_ui_pressed"]

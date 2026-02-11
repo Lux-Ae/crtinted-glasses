@@ -120,7 +120,7 @@ text = "1 or SPACE or LClick = Show / Hide Image with Shader vs Original Image"
 
 [node name="Label20" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "2 = Toggle GB Palette overlay for orignal and CRT image"
+text = "2 = Toggle Screen (overlay) currently only GB Palette recolor"
 
 [node name="Label21" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2

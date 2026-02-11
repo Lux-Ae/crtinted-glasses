@@ -22,6 +22,7 @@ func list_projects(path):
 				if file_name.ends_with("txt"):
 					var button = Button.new()
 					button.text = file_name.get_basename()
+					button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 					project_list.add_child(button)
 					button.pressed.connect(display_license_text.bind(path+"/"+file_name))
 
@@ -33,5 +34,3 @@ func display_license_text(file):
 	var text_file = FileAccess.open(file,FileAccess.READ)
 	var text = text_file.get_as_text()
 	text_file_display.text = text
-	
-	pass

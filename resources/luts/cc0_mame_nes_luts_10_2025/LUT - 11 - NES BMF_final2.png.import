@@ -1,0 +1,28 @@
+[remap]
+
+importer="3d_texture"
+type="CompressedTexture3D"
+uid="uid://dtp8vup6mqgr1"
+path="res://.godot/imported/LUT - 11 - NES BMF_final2.png-d35cc7b724b1528f8257dccd17f6bfa9.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://resources/luts/cc0_mame_nes_luts_10_2025/LUT - 11 - NES BMF_final2.png"
+dest_files=["res://.godot/imported/LUT - 11 - NES BMF_final2.png-d35cc7b724b1528f8257dccd17f6bfa9.ctex3d"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=64
+slices/vertical=1

@@ -78,10 +78,17 @@ func set_theme():
 		i.theme = load(Settings.theme_list[Settings.current_theme])
 	Settings.save_settings() #FIXME Saves immediately after loading, should be only on changes
 
+
 func hide_unsupported_features():
 	if DisplayServer.get_name() == "Wayland":
 		desktop_capture.hide()
-	
+
+func hide_ui():
+	for i in hide_group:
+		i.visible = not i.visible
+	settings.theme = settings.theme
+
+
 func apply_settings():
 	pass
 
@@ -104,8 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 	#if Input.is_key_pressed(KEY_TAB):
 	if Input.is_action_just_pressed("hide_settings"):
-		for i in hide_group:
-			i.visible = not i.visible
+		hide_ui()
 
 	if Input.is_action_just_pressed("bloom_toogle"):
 		bloom_button.button_pressed = not bloom_button.button_pressed
@@ -294,9 +300,6 @@ func _on_frame_delay_slider_value_changed(value: float) -> void:
 func _on_mirroring_check_button_toggled(toggled_on: bool) -> void:
 	System.capture_desktop = toggled_on
 
-func _on_screens_available_value_changed(value: float) -> void:
-	System.capture_screen_id = value
-
 
 func _on_screen_scale_slider_value_changed(value: float) -> void:
 	System.capture_desktop_scale = value
@@ -371,3 +374,15 @@ func _on_fullscreen_button_toggled(toggled_on: bool) -> void:
 		get_window().set_mode(Window.MODE_FULLSCREEN)
 	else:
 		get_window().set_mode(Window.MODE_WINDOWED)
+
+
+func _on_target_fps_slider_value_changed(value: float) -> void:
+	Engine.max_fps = value
+
+
+func _on_hide_ui_pressed() -> void:
+	hide_ui()
+
+
+func _on_screens_available_item_selected(index: int) -> void:
+	System.capture_screen_id = index

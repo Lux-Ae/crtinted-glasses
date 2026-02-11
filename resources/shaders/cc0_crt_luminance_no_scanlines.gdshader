@@ -21,12 +21,12 @@ uniform sampler2D tex: filter_linear;
 	Slot mask: this is the pattern found on most TV sets and arcade cabnets
 	*/
 uniform int mask_type : hint_enum(
+	"Null:0",
 	"Dots:1",
 	"Aperture Grille:2",
 	"Wide Grille:3",
 	"Wide Soft Grille:4",
-	"Slot Mask:5",
-	"Null:0") = 1;
+	"Slot Mask:5") = 0;
 
 uniform float curve : hint_range(0.0, 0.5) = 0.0;
 

@@ -7,6 +7,7 @@ const highlight_color :Color = Color.ORANGE
 var themes_folder = "res://ui/themes"
 var theme_list := []
 
+
 #DEFAULTS
 var current_theme = 0
 var bg_color = Color.BLACK
@@ -17,6 +18,8 @@ var window_position = DisplayServer.window_get_size()
 var fullscreen = false
 var borderless = false
 
+
+var shader_presets = []
 
 func _ready():
 	#for i in DirAccess.get_files_at(themes_folder):
@@ -95,9 +98,23 @@ func save_profile(): #Full fat application settings for a dedicated app or emula
 func load_profile():
 	pass
 
-func save_shader_preset(): #Shader name and parameters only
-	pass
-func load_shader_preset():
-	pass
+func load_shader_presets(): #Test using built in resources, but tit really really neds to be text based, or dictionary of values
+	shader_presets.clear()
+	var default_preset = "res://resources/materials/default_crt.tres"
+	shader_presets.append(default_preset)
+	var dir = DirAccess.open(System.user_data_dir) #Do not use external materials ever, only user made
+	dir.make_dir("shader_presets")
+	var built_in_materials = ResourceLoader.list_directory("res://resources/materials")
+	var external_materials = System.list_dir_contents(System.user_data_dir+"/"+"shader_presets")
+	for i in built_in_materials:
+		shader_presets.append("res://resources/materials/"+i)
+	for i in external_materials:
+		shader_presets.append(i)
 
+func save_shader_preset(material): #Shader name and parameters only, window settings may be part of an app preset that includes shaders preset
+	#material
+	pass
 	
+func load_shader_preset():
+	#Validate that external shader exists and validate parameters too
+	pass

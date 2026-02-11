@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://s30r4cb8idok"]
+[gd_scene load_steps=5 format=3 uid="uid://s30r4cb8idok"]
 
 [ext_resource type="Script" uid="uid://djp7iul3th7mv" path="res://menus/dialogs/about.gd" id="1_cs1ja"]
 [ext_resource type="PackedScene" uid="uid://d0j87n3k6kw3k" path="res://menus/dialogs/third_party.tscn" id="1_kg7uw"]
 [ext_resource type="PackedScene" uid="uid://cn22desxyq5xp" path="res://menus/help.tscn" id="2_8as0a"]
+[ext_resource type="PackedScene" uid="uid://u3jfaofoehh1" path="res://menus/manual.tscn" id="4_37a6e"]
 
 [node name="About" type="AcceptDialog"]
 own_world_3d = true
@@ -21,8 +22,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 8.0
 offset_top = 8.0
-offset_right = 952.0
-offset_bottom = 499.0
+offset_right = -8.0
+offset_bottom = -41.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -51,14 +52,20 @@ metadata/_tab_index = 1
 [node name="ThisSoftware" type="TextEdit" parent="Control/TabContainer/About CRTintedGlasses"]
 layout_mode = 2
 text = "CRTinted Glasses 
-Copyright (c) 2025 Lux-Ae
+Copyright (c) 2025 - present Lux-Ae
 
 THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
 editable = false
 context_menu_enabled = false
 wrap_mode = 1
+scroll_vertical = 3.0
 
 [node name="ThirdParty" parent="Control/TabContainer" instance=ExtResource("1_kg7uw")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
+
+[node name="Manual" parent="Control/TabContainer" instance=ExtResource("4_37a6e")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3

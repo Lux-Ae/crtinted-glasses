@@ -8,8 +8,9 @@ operator = 2
 [sub_resource type="Gradient" id="Gradient_5hk2u"]
 interpolation_mode = 2
 interpolation_color_space = 2
-offsets = PackedFloat32Array(0.493007, 0.95804197, 1)
+offsets = PackedFloat32Array(0.2, 0.95804197, 1)
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_8qjcn"]
 gradient = SubResource("Gradient_5hk2u")

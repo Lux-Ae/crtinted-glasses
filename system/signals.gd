@@ -9,6 +9,8 @@ signal new_file
 signal file_opened(path)
 signal file_saved
 signal displaying_new_image(texture)
+signal paste
+signal copy
 
 #Navigation
 signal index_changed(index)

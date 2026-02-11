@@ -13,6 +13,7 @@ var frame_skip = 2
 
 const NAIVE_BEAM = preload("uid://sgre3verr2ag")
 
+const CRT_SIMULATION= preload("uid://c28ht7841f40c")
 
 
 

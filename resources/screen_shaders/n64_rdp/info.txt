@@ -1,0 +1,18 @@
+N64 RDP Dither + VI Post-Process Effect
+Purpbatboi2i
+August 5, 2025
+
+
+This is a complete replacement of my “Purp’s N64 Soft/Blurry Post Process Effect“
+That shader will be kept up because someone else may find it useful.
+
+This shader attempts to replicate the distinctive visual characteristics of the Nintendo 64’s rendering pipeline. Specifically focusing on 4 key aspects of it.
+
+    RDP: 5:5:5 RGB Color Quantization (15-bit Color)
+    RDP: Dithering Patterns
+    VI: ”Dither-Filter / Anti-Dither” Filter
+    VI: Horizontal Blur
+
+Shader written using angrylion-rdp-plus as a point of reference or other wise i had to do alooot of guess work, but even then this shader is NOT an 1:1 conversion of what the original RDP code does but more-so an approximation, i had help from some members from the N64Brew Discord Server on questions related on the final image is rendered on the N64.
+
+This shader is to be used on ColorRect Node. Since canvas_item Shaders don’t support multi-pass you do need to use the BackBufferCopy Node. And another ColorRect inside the BackBufferCopy in order to properly use these shaders in a 2-Pass fashion. i did try implementing this as a single pass shader but results were wrong or too innacurate, i personally rate this shader 95% accurate. At first glance it should be indistinguishable from a screenshot taken from Ares (currently has the most accurate N64 emulator)

@@ -1,4 +1,9 @@
+//gdshader translations from glsl
 shader_type canvas_item;
+
+uniform float iFrame : hint_range(0.0, 1000.0, 1.0)= 0.0;
+uniform sampler2D tex;
+
 // Update December 2025:
 // Now available on TestUFO - https://testufo.com/crt
 // Now available for Windows Desktop - https://github.com/mausimus/ShaderBeam
@@ -81,7 +86,7 @@ uniform vec4      iDate;                 // (year, month, day, time in seconds)
 // SDR MODE RECOMMENDED FOR NOW (Due to predictable gamma compensation math)
 //
 // - Best results occur on display configured to standard SDR gamma curve and ABL/APL disabled to go 100% bandfree
-// - Please set your display gamma to 2.2 or 2.4, turn off ABL/APL in display settings, and set your OLED to SDR mode.  
+// - Please set your display gamma to 2.2 or 2.4, turn off ABL/APL in display settings, and set your OLED to SDR mode.
 // - Will NOT work well with some FALD and MiniLED due to backlight lagbehind effects.
 // - Need future API access to OLED ABL/ABL algorithm to compensate for OLED ABL/APL windowing interference with algorithm.
 // - This code is heavily commented because of the complexity of the algorithm.
@@ -89,7 +94,7 @@ uniform vec4      iDate;                 // (year, month, day, time in seconds)
 /*********************************************************************************************************************/
 //
 // MIT License
-// 
+//
 // Copyright 2024 Mark Rejhon (@BlurBusters) & Timothy Lottes (@NOTimothyLottes)
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -118,10 +123,10 @@ uniform vec4      iDate;                 // (year, month, day, time in seconds)
 // Play with the documented constants!
 // - REALTIME: Use FRAMES_PER_HZ=4 for 240Hz and FRAMES_PER_HZ=8 for 480Hz, to simulate a 60Hz tube in realtime
 // - SLOMO: Use crazy large FRAMES_PER_HZ numbers to watch a CRT tube like a slo-motion video. Try FRAMES_PER_HZ=100!
-// - FRAMESTEP: Use low frame rates to inspect frames.  Try FRAMES_PER_HZ=8 and FPS_DIVISOR=0.02! 
+// - FRAMESTEP: Use low frame rates to inspect frames.  Try FRAMES_PER_HZ=8 and FPS_DIVISOR=0.02!
 // All are floats (keep a .0 for integers)
 
-uniform float MOTION_SPEED : hint_range(1.0, 16.0) = 10.0;
+#define MOTION_SPEED    10.0
 
   // Ratio of native Hz per CRT Hz.  More native Hz per CRT Hz simulates CRT butter.
   //   - Use 4.0 for 60fps at 240Hz realtime.
@@ -129,40 +134,40 @@ uniform float MOTION_SPEED : hint_range(1.0, 16.0) = 10.0;
   //   - Use 2.75 for 60fps at 165Hz realtime.
   //   - Use ~100 for super-slo-motion.
   //   - Best to keep it integer divisor but not essential (works!)
-uniform float FRAMES_PER_HZ : hint_range(2.0, 100.0) = 4.0;
+#define FRAMES_PER_HZ   4.0
 
   // Your display's gamma value. Necessary to prevent horizontal-bands artifacts.
-uniform float GAMMA = 2.4;
+#define GAMMA           2.4
 
   // Brightness-vs-motionblur tradeoff for bright pixel.
-  //   - Defacto simulates fast/slow phosphor. 
+  //   - Defacto simulates fast/slow phosphor.
   //   - 1.0 is unchanged brightness (same as non-CRT, but no blur reduction for brightest pixels, only for dimmer piels).
   //   - 0.5 is half brightness spread over fewer frames (creates lower MPRT persistence for darker pixels).
   //   - ~0.7 recommended for 240Hz+, ~0.5 recommended for 120Hz due to limited inHz:outHz ratio.
-uniform float GAIN_VS_BLUR = 0.7;
+#define GAIN_VS_BLUR    0.7
 
   // Splitscreen versus mode for comparing to non-CRT-simulated
-uniform float SPLITSCREEN  =  1  ;      // 1 to enable splitscreen to compare to non-CRT, 0 to disable splitscreen
-uniform float SPLITSCREEN_X = 0.50  ;   // For user to compare; horizontal splitscreen percentage (0=verticals off, 0.5=left half, 1=full sim).
-uniform float SPLITSCREEN_Y = 0.00  ;   // For user to compare; vertical splitscreen percentage (0=horizontal off, 0.5=bottom half, 1=full sim).
-uniform float SPLITSCREEN_BORDER_PX = 2 ; // Splitscreen border thickness in pixels
-uniform float SPLITSCREEN_MATCH_BRIGHTNESS = 1  ;  // 1 to match brightness of CRT, 0 for original brightness of original frame
+#define SPLITSCREEN     0        // 1 to enable splitscreen to compare to non-CRT, 0 to disable splitscreen
+#define SPLITSCREEN_X   0.50     // For user to compare; horizontal splitscreen percentage (0=verticals off, 0.5=left half, 1=full sim).
+#define SPLITSCREEN_Y   0.00     // For user to compare; vertical splitscreen percentage (0=horizontal off, 0.5=bottom half, 1=full sim).
+#define SPLITSCREEN_BORDER_PX 2  // Splitscreen border thickness in pixels
+#define SPLITSCREEN_MATCH_BRIGHTNESS 1    // 1 to match brightness of CRT, 0 for original brightness of original frame
 
   // Reduced frame rate mode
   //   - This can be helpful to see individual CRT-simulated frames better (educational!)
   //   - 1.0 is framerate=Hz, 0.5 is framerate being half of Hz, 0.1 is framerate being 10% of real Hz.
-uniform float FPS_DIVISOR  = 1.0  ;  // Slow down or speed up the simulation
+#define FPS_DIVISOR     1.0    // Slow down or speed up the simulation
 
   // LCD SAVER SYSTEM
   //   - Prevents image retention from BFI interfering with LCD voltage polarity inversion algorithm
   //   - When LCD_ANTI_RETENTION is enabled:
   //     - Automatically prevents FRAMES_PER_HZ from remaining an even integer by conditionally adding a slew float.
-  //     - FRAMES_PER_HZ 2 becomes 2.001, 4 becomes 4.001, and 6 becomes 6.001, etc.  
-  //     - Scientific Reason: https://forums.blurbusters.com/viewtopic.php?t=7539 BFI interaction with LCD voltage polarity inversion 
+  //     - FRAMES_PER_HZ 2 becomes 2.001, 4 becomes 4.001, and 6 becomes 6.001, etc.
+  //     - Scientific Reason: https://forums.blurbusters.com/viewtopic.php?t=7539 BFI interaction with LCD voltage polarity inversion
   //     - Known Side effect: You've decoupled the CRT simulators' own VSYNC from the real displays' VSYNC.  But magically, there's no tearing artifacts :-)
   //     - Not needed for OLEDs, safe to turn off, but should be ON by default to be foolproof.
-uniform bool LCD_ANTI_RETENTION = true ;
-uniform float LCD_INVERSION_COMPENSATION_SLEW = 0.001 ;
+#define LCD_ANTI_RETENTION  true
+#define LCD_INVERSION_COMPENSATION_SLEW 0.001
 
   // CRT SCAN DIRECTION. Can be useful to counteract an OS rotation of your display
   //   - 0 global refresh, good to eliminate banding (best at FRAMES_PER_HZ >= 3)
@@ -170,29 +175,24 @@ uniform float LCD_INVERSION_COMPENSATION_SLEW = 0.001 ;
   //   - 2 reverse (bottom to top)
   //   - 3 portrait (left to right)
   //   - 4 reverse portrait (right to left)
-uniform int SCAN_DIRECTION : hint_enum(
-	"default:1",
-	"reverse:2",
-	"portrait:3",
-	"reverse portrait:4",
-	"global refresh:0") = 1 ;
+#define SCAN_DIRECTION 1
 
 //-------------------------------------------------------------------------------------------------
 // Utility Macros
 
-uniform float clampPixel(a) clamp(a, vec3(0.0), vec3(1.0)) ;
+#define clampPixel(a) clamp(a, vec3(0.0), vec3(1.0))
 
 // Selection Function: Returns 'b' if 'p' is true, else 'a'.
 float SelF1(float a, float b, bool p) { return p ? b : a; }
 
-uniform float IS_INTEGER(x) (floor(x) == x)
-uniform float IS_EVEN_INTEGER(x) (IS_INTEGER(x) && IS_INTEGER(x/2.0))
+#define IS_INTEGER(x) (floor(x) == x)
+#define IS_EVEN_INTEGER(x) (IS_INTEGER(x) && IS_INTEGER(x/2.0))
 
 // LCD SAVER (prevent image retention)
 // Adds a slew to FRAMES_PER_HZ when ANTI_RETENTION is enabled and FRAMES_PER_HZ is an exact even integer.
 // We support non-integer FRAMES_PER_HZ, so this is a magically convenient solution
-const float EFFECTIVE_FRAMES_PER_HZ = (LCD_ANTI_RETENTION && IS_EVEN_INTEGER(float(FRAMES_PER_HZ))) 
-                                      ? float(FRAMES_PER_HZ) + LCD_INVERSION_COMPENSATION_SLEW 
+const float EFFECTIVE_FRAMES_PER_HZ = (LCD_ANTI_RETENTION && IS_EVEN_INTEGER(float(FRAMES_PER_HZ)))
+                                      ? float(FRAMES_PER_HZ) + LCD_INVERSION_COMPENSATION_SLEW
                                       : float(FRAMES_PER_HZ);
 
 //-------------------------------------------------------------------------------------------------
@@ -224,7 +224,7 @@ vec3 srgb2linear(vec3 c){
 // Placeholder for accessing the 3 trailing unprocessed frames (for simulating CRT on)
 //   - Frame counter represents simulated CRT refresh cycle number.
 //   - Always assign numbers to your refresh cycles. For reliability, keep a 3 frame trailing buffer.
-//   - We index by frame counter because it is necessary for blending adjacent CRT refresh cycles, 
+//   - We index by frame counter because it is necessary for blending adjacent CRT refresh cycles,
 //      for the phosphor fade algorithm on old frame at bottom, and new frames at top.
 //   - Framebuffer to retrieve from should be unscaled (e.g. original game resolution or emulator resolution).
 //   - (If you do optional additional processing such as scaling+scanlines+masks, do it post-processing after this stage)
@@ -232,14 +232,14 @@ vec3 srgb2linear(vec3 c){
 //   - We cheat by horizontally shifting shifted pixel reads from a texture.
 // PRODUCTION version:
 //   - Put your own code to retrieve a pixel from your series of unprocessed frame buffers.
-//     IMPORTANT: For integration into firmware/software/emulators/games, this must be executed 
-//     at refresh cycle granularity independently of your underlying games' framerate! 
+//     IMPORTANT: For integration into firmware/software/emulators/games, this must be executed
+//     at refresh cycle granularity independently of your underlying games' framerate!
 //     There are three independent frequencies involved:
 //     - Native Hz (your actual physical display)
 //     - Simulated CRT Hz (Hz of simulated CRT tube)
 //     - Underlying content frame rate (this shader doesn't need to know; TODO: Unless you plan to simulate VRR-CRT)
 //
-vec3 getPixelFromOrigFrame(vec2 uv, float getFromHzNumber, float currentHzCounter)
+vec3 getPixelFromOrigFrame(vec2 uv, float getFromHzNumber, float currentHzCounter, vec2 iResolution, sampler2D current_texture)
 {
 
     // We simulate missing framebuffers (for accurate real world case)
@@ -257,7 +257,7 @@ vec3 getPixelFromOrigFrame(vec2 uv, float getFromHzNumber, float currentHzCounte
     uv.x = mod(uv.x + baseShift + px*0.1, 1.0) - px*0.1;
 
     // Sample texture with no mip (textureLod)
-    vec4 c = textureLod(iChannel0, uv, 0.0);
+	vec4 c = texture(current_texture, uv, 0.0);
     return c.rgb;
 }
 
@@ -278,46 +278,46 @@ vec3 getPixelFromOrigFrame(vec2 uv, float getFromHzNumber, float currentHzCounte
 // - phaseOffset: fractional start of the brightness interval [0..1] (0.0 at top, 1.0 at bottom).
 // - framesPerHz: Number of frames per Hz. (Does not have to be integer divisible!)
 //
-vec3 getPixelFromSimulatedCRT(vec2 uv, float crtRasterPos, float crtHzCounter, float framesPerHz)
+vec3 getPixelFromSimulatedCRT(vec2 uv, float crtRasterPos, float crtHzCounter, vec2 iResolution)
 {
     // Get pixels from three consecutive refresh cycles
-    vec3 pixelPrev2 = srgb2linear(getPixelFromOrigFrame(uv, crtHzCounter - 2.0, crtHzCounter));
-    vec3 pixelPrev1 = srgb2linear(getPixelFromOrigFrame(uv, crtHzCounter - 1.0, crtHzCounter));
-    vec3 pixelCurr  = srgb2linear(getPixelFromOrigFrame(uv, crtHzCounter,      crtHzCounter));
+    vec3 pixelPrev2 = srgb2linear(getPixelFromOrigFrame(uv, crtHzCounter - 2.0, crtHzCounter, iResolution, tex));
+    vec3 pixelPrev1 = srgb2linear(getPixelFromOrigFrame(uv, crtHzCounter - 1.0, crtHzCounter, iResolution, tex));
+    vec3 pixelCurr  = srgb2linear(getPixelFromOrigFrame(uv, crtHzCounter,      crtHzCounter, iResolution, tex));
 
     vec3 result = vec3(0.0);
 
     // Compute "photon budgets" for all three cycles
-    float brightnessScale = framesPerHz * GAIN_VS_BLUR;
+    float brightnessScale = FRAMES_PER_HZ * GAIN_VS_BLUR;
     vec3 colorPrev2 = pixelPrev2 * brightnessScale;
     vec3 colorPrev1 = pixelPrev1 * brightnessScale;
     vec3 colorCurr  = pixelCurr  * brightnessScale;
-      
-if SCAN_DIRECTION == 0
+
+#if SCAN_DIRECTION == 0
     float tubePos = 0.0;           // Global refresh
-elif SCAN_DIRECTION == 1
+#elif SCAN_DIRECTION == 1
     float tubePos = (1.0 - uv.y);  // Top to bottom
-elif SCAN_DIRECTION == 2
+#elif SCAN_DIRECTION == 2
     float tubePos = uv.y;          // Bottom to top
-elif SCAN_DIRECTION == 3
+#elif SCAN_DIRECTION == 3
     float tubePos = uv.x;          // Left to right
-elif SCAN_DIRECTION == 4
+#elif SCAN_DIRECTION == 4
     float tubePos = (1.0 - uv.x);  // Right to left
-endif
+#endif
 
     // Process each color channel independently
-    for (int ch = 0; ch < 3; ch++) 
+    for (int ch = 0; ch < 3; ch++)
     {
         // Get brightness lengths for all three cycles
         float Lprev2 = colorPrev2[ch];
         float Lprev1 = colorPrev1[ch];
         float Lcurr  = colorCurr[ch];
-        
+
         if (Lprev2 <= 0.0 && Lprev1 <= 0.0 && Lcurr <= 0.0) {
             result[ch] = 0.0;
             continue;
         }
-        
+
         // TODO: Optimize to use only 2 frames.
         // Unfortunately I need all 3 right now because if I only do 2,
         // I get artifacts at either top OR bottom edge (can't eliminate both)
@@ -327,22 +327,22 @@ endif
         // (Will attempt later)
 
         // Convert normalized values to frame space
-        float tubeFrame = tubePos * framesPerHz;
-        float fStart = crtRasterPos * framesPerHz;
+        float tubeFrame = tubePos * FRAMES_PER_HZ;
+        float fStart = crtRasterPos * FRAMES_PER_HZ;
         float fEnd = fStart + 1.0;
 
         // Define intervals for all three trailing refresh cycles
-        float startPrev2 = tubeFrame - framesPerHz;
+        float startPrev2 = tubeFrame - FRAMES_PER_HZ;
         float endPrev2   = startPrev2 + Lprev2;
 
         float startPrev1 = tubeFrame;
         float endPrev1   = startPrev1 + Lprev1;
 
-        float startCurr  = tubeFrame + framesPerHz; // Fix seam for top edge
+        float startCurr  = tubeFrame + FRAMES_PER_HZ; // Fix seam for top edge
         float endCurr    = startCurr + Lcurr;
-        
+
         // Calculate overlaps for all three cycles
-        uniform float INTERVAL_OVERLAP(Astart, Aend, Bstart, Bend) max(0.0, min(Aend, Bend) - max(Astart, Bstart))
+        #define INTERVAL_OVERLAP(Astart, Aend, Bstart, Bend) max(0.0, min(Aend, Bend) - max(Astart, Bstart))
         float overlapPrev2 = INTERVAL_OVERLAP(startPrev2, endPrev2, fStart, fEnd);
         float overlapPrev1 = INTERVAL_OVERLAP(startPrev1, endPrev1, fStart, fEnd);
         float overlapCurr  = INTERVAL_OVERLAP(startCurr,  endCurr,  fStart, fEnd);
@@ -357,16 +357,16 @@ endif
 //-------------------------------------------------------------------------------------------------
 // Main Image Function
 //
-void mainImage(out vec4 fragColor, in vec2 fragCoord) {
-
+void fragment() {
+	vec2 iResolution = 1.0 / SCREEN_PIXEL_SIZE;
     // uv: Normalized coordinates ranging from (0,0) at the bottom-left to (1,1) at the top-right.
-    vec2 uv = fragCoord / iResolution.xy;
-    
+    vec2 uv = FRAGCOORD.xy / iResolution.xy;
+
     vec4 c = vec4(0.0, 0.0, 0.0, 1.0);
 
     //-------------------------------------------------------------------------------------------------
     // CRT beam calculations
-    
+
     // Frame counter, which may be compensated by slo-mo modes (FPS_DIVISOR). Does not need to be integer divisible.
     float effectiveFrame = floor(float(iFrame) * FPS_DIVISOR);
 
@@ -376,7 +376,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     // CRT refresh cycle counter
     float crtHzCounter = floor(effectiveFrame / EFFECTIVE_FRAMES_PER_HZ);
 
-if SPLITSCREEN == 1
+#if SPLITSCREEN == 1
     //-------------------------------------------------------------------------------------------------
     // Splitscreen processing
 
@@ -385,9 +385,9 @@ if SPLITSCREEN == 1
     bool crtArea = !((uv.x > SPLITSCREEN_X) && (uv.y > SPLITSCREEN_Y));
 
     // Calculate border regions (in pixels)
-    float borderXpx = abs(fragCoord.x - SPLITSCREEN_X * iResolution.x);
-    float borderYpx = abs(fragCoord.y - SPLITSCREEN_Y * iResolution.y);
-    
+    float borderXpx = abs(FRAGCOORD.x - SPLITSCREEN_X * iResolution.x);
+    float borderYpx = abs(FRAGCOORD.y - SPLITSCREEN_Y * iResolution.y);
+
     // Border only exists in the non-BFI region (x > SPLITSCREEN_X || y > SPLITSCREEN_Y)
     bool inBorderX = borderXpx < float(SPLITSCREEN_BORDER_PX) && uv.y > SPLITSCREEN_Y;
     bool inBorderY = borderYpx < float(SPLITSCREEN_BORDER_PX) && uv.x > SPLITSCREEN_X;
@@ -395,23 +395,23 @@ if SPLITSCREEN == 1
 
     // We #ifdef the if statement away for shader efficiency (though this specific one didn't affect performance)
     if (crtArea) {
-endif
+#endif
 
         //-----------------------------------------------------------------------------------------
         // Get CRT simulated version of pixel
-        fragColor.rgb = getPixelFromSimulatedCRT(uv, crtRasterPos, crtHzCounter, EFFECTIVE_FRAMES_PER_HZ);
+        COLOR.rgb = getPixelFromSimulatedCRT(uv, crtRasterPos, crtHzCounter, iResolution);
 
-if SPLITSCREEN == 1
+#if SPLITSCREEN == 1
     }
     else if (!inBorder) {
-        fragColor.rgb = getPixelFromOrigFrame(uv, crtHzCounter, crtHzCounter);
-if SPLITSCREEN_MATCH_BRIGHTNESS == 1
+        COLOR.rgb = getPixelFromOrigFrame(uv, crtHzCounter, crtHzCounter, iResolution, tex);
+#if SPLITSCREEN_MATCH_BRIGHTNESS == 1
         // Brightness compensation for unprocessed pixels through similar gamma-curve (match gamma of simulated CRT)
-        fragColor.rgb = srgb2linear(fragColor.rgb) * GAIN_VS_BLUR;
-        fragColor.rgb = clampPixel(linear2srgb(fragColor.rgb));
-endif
+        COLOR.rgb = srgb2linear(COLOR.rgb) * GAIN_VS_BLUR;
+        COLOR.rgb = clampPixel(linear2srgb(COLOR.rgb));
+#endif
     }
-endif
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------

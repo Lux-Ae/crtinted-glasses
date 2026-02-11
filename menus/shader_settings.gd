@@ -6,11 +6,11 @@ extends FoldableContainer
 #var shader : Shader
 var current_shader = preload("uid://dtncbsdu5efct")
 var parameters := []
-enum PARAMETER_TYPE {BOOL = 1, ENUM = 2, SLIDER = 3,VECTOR2 = 5, COLOR = 20,TEXTURE = 24}
+enum PARAMETER_TYPE {BOOL = 1, ENUM = 2, SLIDER = 3,VECTOR2 = 5, VECTOR3 = 9, COLOR = 20,TEXTURE = 24}
 
 const RESET_SLIDER = preload("uid://by4ynt4pvs21k")
 
-
+var vector_data = Vector3(0,0,0)
 
 func _ready() -> void:
 	Signals.connect("shader_changed",setup_shader)
@@ -43,7 +43,6 @@ func populate_parameters_list():
 	print(shader_sample.material.get_shader_parameter("size"))
 	prints("Shader name:",shader_sample.material.shader.resource_name)
 	
-	System.wait(1)
 	if parameters.is_empty():
 		var label = Label.new()
 		label.text = "No Parameters can be adjusted"
@@ -71,38 +70,36 @@ func populate_parameters_list():
 			PARAMETER_TYPE.ENUM:
 				var button = OptionButton.new()
 				button.focus_mode = Control.FOCUS_NONE
-				for p in i.hint_string.split(",",false):
-					if ":" in p:
-						printt(p,int(p.split(":",false)[1]))
-						button.add_item(p,int(p.split(":",false)[1]))
-					else:
-						create_slider_parameter(i,parameter_section)
-				parameter_section.add_child(button)
+				var hint_parameters = i.hint_string.split(",",false)
+				#prints("hint parameters",hint_parameters)
+				if hint_parameters[0].is_valid_float() or hint_parameters[0].is_valid_int():
+					create_slider_parameter(i,parameter_section)
+				else:
+					for p in hint_parameters:
+						if ":" in p:
+							printt(p,int(p.split(":",false)[1]))
+							button.add_item(p,int(p.split(":",false)[1]))
+						else:
+							print(p)
+							button.add_item(p)
+					parameter_section.add_child(button)
 				button.item_selected.connect(parameter_changed.bind([i.name]))
 		
 			PARAMETER_TYPE.SLIDER:
 				create_slider_parameter(i,parameter_section)
 
 			PARAMETER_TYPE.VECTOR2:
-				var h_box = HBoxContainer.new()
-				parameter_section.add_child(h_box)
-				var x_value = SpinBox.new() #WARNING Doesn't allow removing focus
-				var y_value = SpinBox.new() #WARNING Doesn't allow removing focus
-				x_value.allow_greater = true
-				y_value.allow_greater = true
-				x_value.size_flags_horizontal =Control.SIZE_EXPAND_FILL
-				y_value.size_flags_horizontal =Control.SIZE_EXPAND_FILL
-				x_value.focus_mode = Control.FOCUS_NONE
-				y_value.focus_mode = Control.FOCUS_NONE
+				var container = HBoxContainer.new()
+				parameter_section.add_child(container)
+				for axis in 2:
+					create_vector_input_buttons(i,container,axis)
+
+			PARAMETER_TYPE.VECTOR3:
+				var container = HBoxContainer.new()
+				parameter_section.add_child(container)
+				for axis in 3:
+					create_vector_input_buttons(i,container,axis)
 				
-				x_value.set_suffix("pixels")
-				y_value.set_suffix("pixels")
-				
-				h_box.add_child(x_value)
-				h_box.add_child(y_value)
-				
-				x_value.value_changed.connect(parameter_changed.bind([i.name,Vector2(x_value.value,y_value.value)])) #TODO This needs to be composite of x and y to work
-				y_value.value_changed.connect(parameter_changed.bind([i.name,Vector2(x_value.value,y_value.value)])) #TODO This needs to be composite of x and y to work
 				
 			PARAMETER_TYPE.COLOR:
 				var button = ColorPickerButton.new()
@@ -125,11 +122,10 @@ func populate_parameters_list():
 				parameter_section.add_child(button)
 				
 				
-				
 			_:
 				printt("type:",i.type,"Not implemented")
 
-	pass
+
 
 func create_slider_parameter(i,parameter_section):
 	#var slider = HSlider.new()
@@ -165,10 +161,30 @@ func create_slider_parameter(i,parameter_section):
 	#slider.value_changed.connect(parameter_changed.bind([i.name,slider.value]))
 	slider.value_changed.connect(parameter_changed.bind([i.name]))
 
+func create_vector_input_buttons(i,container, axis_number):
+	var axis = SpinBox.new() #WARNING Doesn't allow removing focus
+	axis.allow_greater = true
+	axis.size_flags_horizontal =Control.SIZE_EXPAND_FILL
+	axis.focus_mode = Control.FOCUS_NONE
+	axis.set_suffix("pixels")
+	container.add_child(axis)
+	axis.value_changed.connect(vector_parameter_changed.bind([i.name,axis_number]))
+
 func parameter_changed(value,parameter):
-#func parameter_changed(new_value,parameter):
 	#Signals.emit_signal("shader_parameter_changed",[data[0],data[1]])
 	Signals.emit_signal("shader_parameter_changed",[parameter[0],value])
+
+	
+func vector_parameter_changed(value, parameter_data):
+	prints(parameter_data)
+	match parameter_data[1]:
+		0:
+			vector_data.x = value
+		1:
+			vector_data.y = value
+		2:
+			vector_data.z = value
+	Signals.emit_signal("shader_parameter_changed",[parameter_data[0],vector_data])
 
 	
 func save_preset():

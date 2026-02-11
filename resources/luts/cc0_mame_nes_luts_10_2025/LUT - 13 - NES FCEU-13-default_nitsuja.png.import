@@ -1,0 +1,28 @@
+[remap]
+
+importer="3d_texture"
+type="CompressedTexture3D"
+uid="uid://2l8bghnyn826"
+path="res://.godot/imported/LUT - 13 - NES FCEU-13-default_nitsuja.png-83d49025b18cac1dc886e701c000728d.ctex3d"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://resources/luts/cc0_mame_nes_luts_10_2025/LUT - 13 - NES FCEU-13-default_nitsuja.png"
+dest_files=["res://.godot/imported/LUT - 13 - NES FCEU-13-default_nitsuja.png-83d49025b18cac1dc886e701c000728d.ctex3d"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+slices/horizontal=64
+slices/vertical=1

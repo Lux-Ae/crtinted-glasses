@@ -5,17 +5,39 @@ var shader_list = []
 var material_list = []
 var gradient_list = []
 
+var resources_available = [
+	"shaders",
+	"screen_shaders",
+	"gradients",
+	"luts",
+	"textures",
+]
 
 func _ready():
 	list_shaders()
 	list_gradients()
 	list_textures()
+	
+func list_resources_in_dir(resource_type_dir : Array):
+	var paths = []
+	for i in resource_type_dir:
+		if i.ends_with("/"):
+			list_resources_in_dir(i)
+		else: #Might need to filter accepted types
+			paths.append("res://resources/shaders/"+i)
+	return paths
+		
+func create_external_resources_dir(resource_type : String):
+	var dir = DirAccess.open(System.user_data_dir)
+	dir.make_dir(resource_type)
+	
 
 func list_shaders():
 	var default_shader = "res://resources/shaders/cc0_crt_luminance_custom.gdshader"
 	shader_list.append(default_shader)
 	var dir = DirAccess.open(System.user_data_dir)
 	dir.make_dir("shaders")
+	dir.make_dir("screen_shaders")
 	#var shader_dir_list = System.list_dir_contents("res://resources/shaders")
 	#Includes built-in tres and visual shaders, requires to append resource folder path res://resource/thisfolder/
 	var built_in_shaders = ResourceLoader.list_directory("res://resources/shaders") 
@@ -58,16 +80,30 @@ func list_gradients():
 			gradient_list.append("res://resources/gradients/"+i)
 		#if i.get_extension() == "tres":
 	for i in built_in_luts:
+		if i.ends_with("/"):
+			print(i)
+			var sub_dir = ResourceLoader.list_directory("res://resources/luts/"+i)
+			for s in sub_dir:
+				gradient_list.append("res://resources/luts/"+i+s)
+		else:
 			gradient_list.append("res://resources/luts/"+i)
 	#for i in built_in_palettes: #Palettes may look like gradients, but they are not usable with ColorCorrection
 			#gradient_list.append("res://resources/palettes/"+i)
 	for i in external_gradients:
 		gradient_list.append(i)
-	printt("Available color correction presets:",gradient_list)
+	#printt("Available color correction presets:",gradient_list)
 	#External luts require additional parameters for Texture3D conversion, namely grid x and y lenght
 	
+
+
 func list_luts():
 	pass
 	
 func list_textures():
 	pass
+	
+
+#func import_luts_to_texture3d():
+	#var texture = Texture3D.new()
+	#texture.
+	

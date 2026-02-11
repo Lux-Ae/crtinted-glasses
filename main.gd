@@ -36,10 +36,15 @@ var drag_sensibility = 1
 
 var jump_size = 10
 
+var shader
+var shader_stack = []
 @onready var overlay_stack: Control = %OverlayStack #HACK Do it right
 
 
+@onready var vfx: WorldEnvironment = %WorldEnvironment
+
 func _ready() -> void:
+	Signals.paste.connect(paste)
 	Signals.camera_feed_enabled.connect(setup_image)
 	pivot_offset = get_window().size * 0.5
 	images.append(shaded_image.texture)
@@ -99,9 +104,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("GB Green Overlay OFF")
 		Signals.switch_toggle.emit(overlay_image.visible,ImageViewer.filters.GB)
 		
-	if overlay_image.visible:
-		if event is InputEventMouseMotion:
-			overlay_image.position = get_global_mouse_position() - get_viewport().size *0.5 *32
+	#if overlay_image.visible:
+		#if event is InputEventMouseMotion:
+			#overlay_image.position = get_global_mouse_position() - get_viewport().size *0.5 *32
 	
 	if Input.is_action_just_pressed("dot_matrix_toggle"):
 		original_image.use_parent_material = not original_image.use_parent_material
@@ -300,6 +305,7 @@ func setup_image(image):
 	#Signals.emit_signal("file_opened",image.get_meta("path",""))
 	shaded_image.texture = image
 	original_image.texture = image
+	#vfx.environment.glow_map = image #Didn't work as intended 
 	if image is Texture2D:
 		shaded_image.pivot_offset = image.get_size() * 0.5
 		original_image.pivot_offset = image.get_size() * 0.5

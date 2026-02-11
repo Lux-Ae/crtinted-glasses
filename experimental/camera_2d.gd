@@ -11,6 +11,7 @@ var zoom_scroll_step = 0.1
 var zoom_sensibility = 200
 var rotation_sensibility = 200
 
+var follow_window_toggle = false #Kinda nice for glass mode, but movement is choppy and camera focused is not where it should
 
 func _ready() -> void:
 	position += get_viewport().size*0.5
@@ -21,6 +22,10 @@ func _ready() -> void:
 	#print(get_viewport().get_size().y)
 
 func _process(delta: float) -> void:
+	if follow_window_toggle:
+		follow_window()
+		
+
 	#print(1/zoom_multiplier)
 	pass
 
@@ -146,3 +151,9 @@ func wrap_mouse_borders(event):
 		elif event.position[axis] > window_size[axis]:
 			wrap_position[axis] = 0
 			DisplayServer.warp_mouse(wrap_position)
+	
+func follow_window():
+	#position = get_window().position
+	if get_window().mode == Window.MODE_WINDOWED:
+		position = lerp(position,Vector2(get_window().position),0.8)
+		#position -= get_window().size *0.5
