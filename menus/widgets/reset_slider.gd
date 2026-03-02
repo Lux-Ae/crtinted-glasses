@@ -7,6 +7,7 @@ var mouse_hover = false
 func _ready() -> void:
 	#self.mouse_entered.connect(func():mouse_hover = true) #Error on instances
 	self.mouse_entered.connect(mouse_hover_enter)
+	#self.drag_ended.connect(resize_range)
 	#self.mouse_exited.connect(func():mouse_hover = false) #Error on instances
 	self.mouse_exited.connect(mouse_hover_exit)
 	#mouse_filter = Control.MOUSE_FILTER_PASS
@@ -69,3 +70,7 @@ func input_value(new_value :String, line_edit:LineEdit):
 func clear_input_field(line_edit:LineEdit):
 	if not line_edit.has_focus():
 		line_edit.queue_free()
+
+#func resize_range(_value_changed):
+	#if value == max_value:
+		#max_value += step * 10

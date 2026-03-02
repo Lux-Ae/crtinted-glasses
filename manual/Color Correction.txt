@@ -1,3 +1,3 @@
-Gradients are for any content simpler than LUTs, basically RGB curve adjustment
-LUTs are for any content
-Palettes need dither or some quantization or detail reduction like LEDs or Dither
+Gradients remaps colors based on the image brightness, the most basic color correction available. Most similar to RGB curve adjustment in other apps.
+LUT remaps coloring for any content.
+Palettes need dithering, pixelization or detail reduction shaders applied to look right.

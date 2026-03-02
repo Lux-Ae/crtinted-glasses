@@ -448,3 +448,8 @@ func _on_hdr_check_button_toggled(toggled_on: bool) -> void:
 
 func _on_help_button_pressed() -> void:
 	about.popup_centered()
+
+
+func _on_run_command_button_pressed() -> void:
+	System.run_custom_command("flatpak",["run","com.obsproject.Studio"])
+	print("Opening OBS")

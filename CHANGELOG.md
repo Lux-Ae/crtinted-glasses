@@ -9,6 +9,8 @@ Versioning MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
+## 1.5.0 - 2026-03-02
+
 ### Added
 
 - Some shaders (screen_shaders from now on) can be applied on top of another as layers, each additional shader impacts performance.
@@ -16,7 +18,7 @@ Versioning MAJOR.MINOR.PATCH
 - Hotkey Numerical Pad 0 to disable all additional shader layers.
 - Hotkey 9 to toggle Bezel image overlay.
 - Include override.cfg template file in the same folder as the executable.
-- Transparent window background can be enabled with override.cfg file editing the line display/window/per_pixel_transparency/allowed = true 
+- Transparent window background can be enabled with override.cfg file editing the line display/window/per_pixel_transparency/allowed = true , requires restarting the app to be applied.
 - Transparent window background toggle button inside the app, can change the look of some effects mainly brightness.
 - Image transparency slider.
 - Screenshot button, althought it captures the UI too, press F12 to take screenshots when UI is hidden.
@@ -37,15 +39,18 @@ Versioning MAJOR.MINOR.PATCH
 - Display Framerate in window title.
 - Preview Color correction when its a built-in gradient, LUT files won't show.
 - Help menu button.
+- Some settings marked with * have additional info when mouse hovers over.
 
 ### Changed
 
+- Image source sections now positioned at the top (Opening Image, Desktop Mirroring and Clipboard Monitoring).
 - Desktop Mirroring monitor selection is now a button, spinbox had focus issues capturing all hotkeys.
 - Internal Rendering backend from Mobile to Forward+.
 - Stretching sliders allow smaller increments.
 - Disable Godot physics and audio backends for performance.
 - Bloom defaults tweaked to be more subtle, increased slider max value to compensate.
 - CRTNessie_VHS shader smear default lowered.
+- Image was slightly stretched in all previous versions when shader was active, now it has it original aspect ration when possible.
 
 ### Fixed
 
@@ -56,7 +61,8 @@ Versioning MAJOR.MINOR.PATCH
 
 ### Known issues
 - Hiding/showing settings panel while using Diettiramisu theme may resize incorrectly after showing, functionality unaffected.
-- Transparent window background screenshots don't capture the bloom effect in the transparent parts of the image.
+- Transparent window background screenshots don't capture the bloom effect in the transparent parts of the image, this is expected due to how filters work.
+- Dropdown menus are affected by Bloom and Color Correction making them unreadable at high values.
 
 ## 1.4 - 2026-01-08	
 

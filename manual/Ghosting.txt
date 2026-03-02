@@ -1,5 +1,5 @@
 Creates ghost frame copies of the most recent frame at the specified opacity, that fade out after the specified time, default values start low and subtle.
-Higher values will increase image persistence to the point it seems like nothing is moving, but high values are needed when used along Bloom and ColorCorrection since the ghosting effect is diminished at mid to low values.
-Some values lead to flickering which will need finetuning depending on a variety of factors and active effects.
+Higher values will increase image persistence to the point it seems like nothing is moving.
+Some values lead to flickering which will need finetuning depending on a variety of factors and active effects, try lowering or increasing it a little.
 Using it darkens the image since it overlays the frames, but can be countered by settings in the Postprocessing section.
 When combined with effects from Postprocessing panel, it requires higher timing values and lower Bloom / Exposure / Contrast values to reduce the lighting bleed/smear, picking from the Darkerblack presets in Color correction might help with that.

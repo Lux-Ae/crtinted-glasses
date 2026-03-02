@@ -399,8 +399,11 @@ func setup_camera_capture():
 		pass
 	pass
 
-func run_custom_command():
-	var command = ""
-	var parameters = []
+func run_custom_command(command,parameters : Array):
+	command = ""
+	parameters = []
+	print(command,parameters)
 	var output = []
-	var exit_code = OS.execute(command, parameters, output)
+	#var exit_code = OS.execute(command, parameters, output,)
+	var exit_code = OS.execute_with_pipe(command, parameters, false)
+	#return exit_code

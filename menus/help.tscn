@@ -116,11 +116,11 @@ text = "FILTERS"
 
 [node name="Label19" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "1 or SPACE or LClick = Show / Hide Image with Shader vs Original Image"
+text = "1 or SPACE or LClick = Show / Hide Image with Shader vs Original Image, keeps Postprocessing and Shader Overlays on both"
 
 [node name="Label20" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "2 = Toggle Screen (overlay) currently only GB Palette recolor"
+text = "2 = Toggle First Screen Shader (overlay) currently (GB Palette recolor)"
 
 [node name="Label21" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -128,7 +128,7 @@ text = "3 or D = Toggle DOT Matrix for original image only"
 
 [node name="Label22" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "4 or B = Bloom toggle for both images"
+text = "4 or B = Bloom"
 
 [node name="Label23" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -140,8 +140,29 @@ text = "6 or P = WORK IN PROGRESS Show Images as parallax layers starting from c
 
 [node name="Label43" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "7 = Toggle Ghosting, immediately setting zoom to 1x, 
-       Zoom in out with Ctrl+Scroll Wheel, Scrolling alone will result in missnaligned ghost images, recenter with C key"
+text = "7 = Toggle Ghosting"
+
+[node name="Label53" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "0 = Toggle Bezel overlay"
+
+[node name="Label54" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Numpad 0 = Disables all 9 Additional Shader Overlays"
+
+[node name="Label55" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "Numpad 1 to 9 = Enables additional Shader Overlays that can be stacked on top of each other, currently assigned.
+Numpad1 = Pixelate
+Numpad2 = LED
+Numpad3 = Sobel Edge Detection, better looking on original image
+Numpad4 = CRT by henrique
+Numpad5 = DOT Matrix Work In Progress
+Numpad6 = ASCII
+Numpad7 = CRT All in one
+Numpad8 = Screen curvature only
+Numpad9 = CRT Luminance Default
+"
 
 [node name="HSeparator" type="HSeparator" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -159,6 +180,7 @@ layout_mode = 2
 text = "Alt + G = Reset Image and Parallax position without moving the camera"
 
 [node name="Label42" type="Label" parent="ScrollContainer/Help"]
+visible = false
 layout_mode = 2
 text = "Ctrl + MouseWheel = Increase/Decrease image size while using Ghosting effect"
 
@@ -172,11 +194,11 @@ text = "S  or H = Show/Hide settings and UI"
 
 [node name="Label28" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "F = Fullscreen toggle"
+text = "F / Alt+Enter/ F11 = Fullscreen toggle"
 
 [node name="Label36" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
-text = "T = Toggle image to fit width, height or original size (zoom x1)"
+text = "T = Toggle image to fit width, height or original size (zoom x1), or keep current zoom level always"
 
 [node name="Label4" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -186,6 +208,10 @@ text = "C or Numpad \".\" = Center Image"
 layout_mode = 2
 text = "Z / X  | Left  / Right | , / . | Mouse Side Buttons = Previous/next image
 Shift + Previous/Next = Jump 10 images"
+
+[node name="Label56" type="Label" parent="ScrollContainer/Help"]
+layout_mode = 2
+text = "M = Show thumbnail mode when more than one image is open, click to navigate to that image."
 
 [node name="Label2" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
@@ -255,8 +281,8 @@ layout_mode = 2
 [node name="Label51" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
 text = "To scroll down the panel you can click and drag up and down any text area.
-Or folding settings sections.
-Using the mouse scroll wheel will work, just be careful to not hover over a slider as it can change it's value by 1 step."
+Using the mouse scroll wheel should work too.
+Optionally you can fold settings sections."
 
 [node name="HSeparator7" type="HSeparator" parent="ScrollContainer/Help"]
 layout_mode = 2
