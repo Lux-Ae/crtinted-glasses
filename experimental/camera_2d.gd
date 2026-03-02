@@ -18,6 +18,7 @@ func _ready() -> void:
 	Signals.connect("window_resized",center_camera)
 	Signals.connect("reset_zoom",reset_zoom)
 	Signals.fit_image_to_window.connect(fit_image)
+	Signals.zoom_changed.connect(_zoom_changed)
 	#print(get_window().get_viewport().get_size().y)
 	#print(get_viewport().get_size().y)
 
@@ -109,8 +110,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 func _zoom_changed(value: float) -> void:
 	zoom_multiplier = value
-	zoom_multiplier = clamp(zoom_multiplier,0.1,36)
+	zoom_multiplier = clamp(zoom_multiplier,0.1,40)
 	zoom = Vector2.ONE * zoom_multiplier
+	Signals.update_zoom_display.emit(zoom_multiplier)
+	
 
 func center_camera():
 	position = get_viewport().size * 0.5
@@ -118,13 +121,19 @@ func center_camera():
 func reset_zoom():
 	zoom_multiplier = 1.0
 	zoom = Vector2.ONE * zoom_multiplier
+	Signals.update_zoom_display.emit(zoom_multiplier)
 
 func fit_image(image_size,axis):
-	if axis <= 1:
-		var ratio =  float(get_window().get_viewport().get_size()[axis]) /float(image_size[axis])
-		_zoom_changed(ratio)
-	else:
-		reset_zoom()
+	match axis:
+		0,1:
+	#if axis <= 1:
+			var ratio =  float(get_window().get_viewport().get_size()[axis]) /float(image_size[axis])
+			_zoom_changed(ratio)
+		2:
+			reset_zoom()
+		3:
+			pass
+	#TODO Fit mode keep current
 
 	
 func reset_rotation():

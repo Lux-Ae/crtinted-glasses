@@ -4,49 +4,83 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versioning MAJOR.MINOR.PATCH
-[Project page](https://luxae.itch.io/lux-crtinted-glasses).
+[CRTinted Glasses Project page](https://luxae.itch.io/lux-crtinted-glasses).
 
 
 ## [Unreleased]
 
 ### Added
 
-- Some Shaders can be layered on top of another layer.
-- FPS Target in Ghosting section, note that it affects the whole app input responsiveness as well at lower FPS.
-- Include settings override.cfg template file in the same folder as the executable.
+- Some shaders (screen_shaders from now on) can be applied on top of another as layers, each additional shader impacts performance.
+- Hotkeys Numerical pad 1 - 9 to toggle additional shader layers (Currently 9 placeholder shaders order and parameters can't be modified yet).
+- Hotkey Numerical Pad 0 to disable all additional shader layers.
+- Hotkey 9 to toggle Bezel image overlay.
+- Include override.cfg template file in the same folder as the executable.
+- Transparent window background can be enabled with override.cfg file editing the line display/window/per_pixel_transparency/allowed = true 
+- Transparent window background toggle button inside the app, can change the look of some effects mainly brightness.
+- Image transparency slider.
+- Screenshot button, althought it captures the UI too, press F12 to take screenshots when UI is hidden.
+- Hide/Show UI button in the top left corner, autohides after a few seconds but it's always available even when invisible.
+- Rendering backend can be changed with override.cfg file "forward_plus", "mobile" to use vulkan, "compatibility" uses opengl but some effects may look different.
+- Zoom slider when hovering over zoom value in the corner.
+- Bezel image can be a custom image but reflections are limited to the default shape and width for now.
+- Bezel image reflections.
 - More shaders.
-- More types of shader parameters can be adjusted.
+- More types of shader parameters can be adjusted, and more robust for external shaders.
+- Image Fit (Width/Height/Full Size) setting now persists/resizes images when navigating.
+- Add Image Fit toggle, NONE to keep current zoom level between images.
+- Image Fit setting now persists/resizes images when navigating.
+- Internal FPS limit, low values impact the whole app responsiveness to actions.
+- Vsync toggle.
+- HDR toggle.
+- Ability to change "crtinted_glasses" prefix in screenshots to a custom prefix, but date is appended before it.
+- Display Framerate in window title.
+- Preview Color correction when its a built-in gradient, LUT files won't show.
+- Help menu button.
 
 ### Changed
 
-- Desktop Mirroring monitor selection is now an option button, spinbox had focus issues.
+- Desktop Mirroring monitor selection is now a button, spinbox had focus issues capturing all hotkeys.
 - Internal Rendering backend from Mobile to Forward+.
 - Stretching sliders allow smaller increments.
-- Disable Godot physics and audio backends 
+- Disable Godot physics and audio backends for performance.
+- Bloom defaults tweaked to be more subtle, increased slider max value to compensate.
+- CRTNessie_VHS shader smear default lowered.
 
 ### Fixed
 
 - Mention command line options to offload the shader processing to another available GPU/iGPU, available in previous versions.
 - Desktop Mirroring scale now allows to input a value when double clicked like every other slider.
-- Removed duplicate sliders for shader params
+- Scrolling with mouse no longer modifies or resets sliders it hovers over.
+- Removed duplicate sliders for shader parameters.
 
-## 1.4 - 2026-01-08
+### Known issues
+- Hiding/showing settings panel while using Diettiramisu theme may resize incorrectly after showing, functionality unaffected.
+- Transparent window background screenshots don't capture the bloom effect in the transparent parts of the image.
 
+## 1.4 - 2026-01-08	
 
 ### Added 
  
-- Virtual Camera feed support to work in tandem with OBS Studio (Linux, MacOS).
+- Virtual Camera feed support to work in tandem with OBS Studio Virtual Camera (Linux, MacOS).
 - Mouse pass-through can be toggled so clicks can bypass the shader window if its on top of the desired window/area, to go with the virtual camera when in full screen.
 - Always on top window toggle.
 - Windows and MacOS  "glass mode" first implementation, basically the window now ignores itself from capture so it can be used full screen over everything else, but also becomes impossible to capture or screenshot externally, F12 screenshots should work, unfortunately not available for Linux, and no hovering over the window like a magnifier glass.
 - More Window resizing options accessible with mouse, no longer keyboard only.
+- Zoom controls when hovering over the zoom percentage.
 
 ### Fixed
 
-- Improved contrast for buttons in the default theme.
 - Settings panel now resizes along window size allowing scrolling at smaller sizes, previously it was stuck at default size.
 - Dragging an image while desktop mirroring is active disables mirroing.
 - Minor UI fixes.
+- Thumbnail mode (pressing M) navigation now correctly changes to the clicked image when viewing images.
+
+### Changed
+
+- Improved contrast for buttons in the default theme.
+- Bloom defaults to be less drastic.
+- Stretch sliders allow smaller increments.
 
 ## 1.3 - 2026-01-03
 

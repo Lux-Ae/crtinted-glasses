@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=7 format=3 uid="uid://dergkmx46k2xk"]
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://dergkmx46k2xk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l84ts"]
 bg_color = Color(0.24840015, 0.24840018, 0.24840012, 1)
@@ -35,6 +35,19 @@ corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trpas"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g30mv"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+expand_margin_right = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsqt6"]
+bg_color = Color(0.0768358, 0.07683582, 0.076835774, 1)
+
 [resource]
 Button/styles/normal = SubResource("StyleBoxFlat_l84ts")
 CheckButton/colors/button_unchecked_color = Color(1, 1, 1, 1)
@@ -44,3 +57,10 @@ FoldableContainer/styles/panel = SubResource("StyleBoxFlat_4a5x1")
 FoldableContainer/styles/title_panel = SubResource("StyleBoxFlat_jkqby")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_6tjce")
 PopupPanel/styles/panel = SubResource("StyleBoxFlat_trpas")
+TabContainer/colors/font_hovered_color = Color(1, 0.747735, 0, 1)
+TabContainer/font_sizes/font_size = 24
+TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_g30mv")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_g30mv")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_g30mv")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_g30mv")
+TooltipLabel/styles/normal = SubResource("StyleBoxFlat_qsqt6")

@@ -22,7 +22,7 @@ metadata/_tab_index = 0
 [node name="Label8" type="Label" parent="ScrollContainer/Help"]
 layout_mode = 2
 text = "Currently png, jpg, and webp static images are supported,
-Animated GIF and svg compatibility exists but its limited, GIFs with more than 256 frames can cause issues."
+Animated GIF and svg compatibility exists but its limited, GIFs with more than 256 frames can cause issues and incorrect image extensions won't open."
 
 [node name="HSeparator3" type="HSeparator" parent="ScrollContainer/Help"]
 layout_mode = 2

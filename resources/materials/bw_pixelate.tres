@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://comwikkjlm7sv"]
 
-[ext_resource type="Shader" uid="uid://588tkdusut0w" path="res://experimental/shaders/mit_dither_by sam_bigos.gdshader" id="1_ticbf"]
+[ext_resource type="Shader" uid="uid://588tkdusut0w" path="res://resources/shaders/mit_dither_by sam_bigos.gdshader" id="1_ticbf"]
 [ext_resource type="Texture2D" uid="uid://dt0p86ye3yt7w" path="res://resources/textures/bayermatrix/bayer8.png" id="3_kiuns"]
 
 [sub_resource type="Gradient" id="Gradient_oyxcc"]

@@ -16,6 +16,7 @@ const PLACEHOLDER = preload("res://resources/placeholders/ti-99-4a.png")
 
 
 #Image handling
+var current_image_data : Image
 var valid_formats =["png","jpeg","jpg","jfif","webp","svg","gif","bmp","tga"]
 
 #Screen capture
@@ -41,8 +42,14 @@ var allow_transparent_bg = false
 
 var allow_mouse_passthrough := false: set = setup_mouse_passthrough
 
+var view_fps = true
+
+var prefix = "crtinted_glasses"
+
+
+
 func _ready() -> void:
-	#setup_transparent_window() #TODO Set Transparent at runtime
+	#get_viewport().disable_3d = true 
 	PLACEHOLDER.set_meta("path","Error: Could not load image")
 	get_cli_arguments()
 	root_window_resize_workaround()
@@ -63,8 +70,6 @@ func get_cli_arguments():
 func root_window_resize_workaround(): 
 	$"/root".set_script(load("res://system/root_window_workaround.gd"))
 	root_window = get_window()
-
-
 	
 	
 func open_file(file):
@@ -76,7 +81,6 @@ func open_file(file):
 func generic_filename(extension : String ="dat"):
 	var date = Time.get_datetime_string_from_system().validate_filename()
 	var miliseconds = Time.get_ticks_msec()
-	var prefix = "crtinted_glasses"
 	extension = extension
 	return "%s_%s_%s.%s" % [date,miliseconds,prefix,extension]
 
@@ -105,7 +109,7 @@ func list_dir_contents(path):
 			else:
 				print("Found file: " + file_name)
 				dir_contents.append(path+"/"+file_name)
-				print(path+"/"+file_name)
+				#print(path+"/"+file_name)
 			file_name = dir.get_next()
 		return dir_contents
 	else:
@@ -136,9 +140,9 @@ func list_dir_images(path):
 func load_image(filepath : String):
 	var extension = filepath.get_extension().to_lower()
 	if extension in valid_formats:
-		var image = Image.load_from_file(filepath)
-		if image:
-			return image
+		current_image_data = Image.load_from_file(filepath)
+		if current_image_data:
+			return current_image_data
 	else:
 		return FAILED
 
@@ -243,11 +247,11 @@ func resize_keep_aspect_ratio(img_size :Vector2, max_size:Vector2 = Vector2(96,9
 	var ratio = min(max_size.x / img_size.x, max_size.y / img_size.y)
 	return Vector2(img_size.x*ratio, img_size.y*ratio)
 	
-func generate_thumbnail(image :Image):
+func generate_thumbnail(image :Image) -> ImageTexture:
 	#var thumbnail_size = Vector2(64,64)
 	var resize_dimensions = resize_keep_aspect_ratio(image.get_size())
 	image.resize(resize_dimensions.x,resize_dimensions.y,Image.INTERPOLATE_LANCZOS)
-	var thumbnail :ImageTexture= ImageTexture.create_from_image(image)
+	var thumbnail :ImageTexture= ImageTexture.create_from_image(image) #TODO Imagetexture already has set size override
 	return thumbnail
 	
 #func on_files_dropped(files :PackedStringArray):
@@ -342,9 +346,10 @@ func screen_capture_setup():
 	printt("Current Screen ID: ", DisplayServer.window_get_current_screen())
 		
 
-func desktop_as_texture():
+func desktop_as_texture() -> ImageTexture:
 	#var desktop_texture = ImageTexture.create_from_image(DisplayServer.screen_get_image(System.capture_screen_id))
-	var desktop_capture = DisplayServer.screen_get_image(System.capture_screen_id)
+	var desktop_capture : Image = DisplayServer.screen_get_image(System.capture_screen_id)
+	current_image_data = desktop_capture
 	desktop_capture.resize(desktop_capture.get_width() * capture_desktop_scale,desktop_capture.get_height()* capture_desktop_scale, capture_desktop_downscale_filtering)
 	var desktop_texture = ImageTexture.create_from_image(desktop_capture)
 	#images.append(desktop_texture)
@@ -361,11 +366,13 @@ func capture_desktop_custom_command():
 		return output[0]
 	else:
 		return FAILED
+		
+
 	
 func reload_image():
 	pass
 	
-func downscale_image(image :Image): #TODO Could be better to keep original image loaded and resize from that
+func downscale_image(image :Image, scale_factor : float):
 	image.resize(image.get_width() * image_scaling_factor,image.get_height() * image_scaling_factor,image_interpolation)
 	var texture = ImageTexture.create_from_image(image)
 	return texture
@@ -391,3 +398,9 @@ func setup_camera_capture():
 	if capture_camera_feed:
 		pass
 	pass
+
+func run_custom_command():
+	var command = ""
+	var parameters = []
+	var output = []
+	var exit_code = OS.execute(command, parameters, output)

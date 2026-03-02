@@ -1,15 +1,25 @@
 extends Control
 class_name ImageViewer
 
+
+@onready var image_container: Control = %ImageContainer
 @onready var shaded_image: TextureRect = %ShadedImage
 @onready var original_image: TextureRect = %OriginalImage
-@onready var overlay_image: = %OverlayImage
+@onready var shader_stack_container: Control = %ShaderStack
+@onready var base_layer: ColorRect = %BaseLayer
+
+
+@onready var pixel_viewport_container: SubViewportContainer = %PixelViewportContainer
+@onready var pixel_viewport: SubViewport = %PixelViewport
+
 
 @onready var grid: ScrollContainer = %Grid
 @onready var parallax: Node2D = %Parallax
 @onready var ghosting_container: SubViewportContainer = %GhostingContainer
+@onready var bezel_container: Control = %BezelContainer
 
-@onready var camera_2d: Camera2D = $Camera2D
+
+@onready var camera_2d: Camera2D = %Camera2D
 
 
 @onready var file_reload_timer: Timer = %FileReloadTimer
@@ -20,32 +30,38 @@ var image_cache = []
 var index = 0
 
 var original_image_data : Image
+var downscale = false
+
+var shader
+var shader_stack = []
 
 enum filters {
-	CRT,GB,DOT,BLOOM,
+	CRT,SCREEN_SHADER,DOT,BLOOM,
 	ADJUSTMENTS,
 	PARALLAX,
 	GHOSTING
 	}
 
-enum FIT_WINDOW_TOGGLE {X,Y,RESET}
-var fit_window_current = FIT_WINDOW_TOGGLE.X
+enum FIT_WINDOW_TOGGLE {WIDTH,HEIGHT,FULL_SIZE,NONE}
+#enum FIT_WINDOW_TOGGLE {WIDTH,HEIGHT,RESET,KEEP_CURRENT}
+var fit_window_current = FIT_WINDOW_TOGGLE.WIDTH
 
 
 var drag_sensibility = 1
 
 var jump_size = 10
 
-var shader
-var shader_stack = []
-@onready var overlay_stack: Control = %OverlayStack #HACK Do it right
+@onready var layer_stack: Control = %LayerStack #HACK Do it right
 
 
 @onready var vfx: WorldEnvironment = %WorldEnvironment
 
 func _ready() -> void:
+	get_viewport().disable_3d = true
 	Signals.paste.connect(paste)
 	Signals.camera_feed_enabled.connect(setup_image)
+	Signals.screen_shader_added.connect(add_shader_layer)
+	Signals.index_changed.connect(jump_to_image)
 	pivot_offset = get_window().size * 0.5
 	images.append(shaded_image.texture)
 	get_window().files_dropped.connect(on_files_dropped)
@@ -53,8 +69,6 @@ func _ready() -> void:
 	parse_cli_arguments()
 
 
-	
-	
 	#apply_settings()
 	#print(InputMap.get_actions())
 	
@@ -64,14 +78,25 @@ func apply_settings():
 func _unhandled_input(event: InputEvent) -> void:
 	#if Input.is_key_pressed(KEY_F5):
 		#get_tree().reload_current_scene()
+	if Input.is_action_just_pressed("pixel_downscale_viewport"):
+		downscale = not downscale
+		if downscale:
+			image_container.reparent(pixel_viewport)
+		else:
+			image_container.reparent(self)
+			self.move_child(image_container,1)
 		
-	if Input.is_action_just_pressed("hide_image"):
+	if Input.is_action_just_pressed("main_shader_toggle"):
 		original_image.visible = not original_image.visible
 		shaded_image.visible = not shaded_image.visible
 		if original_image.visible:
-			Signals.new_notification.emit("Showing Original Image")
+			shader_stack_container.reparent(original_image)
+			#shaded_image.self_modulate.a = 0
+			Signals.new_notification.emit("Shaders Disabled")
 		if shaded_image.visible:
-			Signals.new_notification.emit("Showing CRT Image")
+			shader_stack_container.reparent(shaded_image)
+			#shaded_image.self_modulate.a = 1.0
+			Signals.new_notification.emit("Showing Image with Shaders")
 		Signals.switch_toggle.emit(shaded_image.visible,ImageViewer.filters.CRT) #HACK All this signal will hurt later if adding more filters
 		
 	if Input.is_action_just_pressed("fullscreen_toggle"):
@@ -97,21 +122,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		save_screenshot()
 		
 	if Input.is_action_just_pressed("overlay_toggle"):
-		overlay_image.visible = not overlay_image.visible
-		if overlay_image.visible:
-			Signals.new_notification.emit("GB Green Overlay ON")
+		base_layer.visible = not base_layer.visible
+		if base_layer.visible:
+			Signals.new_notification.emit("Shader Overlay ON")
 		else:
-			Signals.new_notification.emit("GB Green Overlay OFF")
-		Signals.switch_toggle.emit(overlay_image.visible,ImageViewer.filters.GB)
+			Signals.new_notification.emit("Shader Overlay OFF")
+		Signals.switch_toggle.emit(base_layer.visible,ImageViewer.filters.SCREEN_SHADER)
 		
-	#if overlay_image.visible:
+	#if base_layer.visible:
 		#if event is InputEventMouseMotion:
-			#overlay_image.position = get_global_mouse_position() - get_viewport().size *0.5 *32
+			#base_layer.position = get_global_mouse_position() - get_viewport().size *0.5 *32
 	
 	if Input.is_action_just_pressed("dot_matrix_toggle"):
-		original_image.use_parent_material = not original_image.use_parent_material
+		#original_image.use_parent_material = not original_image.use_parent_material
+		shaded_image.use_parent_material = not shaded_image.use_parent_material
 		if original_image.use_parent_material:
-			Signals.new_notification.emit("DOT Matrix filter on original image")
+			Signals.new_notification.emit("DOT Matrix filter ON")
 		else:
 			Signals.new_notification.emit("DOT Matrix disabled")
 		Signals.switch_toggle.emit(original_image.use_parent_material,ImageViewer.filters.DOT)
@@ -128,8 +154,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("Parallax OFF")
 		Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX)
 		
-
-	
+	if Input.is_action_just_pressed("bezel_toggle"):
+		bezel_container.visible = not bezel_container.visible
+		if bezel_container.visible:
+			Signals.new_notification.emit("Bezel Overlay ON")
+		else:
+			Signals.new_notification.emit("Bezel Overlay Disabled")
+			
 	if Input.is_action_just_pressed("fit_image_toggle"):
 		fit_window_current = posmod(fit_window_current + 1, FIT_WINDOW_TOGGLE.size())
 		Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
@@ -165,9 +196,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		#Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX) #TODO capture screen indicator
 		
-	#TODO Ugly workaround, needs a proper way for many overlay stacks that use SCREEN_TEXTURE
-	if Input.is_physical_key_pressed(KEY_KP_1):
-		overlay_stack.visible = not overlay_stack.visible
+
 	
 func save_screenshot():
 	await RenderingServer.frame_post_draw
@@ -270,8 +299,8 @@ func load_image_on_demand(path,index):
 		return image
 
 	
-func change_image(new_image,index):
-	
+func change_image(new_image,new_index):
+	index = new_index
 	if new_image is Texture2D:
 		setup_image(new_image)
 
@@ -342,19 +371,22 @@ func _process(delta: float) -> void:
 		var desktop_texture = System.desktop_as_texture()
 		setup_image(desktop_texture)
 		
-	
 
-func navigate_image_index(jump_to = 1):
+func navigate_image_index(jump_size = 1):
 	if images:
-		index = index + jump_to
+		index = index + jump_size
 		index = wrap(index,0,images.size())
-		Signals.index_changed.emit(index)
+		#Signals.index_changed.emit(index)
 		while change_image(images[index],index):
-			index = index + (1 * sign(jump_to))
+			index = index + (1 * sign(jump_size))
 			index = wrap(index,0,images.size())
 			change_image(images[index],index)
 		#Signals.emit_signal("file_opened",images[index].name)
-
+	Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
+	
+func jump_to_image(new_index):
+	change_image(images[new_index],new_index)
+	Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
 
 func paste(): #Works, slow, can break if clipboard data is invalid
 	var clipboard = System.get_clipboard_contents()
@@ -373,11 +405,12 @@ func reload_image():
 	if filepath:
 		setup_image(System.image_to_texture(filepath))
 		
-func downscale_image():
-	var filepath = shaded_image.texture.get_meta("path","")
-	if filepath:
-		original_image_data = Image.load_from_file("path") #HACK Should capture image on original load and work from there, avoid reload file
-		
+func downscale_image(scale_factor):
+	var image_data = System.current_image_data as Image
+	var new_size = System.resize_keep_aspect_ratio(image_data.get_size(),image_data.get_size() * scale_factor)
+	image_data.resize(new_size.x,new_size.y,System.capture_desktop_downscale_filtering)
+	var texture = ImageTexture.create_from_image(image_data)
+	setup_image(texture)
 	
 func _on_clipboard_monitor_timer_timeout() -> void:
 	if System.monitor_clipboard_for_images:
@@ -386,3 +419,11 @@ func _on_clipboard_monitor_timer_timeout() -> void:
 func _on_file_reload_timer_timeout() -> void:
 	if System.reload_image_enabled:
 		reload_image()
+
+
+func add_shader_layer(shader):
+	shader_stack.append(shader)
+
+func remove_shader_layer(index):
+	shader_stack.remove_at(index)
+	Signals.screen_shader_removed.emit()

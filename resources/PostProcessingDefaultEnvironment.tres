@@ -1,0 +1,17 @@
+[gd_resource type="Environment" load_steps=2 format=3 uid="uid://p4f0yjqhxeni"]
+
+[ext_resource type="Texture2D" uid="uid://bpbn081v4m2xg" path="res://resources/gradients/warm_soft.tres" id="1_rgjm6"]
+
+[resource]
+glow_levels/1 = 1.5
+glow_levels/2 = 0.2
+glow_levels/3 = 0.8
+glow_levels/4 = 0.1
+glow_levels/5 = 0.2
+glow_intensity = 0.5
+glow_strength = 0.92
+glow_bloom = 0.15
+glow_blend_mode = 1
+glow_hdr_threshold = 0.8
+adjustment_saturation = 1.15
+adjustment_color_correction = ExtResource("1_rgjm6")

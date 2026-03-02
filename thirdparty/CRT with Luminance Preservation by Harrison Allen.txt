@@ -1,0 +1,6 @@
+Special thanks to Harrison Allen for sharing this shader since this app was basically built around it.
+
+CC0
+
+https://godotshaders.com/shader/crt-with-luminance-preservation/
+https://godotshaders.com/shader/crt-with-luminance-preservation-no-scanlines/

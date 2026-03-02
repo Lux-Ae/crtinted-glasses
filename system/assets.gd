@@ -1,7 +1,8 @@
 extends Node
-
+#TODO rework to avoid recursive folder issues and less repeats
 
 var shader_list = []
+var screen_shader_list = []
 var material_list = []
 var gradient_list = []
 
@@ -15,6 +16,7 @@ var resources_available = [
 
 func _ready():
 	list_shaders()
+	list_screen_shaders()
 	list_gradients()
 	list_textures()
 	
@@ -37,7 +39,6 @@ func list_shaders():
 	shader_list.append(default_shader)
 	var dir = DirAccess.open(System.user_data_dir)
 	dir.make_dir("shaders")
-	dir.make_dir("screen_shaders")
 	#var shader_dir_list = System.list_dir_contents("res://resources/shaders")
 	#Includes built-in tres and visual shaders, requires to append resource folder path res://resource/thisfolder/
 	var built_in_shaders = ResourceLoader.list_directory("res://resources/shaders") 
@@ -49,6 +50,23 @@ func list_shaders():
 	for i in external_shaders:
 		shader_list.append(i)
 	printt("Available shaders:",shader_list)
+
+func list_screen_shaders():
+	var default_shader = "res://resources/screen_shaders/mit-acerola_ascii_no_edge_detect-by-dan-custom.gdshader"
+	screen_shader_list.append(default_shader)
+	var dir = DirAccess.open(System.user_data_dir)
+	dir.make_dir("screen_shaders")
+	#var shader_dir_list = System.list_dir_contents("res://resources/shaders")
+	#Includes built-in tres and visual shaders, requires to append resource folder path res://resource/thisfolder/
+	var built_in_shaders = ResourceLoader.list_directory("res://resources/screen_shaders") 
+	var external_shaders = System.list_dir_contents(System.user_data_dir+"/"+"screen_shaders")
+	#shader_dir_list.append_array(external_shaders)
+	for i in built_in_shaders:
+		#if i.get_extension() in ["gdshader","tres"]:
+			screen_shader_list.append("res://resources/screen_shaders/"+i)
+	for i in external_shaders:
+		screen_shader_list.append(i)
+	printt("Available screen_shaders:",screen_shader_list)
 	
 func list_materials(): #HACK Good for packing defaults Might overcomplicate all or just need to rebuild shader params taking shaders and materials with shaders
 	var default_material = "res://resources/materials/default_crt.tres"

@@ -20,9 +20,11 @@ func _ready() -> void:
 			#
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.is_pressed() and mouse_hover:# and InputEventMouseButton.button_index == 2:
-		value = default_value
-		value_changed.emit(value)
+	if event is InputEventMouseButton and event.is_pressed() and mouse_hover:
+		#if InputEventMouseButton.button_index == 2:
+		if Input.is_action_just_pressed("reset_slider"):
+			value = default_value
+			value_changed.emit(value)
 		
 		if event.double_click:
 			var input := LineEdit.new()

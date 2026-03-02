@@ -1,7 +1,7 @@
 /*https://godotshaders.com/shader/led-dot-matrix-shader/*/
 shader_type canvas_item;
 
-uniform float size : hint_range(1, 512) = 128.0; // dots size | using int is ok
+uniform float size : hint_range(1, 256) = 64.0; // dots size | using int is ok
 uniform vec4 color : source_color;
 
 void fragment() {

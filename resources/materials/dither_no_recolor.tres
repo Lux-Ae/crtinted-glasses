@@ -1,21 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://cguvfmele4381"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cguvfmele4381"]
 
-[ext_resource type="Shader" uid="uid://588tkdusut0w" path="res://experimental/shaders/mit_dither_by sam_bigos.gdshader" id="1_nd8no"]
-[ext_resource type="Texture2D" uid="uid://dt0p86ye3yt7w" path="res://resources/textures/bayermatrix/bayer8.png" id="3_jsncg"]
-
-[sub_resource type="Gradient" id="Gradient_2t2ok"]
-interpolation_mode = 2
-interpolation_color_space = 2
-offsets = PackedFloat32Array(0.1407767, 0.9368932)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_nd8no"]
-gradient = SubResource("Gradient_2t2ok")
+[ext_resource type="Shader" uid="uid://588tkdusut0w" path="res://resources/shaders/mit_dither_by sam_bigos.gdshader" id="1_nd8no"]
 
 [resource]
 shader = ExtResource("1_nd8no")
-shader_parameter/u_dither_tex = ExtResource("3_jsncg")
-shader_parameter/u_color_tex = SubResource("GradientTexture1D_nd8no")
-shader_parameter/u_bit_depth = 4
-shader_parameter/u_contrast = 1.2
-shader_parameter/u_offset = 0.3
-shader_parameter/u_dither_size = 5

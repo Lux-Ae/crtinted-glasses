@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckt862jek23kt"]
+
+[ext_resource type="Material" uid="uid://dablbg2t3a6fq" path="res://resources/screen_shader_materials/asciirola_colored_12size.tres" id="1_otrip"]
+[ext_resource type="Script" uid="uid://b61akxqn6gih7" path="res://menus/shader_layer.gd" id="1_sqap6"]
+
+[node name="BackBufferCopy" type="BackBufferCopy"]
+copy_mode = 2
+script = ExtResource("1_sqap6")
+
+[node name="ScreenShader" type="ColorRect" parent="."]
+material = ExtResource("1_otrip")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3886.0
+offset_bottom = 3886.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

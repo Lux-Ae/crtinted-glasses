@@ -15,16 +15,21 @@ extends CanvasLayer
 
 @onready var help: Container = %Help
 @onready var settings: Container = %Settings
+@onready var right_panel: PanelContainer = %RightPanel
+
 @onready var filename_display: Label = %Filename
 @onready var notifications: Label = %Notifications
 @onready var switch_status: HBoxContainer = %SwitchStatus
 @onready var parallax_settings: Container = %ParallaxSettings
 @onready var ghosting_container: SubViewportContainer = %GhostingContainer
+@onready var bezel_container: Control = %BezelContainer
+
 @onready var bottom_status_bar: HBoxContainer = %BottomStatusBar
 
 
 @onready var open_files: FileDialog = %OpenFiles
 @onready var open_folder: FileDialog = %OpenFolder
+const OPEN_IMAGE = preload("uid://d2v1lk88msv5")
 
 
 @onready var ghosting_toggle_button: CheckButton = %GhostingToggleButton
@@ -33,6 +38,7 @@ extends CanvasLayer
 @onready var adjustments_button: CheckButton = %ColorCorrectionCheckButton
 @onready var texture_filter_option_button: OptionButton = %TextureFilterOptionButton
 @onready var mirroring_check_button: CheckButton = %MirroringCheckButton
+@onready var color_correction_preview: TextureRect = %ColorCorrectionPreview
 
 
 @onready var camera: Camera2D = %Camera2D
@@ -45,13 +51,13 @@ extends CanvasLayer
 @onready var minimap: SubViewportContainer = %Minimap
 @onready var minimap_camera_border: ReferenceRect = %MinimapCameraBorder
 @onready var minimap_preview: TextureRect = %Preview
-@onready var current_zoom:= %CurrentZoom
+#@onready var zoom_control:= %CurrentZoom
 
 @onready var file_reload_timer: Timer = %FileReloadTimer
 @onready var clipboard_monitor_timer: Timer = %ClipboardMonitorTimer
 
-@onready var theme_group = [settings,help,parallax_settings] #about dialog should be always readable
-@onready var hide_group = [settings,help,bottom_status_bar,notifications,switch_status,minimap] #parallax_settings not ready yet
+@onready var theme_group = [settings,right_panel,help,parallax_settings] #about dialog should be always readable
+@onready var hide_group = [settings,help,bottom_status_bar,notifications,switch_status,minimap] #parallax_settings not ready yet, right_panel
 
 #Subsections
 @onready var desktop_capture: FoldableContainer = %DesktopCapture
@@ -93,10 +99,11 @@ func apply_settings():
 	pass
 
 func _process(delta: float) -> void:
+	if System.view_fps:
+		get_window().title = "CRTinted Glasses " + "(%s FPS)" % Engine.get_frames_per_second()#,Engine.max_fps]
 	minimap_camera_border.position = ( camera.position / 12.8 )#FIXME Needs to be dynamic, not random number
 	minimap_camera_border.position -= ( get_window().size /12.8 ) *0.5
 	minimap_preview.position = get_parent().position /12.8
-	current_zoom.update_zoom_display(camera.zoom.x)
 	
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -149,10 +156,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("Mouse Passthrough Enabled")
 		else:
 			Signals.new_notification.emit("Mouse Passthrough Disabled")
+			
 func ghosting_setup():
 		ghosting_toggle_button.button_pressed = ghosting_container.visible
 		if ghosting_container.visible:
-			camera.reset_zoom()
+			#camera.reset_zoom() #FIXME Might not be needed if scale is adjusted while ghosting is on, but using scale still is not optimal
 			Signals.new_notification.emit("Ghosting/Burn-in ON")
 		else:
 			Signals.new_notification.emit("Ghosting/Burn-in OFF")
@@ -231,10 +239,10 @@ func _on_texture_filter_option_button_item_selected(index: int) -> void:
 
 func _on_scale_x_slider_value_changed(value: float) -> void:
 	shaded_image.scale.x = value
-	#original_image.scale.x = value
+	original_image.scale.x = value
 func _on_scale_y_slider_value_changed(value: float) -> void:
 	shaded_image.scale.y = value
-	#original_image.scale.y = value
+	original_image.scale.y = value
 
 
 func _on_brightness_slider_value_changed(value: float) -> void:
@@ -274,7 +282,13 @@ func _on_folder_pressed() -> void:
 
 
 func _on_color_correction_option_button_item_selected(index: int) -> void:
-	vfx.environment.adjustment_color_correction = load(Assets.gradient_list[index])
+	var color_correction_texture = load(Assets.gradient_list[index])
+	vfx.environment.adjustment_color_correction = color_correction_texture
+	if not color_correction_texture is Texture3D:
+		color_correction_preview.show()
+		color_correction_preview.texture = vfx.environment.adjustment_color_correction
+	else:
+		color_correction_preview.hide()
 
 
 func _on_wobble_slider_value_changed(value: float) -> void:
@@ -326,6 +340,7 @@ func _on_remember_settings_button_toggled(toggled_on: bool) -> void:
 
 func _on_resolution_slider_value_changed(value: float) -> void:
 	System.image_scaling_factor = value
+	
 	
 func _on_exposure_slider_value_changed(value: float) -> void:
 	vfx.environment.tonemap_exposure = value
@@ -386,3 +401,50 @@ func _on_hide_ui_pressed() -> void:
 
 func _on_screens_available_item_selected(index: int) -> void:
 	System.capture_screen_id = index
+
+
+func _on_engine_speed_slider_value_changed(value: float) -> void:
+	Engine.time_scale = value
+
+
+func _on_ui_scale_slider_value_changed(value: float) -> void:
+	ProjectSettings.set_setting("display/window/stretch/scale",value)
+	settings.scale = Vector2.ONE * value
+	
+
+
+func _on_vsync_button_item_selected(index: int) -> void:
+	DisplayServer.window_set_vsync_mode(index)
+
+
+func _on_bezel_toggle_button_toggled(toggled_on: bool) -> void:
+	bezel_container.visible = toggled_on
+
+
+func _on_bezel_reflection_button_toggled(toggled_on: bool) -> void:
+	bezel_container.reflection_visible = toggled_on
+
+
+func _on_option_button_item_selected(index: int) -> void:
+	bezel_container.stretch = index
+
+func _on_bezel_texture_button_pressed() -> void:
+	#var dialog = OPEN_IMAGE.instantiate()
+	#add_child(dialog)
+	#dialog.popup_centered()
+	#dialog.file_selected.connect()
+	pass
+
+
+func _on_screenshot_prefix_text_submitted(new_text: String) -> void:
+	if new_text == "":
+		System.prefix = "crtinted_glasses"
+	else:
+		System.prefix = new_text
+
+func _on_hdr_check_button_toggled(toggled_on: bool) -> void:
+	get_viewport().use_hdr_2d = toggled_on
+
+
+func _on_help_button_pressed() -> void:
+	about.popup_centered()

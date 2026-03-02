@@ -1,0 +1,77 @@
+[gd_scene load_steps=6 format=3 uid="uid://cawhtmlk7ho08"]
+
+[ext_resource type="Script" uid="uid://bdn50fmpw0lac" path="res://menus/screen_shader_parameters.gd" id="1_mp53c"]
+[ext_resource type="Script" uid="uid://qcvo0n3rdso" path="res://menus/buttons/remove_shader.gd" id="2_o20fm"]
+[ext_resource type="Script" uid="uid://dxf16t6xhh32w" path="res://menus/buttons/screen_shader_list.gd" id="3_uwbn7"]
+[ext_resource type="Script" uid="uid://d1xyqpnjsyhcj" path="res://menus/buttons/data_folder_button.gd" id="4_5o80b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mp53c"]
+
+[node name="ShaderParameters" type="FoldableContainer"]
+focus_mode = 0
+mouse_filter = 1
+title = "Shader Parameters"
+title_alignment = 1
+script = ExtResource("1_mp53c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="ShadersMenu" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="RemoveShader" type="Button" parent="VBoxContainer/ShadersMenu"]
+layout_mode = 2
+focus_mode = 0
+text = "Remove"
+script = ExtResource("2_o20fm")
+
+[node name="ShaderListLabel" type="Label" parent="VBoxContainer/ShadersMenu"]
+layout_mode = 2
+mouse_filter = 1
+text = "Shader List"
+horizontal_alignment = 1
+
+[node name="ShaderList" type="OptionButton" parent="VBoxContainer/ShadersMenu"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+focus_mode = 0
+clip_text = true
+fit_to_longest_item = false
+script = ExtResource("3_uwbn7")
+
+[node name="Spacer" type="HSeparator" parent="VBoxContainer/ShadersMenu"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="SaveShaderPreset" type="Button" parent="VBoxContainer/ShadersMenu"]
+layout_mode = 2
+focus_mode = 0
+text = "Save Preset"
+
+[node name="LoadShaderPreset" type="Button" parent="VBoxContainer/ShadersMenu"]
+layout_mode = 2
+focus_mode = 0
+text = "Load Preset"
+
+[node name="DataFolderButton" type="Button" parent="VBoxContainer/ShadersMenu"]
+layout_mode = 2
+tooltip_text = "Add custom shaders in this folder
+gdshaders for canvas_item compatible with Godot 4.4"
+focus_mode = 0
+text = "Open shader folder"
+script = ExtResource("4_5o80b")
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/ShadersMenu"]
+layout_mode = 2
+
+[node name="ShaderParams" type="Label" parent="VBoxContainer/ShadersMenu"]
+layout_mode = 2
+mouse_filter = 1
+text = "Shader Parameters"
+horizontal_alignment = 1
+
+[node name="ParametersContainer" type="VBoxContainer" parent="VBoxContainer"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_mp53c")
+layout_mode = 2

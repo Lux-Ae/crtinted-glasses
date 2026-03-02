@@ -2,7 +2,7 @@ extends FlowContainer
 
 var thumbnail_size = Vector2.ONE * 512
 var scroll_bar_width = 32
-var images_per_row = 2
+var images_per_row = 3
 
 var visibility_timer #TODO dont remove images immediately but also don't keep them always
 
@@ -14,6 +14,7 @@ var animate : Tween
 func _ready() -> void:
 	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)
 	Signals.connect("open_request",_populate_grid)
+	#get_parent().gui_input.connect(func(event):if event.is_action_pressed("ui_cancel"):get_parent().hide())
 	#create_cursor_highlight() #FIXME Can't get parent onready yet, cursor anim dizziness, leave it to highlight each node
 
 func _gui_input(event):
@@ -58,7 +59,7 @@ func _populate_grid(images):
 	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)
 	for i in images:
 		var visibility_detector = VisibleOnScreenNotifier2D.new()
-		visibility_detector.rect = Rect2(Vector2.ZERO,thumbnail_size)
+		visibility_detector.rect = Rect2(Vector2.ZERO,thumbnail_size * 2)
 		var image = TextureButton.new()
 		image.custom_minimum_size = thumbnail_size
 		image.ignore_texture_size = true
@@ -78,12 +79,17 @@ func _populate_grid(images):
 		#
 		image.add_child(visibility_detector)
 		add_child(image)
+		image.pressed.connect(image_selected.bind(image.get_index()))
 		#image.mouse_entered.connect(update_cursor_highlight.bind(image))
 		
 func load_thumbnail(button,path):
+	System.wait_frame()
 	button.texture_normal = System.image_to_texture(path)
-	
 
+
+func image_selected(index):
+	Signals.index_changed.emit(index)
+	get_parent().visible = not get_parent().visible
 
 #func create_cursor_highlight():
 	#cursor_highlight.border_color = Color(0.969, 0.745, 0.0)

@@ -1,0 +1,79 @@
+extends VSlider
+
+@export var default_value := 1.0
+
+var mouse_hover = false
+
+func _ready() -> void:
+	#self.mouse_entered.connect(func():mouse_hover = true) #Error on instances
+	self.mouse_entered.connect(mouse_hover_enter)
+	#self.mouse_exited.connect(func():mouse_hover = false) #Error on instances
+	self.mouse_exited.connect(mouse_hover_exit)
+	Signals.update_zoom_display.connect(set_slider_value)
+	#mouse_filter = Control.MOUSE_FILTER_PASS
+	tooltip_text = "Right click to reset to default value"
+	default_value = value
+
+#func _gui_input(event: InputEvent) -> void:
+	#if event is InputEventMouseButton:
+		#if event.button_index in [4,5]:
+			#accept_event()
+			#
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_pressed() and mouse_hover:# and InputEventMouseButton.button_index == 2:
+		value = default_value
+		value_changed.emit(value)
+		
+		if event.double_click:
+			var input := LineEdit.new()
+			add_child(input)
+			input.size.x = size.x * 0.2
+			#input.size.y = size.y
+			input.size.y = 36
+			#input.position.x = size.x + 8
+			input.position.x = global_position.x -8
+			input.position.y = global_position.y - 64
+			input.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			input.grab_focus()
+			input.set_as_top_level(true)
+			input.caret_blink = true
+			input.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			input.text_submitted.connect(input_value.bind(input))
+			input.focus_exited.connect(clear_input_field.bind(input))
+			input.gui_input.connect(func(event):if event.is_action_pressed("ui_cancel"):input.queue_free())
+
+		
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_key_pressed(KEY_F5):
+		value = default_value
+		value_changed.emit(value)
+
+func _draw() -> void:
+	draw_string(get_theme_default_font(),Vector2(get_size().x -56 ,-8),str(value * 100),HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color(1,1,1,0.4),)
+	#draw_string(get_theme_default_font(),Vector2(get_size().x - 40,-8),str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,16,get_theme_color("font_color"),)
+
+func mouse_hover_enter():
+	mouse_hover = true
+	
+func mouse_hover_exit():
+	mouse_hover = false
+	hide()
+
+
+func input_value(new_value :String, line_edit:LineEdit):
+	if new_value.is_valid_float():
+		value = float(new_value)/100
+		line_edit.queue_free()
+	else:
+		line_edit.queue_free()
+
+func clear_input_field(line_edit:LineEdit):
+	if not line_edit.has_focus():
+		line_edit.queue_free()
+
+func _value_changed(new_value: float) -> void:
+	Signals.zoom_changed.emit(new_value)
+	
+func set_slider_value(value):
+	set_value_no_signal(value)
