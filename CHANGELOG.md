@@ -9,6 +9,16 @@ Versioning MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
+- Configure additional shader stack parameters and order
+
+## 1.5.1 - 2026-03-02
+
+### Fixed
+- Transparent background being blocked by a black square from unused feature.
+
+### Known Issues
+- Transparent background shows black canvas when combined new Shader Layers.
+
 ## 1.5.0 - 2026-03-02
 
 ### Added

@@ -12,7 +12,7 @@ config_version=5
 
 config/name="CRTintedGlasses"
 config/description="Image viewer with custom shaders to simulate CRT effects and blending, and other retro artifacts, also useable as a generic image viewer with postprocesing."
-config/version="1.5"
+config/version="1.5.1"
 run/main_scene="uid://8x4t7473uuf5"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="CRTinted_glasses"

@@ -233,6 +233,7 @@ script = ExtResource("1_3dxm6")
 
 [node name="PixelViewportContainer" type="SubViewportContainer" parent="."]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -247,7 +248,7 @@ unique_name_in_owner = true
 disable_3d = true
 handle_input_locally = false
 size = Vector2i(320, 240)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="ImageContainer" type="Control" parent="."]
 unique_name_in_owner = true
