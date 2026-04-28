@@ -8,6 +8,7 @@ var visibility_timer #TODO dont remove images immediately but also don't keep th
 
 var animate : Tween
 
+var thread : Thread
 #var cursor_highlight = ReferenceRect.new()
 #var cursor_position = Rect2()
 
@@ -59,7 +60,7 @@ func _populate_grid(images):
 	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)
 	for i in images:
 		var visibility_detector = VisibleOnScreenNotifier2D.new()
-		visibility_detector.rect = Rect2(Vector2.ZERO,thumbnail_size * 2)
+		visibility_detector.rect = Rect2(Vector2.ZERO,thumbnail_size * 3)
 		var image = TextureButton.new()
 		image.custom_minimum_size = thumbnail_size
 		image.ignore_texture_size = true
@@ -83,9 +84,12 @@ func _populate_grid(images):
 		#image.mouse_entered.connect(update_cursor_highlight.bind(image))
 		
 func load_thumbnail(button,path):
-	System.wait_frame()
-	button.texture_normal = System.image_to_texture(path)
-
+	#System.wait_frame()
+	thread = Thread.new()
+	thread.start(_thread_function.bind(button,path))
+	#button.texture_normal = System.image_to_texture(path)
+	thread.wait_to_finish()
+	
 
 func image_selected(index):
 	Signals.index_changed.emit(index)
@@ -110,3 +114,10 @@ func image_selected(index):
 	#
 #func _draw() -> void:
 	#draw_rect(cursor_position,Color.ORANGE,false,8)
+
+
+func _thread_function(button,path):
+	var loaded_texture = System.image_to_texture(path)
+	#Nodes in tree might need call deferred when threaded
+	button.call_deferred("set_texture_normal",loaded_texture)
+	

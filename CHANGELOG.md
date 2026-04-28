@@ -11,6 +11,14 @@ Versioning MAJOR.MINOR.PATCH
 
 - Configure additional shader stack parameters and order
 
+### Added
+
+- Buttons for viewing Next,Previous and Random shader.
+
+### Changed
+
+- Changed default Fit Image setting to Fit Height (previously Fit Width)
+
 ## 1.5.1 - 2026-03-02
 
 ### Fixed

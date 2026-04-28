@@ -17,15 +17,18 @@ const PLACEHOLDER = preload("res://resources/placeholders/ti-99-4a.png")
 
 #Image handling
 var current_image_data : Image
-var valid_formats =["png","jpeg","jpg","jfif","webp","svg","gif","bmp","tga"]
+static var valid_formats =["png","jpeg","jpg","jfif","webp","svg","gif","bmp","tga"]
 
 #Screen capture
 var capture_desktop := false
 var capture_screen_id = 0
 var capture_desktop_scale = 1.0
+#@onready var capture_desktop_image = Image.new()
+#@onready var desktop_texture :ImageTexture = ImageTexture.new()
 var capture_desktop_downscale_filtering = Image.INTERPOLATE_NEAREST
 var capture_desktop_texture_filtering = Image.INTERPOLATE_NEAREST
 var available_capture_screens
+#var capture_thread : Thread
 
 #Video Stream Capture
 var capture_camera_feed := false
@@ -38,7 +41,7 @@ var reload_image_enabled = false
 var image_scaling_factor = 1.0
 var image_interpolation = Image.INTERPOLATE_NEAREST
 
-var allow_transparent_bg = false
+var allow_transparent_bg = false : set = set_transparent_background
 
 var allow_mouse_passthrough := false: set = setup_mouse_passthrough
 
@@ -46,7 +49,7 @@ var view_fps = true
 
 var prefix = "crtinted_glasses"
 
-
+var average_frametime = 0
 
 func _ready() -> void:
 	#get_viewport().disable_3d = true 
@@ -146,7 +149,7 @@ func load_image(filepath : String):
 	else:
 		return FAILED
 
-func image_to_texture(filepath :String):
+static func image_to_texture(filepath :String):
 	var extension = filepath.get_extension().to_lower()
 	if extension in valid_formats:
 		match extension:
@@ -344,15 +347,30 @@ func screen_capture_setup():
 	printt("Available screens", available_capture_screens)
 	#for i in available_capture_screens:
 	printt("Current Screen ID: ", DisplayServer.window_get_current_screen())
-		
+	#desktop_texture = ImageTexture.create_from_image(DisplayServer.screen_get_image(System.capture_screen_id))
+	#capture_thread = Thread.new()
+	#capture_thread.start(desktop_as_texture)
 
 func desktop_as_texture() -> ImageTexture:
+	var start_time = Time.get_ticks_msec()
 	#var desktop_texture = ImageTexture.create_from_image(DisplayServer.screen_get_image(System.capture_screen_id))
+	
 	var desktop_capture : Image = DisplayServer.screen_get_image(System.capture_screen_id)
 	current_image_data = desktop_capture
+	
+	#print(desktop_capture.get_format())
+	var start_texture_time = Time.get_ticks_msec()
+	
+	prints("capture_time:",start_texture_time - start_time)
 	desktop_capture.resize(desktop_capture.get_width() * capture_desktop_scale,desktop_capture.get_height()* capture_desktop_scale, capture_desktop_downscale_filtering)
 	var desktop_texture = ImageTexture.create_from_image(desktop_capture)
-	#images.append(desktop_texture)
+	#desktop_texture.update(desktop_capture)
+	
+	var end_time = Time.get_ticks_msec()
+	#prints("capture_to_texture:",end_time - start_texture_time)
+	#prints("total_texture_time:",end_time - start_time)
+	average_frametime = (average_frametime + (end_time - start_time) )/2
+	prints("avg:", average_frametime)
 	return desktop_texture
 	
 func capture_desktop_custom_command():
@@ -378,14 +396,6 @@ func downscale_image(image :Image, scale_factor : float):
 	return texture
 
 
-func setup_transparent_window():
-	#if System.cli_arguments and System.cli_arguments.has("--transparent"):
-		#print("Transparent window enabled")
-	if allow_transparent_bg:
-		get_window().set_flag(Window.FLAG_TRANSPARENT,allow_transparent_bg) #FAIL Can't be set at runtime but it needs to
-		#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",true)
-		ProjectSettings.set_setting("display/window/size/transparent",allow_transparent_bg)
-		get_viewport().transparent_bg = allow_transparent_bg
 
 func setup_mouse_passthrough(new_value : bool) -> void: #TEST Can't turn off once allowed
 	allow_mouse_passthrough = new_value
@@ -407,3 +417,25 @@ func run_custom_command(command,parameters : Array):
 	#var exit_code = OS.execute(command, parameters, output,)
 	var exit_code = OS.execute_with_pipe(command, parameters, false)
 	#return exit_code
+
+func set_transparent_background(toggle):
+	allow_transparent_bg = toggle
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_TRANSPARENT,allow_transparent_bg)
+		#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",toggled_on)
+	ProjectSettings.set_setting("display/window/size/transparent",allow_transparent_bg)
+	get_viewport().transparent_bg = allow_transparent_bg
+
+func setup_transparent_window():
+	#if System.cli_arguments and System.cli_arguments.has("--transparent"):
+		#print("Transparent window enabled")
+	if allow_transparent_bg:
+		get_window().set_flag(Window.FLAG_TRANSPARENT,allow_transparent_bg) #FAIL Can't be set at runtime but it needs to
+		#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",true)
+		ProjectSettings.set_setting("display/window/size/transparent",allow_transparent_bg)
+		get_viewport().transparent_bg = allow_transparent_bg
+
+func import_3d_texture(path,width = 33,height = 33,depth = 33):
+	var import_data = load_image(path)
+	var image_texture_3d = ImageTexture3D.new()
+	image_texture_3d.create(Image.FORMAT_RGBA8,width,height,depth,false,import_data.data)
+	return image_texture_3d

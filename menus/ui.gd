@@ -193,8 +193,9 @@ func _on_shader_list_item_selected(index: int) -> void:
 		shader = ResourceLoader.load(Assets.shader_list[index])
 	else:
 		shader = load(Assets.shader_list[index])
-	shaded_image.get_material().set_shader(shader)
-	Signals.shader_changed.emit(shader)
+	if shader:
+		shaded_image.get_material().set_shader(shader)
+		Signals.shader_changed.emit(shader)
 
 
 
@@ -320,10 +321,7 @@ func _on_screen_scale_slider_value_changed(value: float) -> void:
 
 
 func _on_transparent_bg_button_toggled(toggled_on: bool) -> void:
-	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_TRANSPARENT,toggled_on)
-		#ProjectSettings.set_setting("display/window/per_pixel_transparency/allowed",toggled_on)
-	ProjectSettings.set_setting("display/window/size/transparent",toggled_on)
-	get_viewport().transparent_bg = toggled_on
+	System.allow_transparent_bg = toggled_on
 
 func _on_opacity_slider_value_changed(value: float) -> void:
 	get_parent().modulate.a = value

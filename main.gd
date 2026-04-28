@@ -44,7 +44,7 @@ enum filters {
 
 enum FIT_WINDOW_TOGGLE {WIDTH,HEIGHT,FULL_SIZE,NONE}
 #enum FIT_WINDOW_TOGGLE {WIDTH,HEIGHT,RESET,KEEP_CURRENT}
-var fit_window_current = FIT_WINDOW_TOGGLE.WIDTH
+var fit_window_current = FIT_WINDOW_TOGGLE.HEIGHT
 
 
 var drag_sensibility = 1
@@ -53,10 +53,14 @@ var jump_size = 10
 
 @onready var layer_stack: Control = %LayerStack #HACK Do it right
 
-
 @onready var vfx: WorldEnvironment = %WorldEnvironment
 
+var thread : Thread
+
 func _ready() -> void:
+	#thread = Thread.new()
+	#thread.start(_threaded_desktop_capture)
+	
 	get_viewport().disable_3d = true
 	Signals.paste.connect(paste)
 	Signals.camera_feed_enabled.connect(setup_image)
@@ -67,7 +71,7 @@ func _ready() -> void:
 	get_window().files_dropped.connect(on_files_dropped)
 	#get_viewport().render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER #FIXME The root viewport hack breaks this
 	parse_cli_arguments()
-
+	
 
 	#apply_settings()
 	#print(InputMap.get_actions())
@@ -75,6 +79,8 @@ func _ready() -> void:
 func apply_settings():
 	pass
 
+
+		
 func _unhandled_input(event: InputEvent) -> void:
 	#if Input.is_key_pressed(KEY_F5):
 		#get_tree().reload_current_scene()
@@ -102,6 +108,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("fullscreen_toggle"):
 		resize_window()
 	
+	if Input.is_action_just_pressed("trasnparent_background_toggle"):
+		System.allow_transparent_bg = not System.allow_transparent_bg
 	#var jump_direction = Input.get_axis("next_image","prev_image")
 	if Input.is_action_just_pressed("prev_image"):
 		if Input.is_key_pressed(KEY_SHIFT):
@@ -366,11 +374,32 @@ func _process(delta: float) -> void:
 		ghosting_container.update_ghosting()
 
 	if System.capture_desktop:
+		
 		#external_capture_workaround()
 		#images.clear()
+		#var desktop_texture = System.call_deferred("desktop_as_texture")
+		
+		#Known working
 		var desktop_texture = System.desktop_as_texture()
 		setup_image(desktop_texture)
+		#call_deferred("setup_image",desktop_texture)
 		
+		
+		
+		#New thread each time
+		#thread = Thread.new()
+		#thread.start(_threaded_desktop_capture)
+		#thread.wait_to_finish()
+		
+	
+func _threaded_desktop_capture():
+	#if System.capture_desktop:
+		#var desktop_texture = System.desktop_as_texture()
+		#call_deferred("setup_image",desktop_texture)
+		
+	var desktop_texture = System.desktop_as_texture()
+	call_deferred("setup_image",desktop_texture)
+
 
 func navigate_image_index(jump_size = 1):
 	if images:
@@ -427,3 +456,9 @@ func add_shader_layer(shader):
 func remove_shader_layer(index):
 	shader_stack.remove_at(index)
 	Signals.screen_shader_removed.emit()
+
+func _on_mouse_entered():
+	print("mouse enter")
+#
+#func _exit_tree() -> void:
+	#thread.wait_to_finish()

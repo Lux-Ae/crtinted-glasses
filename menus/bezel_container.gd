@@ -7,6 +7,13 @@ extends Control
 @onready var reflection_viewport: SubViewport = %ReflectionViewport
 @onready var reflection_image: TextureRect = %ReflectionImage
 
+
+@onready var reflection_u: TextureRect = %ReflectionU
+@onready var reflection_d: TextureRect = %ReflectionD
+@onready var reflection_l: TextureRect = %ReflectionL
+@onready var reflection_r: TextureRect = %ReflectionR
+
+@onready var reflections = [reflection_u,reflection_d,reflection_l,reflection_r]
 #var reflection_visibility : bool = true : set = set_reflection_visibility
 
 var reflection_visible: bool = true: set = set_reflection_visibility
@@ -42,7 +49,11 @@ func set_reflection_visibility(toggle: bool) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if visible:
-		reflection_image.texture = get_viewport().get_texture()
+		var screen_texture = get_viewport().get_texture()
+		reflection_image.texture = screen_texture
+		#Alt reflection method
+		for i in reflections:
+			i.texture = screen_texture
 
 func center_image():
 	reflection_image.pivot_offset = get_viewport().size * 0.5

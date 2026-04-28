@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://vs7dony83y4k"]
+
+[ext_resource type="Script" uid="uid://xrl4py8bqsdo" path="res://experimental/world_environment_gallery.gd" id="1_o3g6w"]
+
+[node name="WorldEnvironmentGallery" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o3g6w")
+thumbnail_size = Vector2(320, 320)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="List" type="FlowContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 16
