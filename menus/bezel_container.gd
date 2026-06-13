@@ -18,6 +18,9 @@ extends Control
 
 var reflection_visible: bool = true: set = set_reflection_visibility
 
+var screen_rect_start = Vector2.ZERO
+var screen_rect_end = Vector2.ZERO + Vector2(512,512)
+
 const STRECH_MODE = [
 	TextureRect.StretchMode.STRETCH_SCALE, 
 	TextureRect.StretchMode.STRETCH_KEEP_ASPECT_COVERED,

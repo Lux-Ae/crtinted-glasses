@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://0iwa270vjghr"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://0iwa270vjghr"]
 
 [ext_resource type="Shader" uid="uid://byslpuwnx5q8r" path="res://resources/screen_shaders/mit-acerola_ascii_no_edge_detect-by-dan-custom.gdshader" id="1_5bms8"]
 [ext_resource type="Texture2D" uid="uid://btlj73lih4lwj" path="res://resources/screen_shaders/mit-asciirola/edgesASCII.png" id="2_l32hx"]

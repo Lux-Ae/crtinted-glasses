@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=8 format=3 uid="uid://balbj3wq6x4e3"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://balbj3wq6x4e3"]
 
 [ext_resource type="Shader" uid="uid://bit8qalsg6vus" path="res://resources/screen_shaders/mit-ice_cover.gdshader" id="1_25asl"]
 

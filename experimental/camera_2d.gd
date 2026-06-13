@@ -18,7 +18,7 @@ func _ready() -> void:
 	Signals.connect("window_resized",center_camera)
 	Signals.connect("reset_zoom",reset_zoom)
 	Signals.fit_image_to_window.connect(fit_image)
-	Signals.zoom_changed.connect(_zoom_changed)
+	Signals.zoom_changed.connect(zoom_changed)
 	#print(get_window().get_viewport().get_size().y)
 	#print(get_viewport().get_size().y)
 
@@ -31,13 +31,13 @@ func _process(delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("zoom_reset"):
+	if Input.is_action_just_pressed("zoom_reset",true):
 		reset_zoom()
 		
-	if Input.is_action_just_pressed("center_camera"):
+	if Input.is_action_just_pressed("center_camera",true):
 		center_camera()
 	
-	if Input.is_action_just_pressed("position_reset"):
+	if Input.is_action_just_pressed("position_reset",true):
 		center_camera()
 		
 #func _input(event: InputEvent) -> void:
@@ -56,9 +56,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if not Input.is_key_pressed(KEY_ALT):
 
-		if Input.is_action_just_pressed("pan_camera"):
+		if Input.is_action_just_pressed("pan_camera",true):
 			drag_start_position = get_global_mouse_position()
-		if Input.is_action_pressed("pan_camera"):
+		if Input.is_action_pressed("pan_camera",true):
 			var drag_end_position = drag_start_position - get_global_mouse_position()
 			position += drag_end_position
 			reset_smoothing()
@@ -69,46 +69,46 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventMouseMotion and Input.is_action_pressed("left_click"):
 			rotation -= event.relative.y / rotation_sensibility
 			
-	if Input.is_action_just_pressed("rotate"):
+	if Input.is_action_just_pressed("rotate",true):
 		rotation -= PI/4
 		
-	if Input.is_action_just_pressed("rotation_reset"):
+	if Input.is_action_just_pressed("rotation_reset",true):
 		reset_rotation()
 			
 	if event is InputEventMagnifyGesture:
 		zoom = Vector2.ONE * event.factor *4
 		
-	if Input.is_action_just_pressed("zoom_in") and not Input.is_key_pressed(KEY_CTRL):
+	if Input.is_action_just_pressed("zoom_in",true) and not Input.is_key_pressed(KEY_CTRL):
 		#var t = create_tween()
 		#t.set_trans(Tween.TRANS_EXPO)
 		#t.tween_property(self,"zoom",zoom + Vector2.ONE * 0.5,.2)
 		#zoom = clamp(zoom,Vector2(0.1,0.1),Vector2(36,36))
 		#zoom += .1
-		_zoom_changed(zoom_multiplier + zoom_scroll_step)
+		zoom_changed(zoom_multiplier + zoom_scroll_step)
 		#Signals.emit_signal("zoom_changed",zoom_multiplier)
 		#position = position.move_toward(get_global_mouse_position(),4) #/Zoom toward this position but its janky
 		#position -= (get_global_mouse_position() - position)*0.01 #/Zoom toward this position but its janky
 		
-	if Input.is_action_just_pressed("zoom_out") and not Input.is_key_pressed(KEY_CTRL):
+	if Input.is_action_just_pressed("zoom_out",true) and not Input.is_key_pressed(KEY_CTRL):
 		#var t = create_tween()
 		#t.set_trans(Tween.TRANS_EXPO)l
 		#t.tween_property(self,"zoom",zoom - Vector2.ONE * 0.5,.2)
 		#zoom = clamp(zoom,Vector2(0.1,0.1),Vector2(36,36))
-		_zoom_changed(zoom_multiplier - zoom_scroll_step)
+		zoom_changed(zoom_multiplier - zoom_scroll_step)
 		#position = position.move_toward(get_global_mouse_position(),4) #/Zoom toward this position but its janky
 		
 	
 	
-	if Input.is_action_just_pressed("kp_minus"):
-		_zoom_changed(zoom_multiplier - zoom_step)
-	if Input.is_action_just_pressed("kp_plus"):
-		_zoom_changed(zoom_multiplier + zoom_step)
+	if Input.is_action_just_pressed("zoom_minus",true):
+		zoom_changed(zoom_multiplier - zoom_step)
+	if Input.is_action_just_pressed("zoom_plus",true):
+		zoom_changed(zoom_multiplier + zoom_step)
 
 	#if event is InputEventMouseMotion and Input.is_action_pressed("pan_camera"):
 		#wrap_mouse_borders(event) #FIXME Move mouse while grabing, but drag object still follows the warp
 	
 		
-func _zoom_changed(value: float) -> void:
+func zoom_changed(value: float) -> void:
 	zoom_multiplier = value
 	zoom_multiplier = clamp(zoom_multiplier,0.1,40)
 	zoom = Vector2.ONE * zoom_multiplier
@@ -128,7 +128,7 @@ func fit_image(image_size,axis):
 		0,1:
 	#if axis <= 1:
 			var ratio =  float(get_window().get_viewport().get_size()[axis]) /float(image_size[axis])
-			_zoom_changed(ratio)
+			zoom_changed(ratio)
 		2:
 			reset_zoom()
 		3:

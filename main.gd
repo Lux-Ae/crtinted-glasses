@@ -8,12 +8,13 @@ class_name ImageViewer
 @onready var shader_stack_container: Control = %ShaderStack
 @onready var base_layer: ColorRect = %BaseLayer
 
+@onready var image_displays: = [shaded_image,original_image]
 
 @onready var pixel_viewport_container: SubViewportContainer = %PixelViewportContainer
 @onready var pixel_viewport: SubViewport = %PixelViewport
 
 
-@onready var grid: ScrollContainer = %Grid
+@onready var gallery_mode: CanvasLayer = %GalleryMode
 @onready var parallax: Node2D = %Parallax
 @onready var ghosting_container: SubViewportContainer = %GhostingContainer
 @onready var bezel_container: Control = %BezelContainer
@@ -24,6 +25,7 @@ class_name ImageViewer
 
 @onready var file_reload_timer: Timer = %FileReloadTimer
 @onready var clipboard_monitor_timer: Timer = %ClipboardMonitorTimer
+@onready var slideshow_timer: Timer = %SlideshowTimer
 
 var images = []
 var image_cache = []
@@ -42,7 +44,7 @@ enum filters {
 	GHOSTING
 	}
 
-enum FIT_WINDOW_TOGGLE {WIDTH,HEIGHT,FULL_SIZE,NONE}
+enum FIT_WINDOW_TOGGLE {WIDTH,HEIGHT,FULL_SIZE,KEEP_ZOOM}
 #enum FIT_WINDOW_TOGGLE {WIDTH,HEIGHT,RESET,KEEP_CURRENT}
 var fit_window_current = FIT_WINDOW_TOGGLE.HEIGHT
 
@@ -84,7 +86,7 @@ func apply_settings():
 func _unhandled_input(event: InputEvent) -> void:
 	#if Input.is_key_pressed(KEY_F5):
 		#get_tree().reload_current_scene()
-	if Input.is_action_just_pressed("pixel_downscale_viewport"):
+	if Input.is_action_just_pressed("pixel_downscale_viewport",true):
 		downscale = not downscale
 		if downscale:
 			image_container.reparent(pixel_viewport)
@@ -92,44 +94,42 @@ func _unhandled_input(event: InputEvent) -> void:
 			image_container.reparent(self)
 			self.move_child(image_container,1)
 		
-	if Input.is_action_just_pressed("main_shader_toggle"):
+	if Input.is_action_just_pressed("main_shader_toggle",true):
 		original_image.visible = not original_image.visible
 		shaded_image.visible = not shaded_image.visible
 		if original_image.visible:
 			shader_stack_container.reparent(original_image)
 			#shaded_image.self_modulate.a = 0
-			Signals.new_notification.emit("Shaders Disabled")
+			Signals.new_notification.emit("Main Shader OFF")
 		if shaded_image.visible:
 			shader_stack_container.reparent(shaded_image)
 			#shaded_image.self_modulate.a = 1.0
-			Signals.new_notification.emit("Showing Image with Shaders")
+			Signals.new_notification.emit("Main Shader ON")
 		Signals.switch_toggle.emit(shaded_image.visible,ImageViewer.filters.CRT) #HACK All this signal will hurt later if adding more filters
 		
-	if Input.is_action_just_pressed("fullscreen_toggle"):
+	if Input.is_action_just_pressed("fullscreen_toggle",true):
 		resize_window()
 	
-	if Input.is_action_just_pressed("trasnparent_background_toggle"):
+	if Input.is_action_just_pressed("transparent_background_toggle",true):
 		System.allow_transparent_bg = not System.allow_transparent_bg
 	#var jump_direction = Input.get_axis("next_image","prev_image")
-	if Input.is_action_just_pressed("prev_image"):
-		if Input.is_key_pressed(KEY_SHIFT):
-			navigate_image_index(-jump_size)
-		else:
-			navigate_image_index(-1)
+	if Input.is_action_just_pressed("prev_image",true):
+		navigate_image_index(-1)
+	if Input.is_action_just_pressed("prev_image_jump",true):
+		navigate_image_index(-jump_size)
+	if Input.is_action_just_pressed("next_image",true):
+		navigate_image_index(1)
+	if Input.is_action_just_pressed("next_image_jump",true):
+		navigate_image_index(jump_size)
 		
-	if Input.is_action_just_pressed("next_image"):
-		if Input.is_key_pressed(KEY_SHIFT):
-			navigate_image_index(jump_size)
-		else:
-			navigate_image_index(1)
 		
 	if event is InputEventMouseButton and event.button_index == 1 and event.double_click:
 		resize_window()
 		
-	if Input.is_action_just_pressed("screenshot"):
+	if Input.is_action_just_pressed("screenshot",true):
 		save_screenshot()
 		
-	if Input.is_action_just_pressed("overlay_toggle"):
+	if Input.is_action_just_pressed("overlay_toggle",true):
 		base_layer.visible = not base_layer.visible
 		if base_layer.visible:
 			Signals.new_notification.emit("Shader Overlay ON")
@@ -141,20 +141,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		#if event is InputEventMouseMotion:
 			#base_layer.position = get_global_mouse_position() - get_viewport().size *0.5 *32
 	
-	if Input.is_action_just_pressed("dot_matrix_toggle"):
-		#original_image.use_parent_material = not original_image.use_parent_material
+	if Input.is_action_just_pressed("dot_matrix_toggle",true):
+		original_image.use_parent_material = not original_image.use_parent_material
 		shaded_image.use_parent_material = not shaded_image.use_parent_material
 		if original_image.use_parent_material:
+		#if shaded_image.use_parent_material:
 			Signals.new_notification.emit("DOT Matrix filter ON")
 		else:
 			Signals.new_notification.emit("DOT Matrix disabled")
 		Signals.switch_toggle.emit(original_image.use_parent_material,ImageViewer.filters.DOT)
 		
-	if Input.is_action_just_pressed("thumbnail_grid"):
-		grid.visible = not grid.visible
-		Signals.new_notification.emit("Hide Thumbnail grid")
-		
-	if Input.is_action_just_pressed("parallax_toggle"):
+	if Input.is_action_just_pressed("gallery_view",true):
+		gallery_mode.visible = not gallery_mode.visible
+		if gallery_mode.visible:
+			Signals.new_notification.emit("Showing Gallery View")
+		else:
+			Signals.new_notification.emit("Hide Gallery View")
+	if Input.is_action_just_pressed("parallax_toggle",true):
 		parallax.visible = not parallax.visible
 		if parallax.visible:
 			Signals.new_notification.emit("Showing images as Parallax layers")
@@ -162,29 +165,36 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("Parallax OFF")
 		Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX)
 		
-	if Input.is_action_just_pressed("bezel_toggle"):
+	if Input.is_action_just_pressed("bezel_toggle",true):
 		bezel_container.visible = not bezel_container.visible
 		if bezel_container.visible:
 			Signals.new_notification.emit("Bezel Overlay ON")
 		else:
 			Signals.new_notification.emit("Bezel Overlay Disabled")
 			
-	if Input.is_action_just_pressed("fit_image_toggle"):
+	if Input.is_action_just_pressed("fit_image_toggle",true):
 		fit_window_current = posmod(fit_window_current + 1, FIT_WINDOW_TOGGLE.size())
 		Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
 		Signals.new_notification.emit("Fit image %s" % FIT_WINDOW_TOGGLE.keys()[fit_window_current])
 
 
-	if Input.is_action_pressed("left_click"):
+	if Input.is_action_pressed("left_click",true):
 		if event is InputEventMouseMotion:
 			position.y += event.relative.y * drag_sensibility
 			position.x += event.relative.x * drag_sensibility
+
+	if Input.is_action_just_pressed("flip_h",true):
+		for i in image_displays:
+			i.flip_h = not i.flip_h
+	if Input.is_action_just_pressed("flip_v",true):
+		for i in image_displays:
+			i.flip_v = not i.flip_v
 			
-	if Input.is_action_just_pressed("center_camera"):
+	if Input.is_action_just_pressed("center_camera",true):
 		position = Vector2.ZERO
-	if Input.is_action_pressed("position_reset"):
+	if Input.is_action_just_pressed("position_reset",true):
 		position = Vector2.ZERO
-	if Input.is_action_pressed("scale_reset"):
+	if Input.is_action_just_pressed("scale_reset",true):
 		scale = Vector2.ONE
 		
 	if Input.is_key_pressed(KEY_F5):
@@ -192,16 +202,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		scale = Vector2.ONE
 		
 		
-	if Input.is_action_just_pressed("clipboard_get_image"):
+	if Input.is_action_just_pressed("clipboard_paste",true):
 		paste()
 	
 	if ghosting_container.visible:
-		if Input.is_action_just_pressed("scale_up"):
+		if Input.is_action_just_pressed("scale_up",true):
 			scale += Vector2(0.1,0.1) 
-		if Input.is_action_just_pressed("scale_down"):
+		if Input.is_action_just_pressed("scale_down",true):
 			scale -= Vector2(0.1,0.1) 
 	
-
+	
 		#Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX) #TODO capture screen indicator
 		
 
@@ -219,12 +229,15 @@ func resize_window():
 			
 			
 func on_files_dropped(files_dropped: PackedStringArray):
-		System.capture_desktop = false
+	System.capture_desktop = false
 	#print("/f/iles dropped")
 	#if load_all_at_once:
 		#images = []
 		#load_all_images_at_once(files_dropped)
 	#if load_on_demand:
+	if not str(files_dropped[0]).get_extension(): #HACK Could be better for multi dirs drag
+		load_from_folder(files_dropped[0])
+	else:
 		images = files_dropped #/this is all reusable
 		Signals.open_request.emit(images) #TODO
 		#image_cache.clear()
@@ -258,7 +271,7 @@ func load_from_folder(path):
 	images = dir_contents
 	Signals.open_request.emit(images)
 	load_first_available_image()
-	#
+
 
 func load_first_available_image():
 	index = 0
@@ -288,8 +301,8 @@ func load_first_available_image():
 func use_placeholder_image():
 	original_image.texture = System.PLACEHOLDER
 	shaded_image.texture = System.PLACEHOLDER
-	shaded_image.pivot_offset = System.PLACEHOLDER.get_size() * 0.5
-	original_image.pivot_offset = System.PLACEHOLDER.get_size() * 0.5
+	shaded_image.pivot_offset_ratio = Vector2(0.5,0.5)
+	original_image.pivot_offset_ratio = Vector2(0.5,0.5)
 	shaded_image.get_material().set_shader_parameter("tex",System.PLACEHOLDER)
 
 func load_all_images_at_once(path_array):
@@ -320,11 +333,10 @@ func change_image(new_image,new_index):
 			#return image
 		#else:
 		var image = load_image_on_demand(new_image,index)
-		#assert(image, "Could not load file %s" % new_image)
 		if image:
 			#image_cache.set(index,new_image)
-			var file_number = str(image.get_meta("path","").get_file() + " ( %s / %s )" % [index+1, images.size()])
-			Signals.emit_signal("file_opened",file_number)
+			var file_data = str(image.get_meta("path","").get_file())
+			Signals.emit_signal("file_opened",file_data)
 			setup_image(image)
 		else:
 			Signals.new_notification.emit("Could not load file %s" % new_image)
@@ -343,9 +355,10 @@ func setup_image(image):
 	shaded_image.texture = image
 	original_image.texture = image
 	#vfx.environment.glow_map = image #Didn't work as intended 
-	if image is Texture2D:
-		shaded_image.pivot_offset = image.get_size() * 0.5
-		original_image.pivot_offset = image.get_size() * 0.5
+	
+	#if image is Texture2D: #Godot 4.6 has relative pivot now
+		#shaded_image.pivot_offset = image.get_size() * 0.5
+		#original_image.pivot_offset = image.get_size() * 0.5
 		
 	if shaded_image.get_material().get_shader_parameter("tex"):
 		shaded_image.get_material().set_shader_parameter("tex",image)
@@ -462,3 +475,17 @@ func _on_mouse_entered():
 #
 #func _exit_tree() -> void:
 	#thread.wait_to_finish()
+
+
+func slideshow_mode(time := 1.0):
+	if images.size() > 1:
+		slideshow_timer.start(time)
+		change_image(images[index],index)
+		index += 1
+func _on_slideshow_timer_timeout() -> void:
+	if images.size() > 1:
+	#change_image(images[index],index)
+	#index += 1
+		var random_pick = images.pick_random()
+		setup_image(System.load_image(random_pick))
+	

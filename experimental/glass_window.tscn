@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dk2xcg6s4j42l"]
+
+[ext_resource type="PackedScene" uid="uid://8x4t7473uuf5" path="res://Main.tscn" id="1_60770"]
+
+[node name="GlassWindow" type="Window" unique_id=1164818579]
+disable_3d = true
+oversampling_override = 1.0
+title = "Glass Mode"
+initial_position = 2
+size = Vector2i(512, 512)
+
+[node name="Label" type="Label" parent="." unique_id=1971267366]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Glass Mode
+"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=483729195]
+
+[node name="Viewer" parent="." unique_id=1667293046 instance=ExtResource("1_60770")]

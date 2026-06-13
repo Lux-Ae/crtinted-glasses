@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://djsggv1ukwrw3"]
+[gd_scene format=3 uid="uid://djsggv1ukwrw3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ccbu"]
 bg_color = Color(0, 0.60038817, 1, 1)
@@ -8,7 +8,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="HelpButton" type="Button"]
+[node name="HelpButton" type="Button" unique_id=582387362]
 custom_minimum_size = Vector2(24, 16)
 theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_3ccbu")

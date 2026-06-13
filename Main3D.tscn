@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dq3w27j8b2v4t"]
+[gd_scene format=3 uid="uid://dq3w27j8b2v4t"]
 
 [ext_resource type="PackedScene" uid="uid://8x4t7473uuf5" path="res://Main.tscn" id="1_pwfse"]
 [ext_resource type="VoxelGIData" uid="uid://bposw0obbb13x" path="res://Main3D.VoxelGI_data.res" id="2_kvye0"]
@@ -39,33 +39,33 @@ size = Vector2(6.4, 4.8)
 radius = 1.0
 height = 4.0
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=739261675]
 
-[node name="TV" type="MeshInstance3D" parent="."]
+[node name="TV" type="MeshInstance3D" parent="." unique_id=1995729893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.88843)
 mesh = SubResource("BoxMesh_kvye0")
 
-[node name="Screen" type="MeshInstance3D" parent="TV"]
+[node name="Screen" type="MeshInstance3D" parent="TV" unique_id=501296170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
 mesh = SubResource("QuadMesh_ctil2")
 skeleton = NodePath("../..")
 
-[node name="Viewport" type="SubViewport" parent="."]
+[node name="Viewport" type="SubViewport" parent="." unique_id=277658554]
 fsr_sharpness = 0.0
 size = Vector2i(640, 480)
 
-[node name="Viewer" parent="Viewport" instance=ExtResource("1_pwfse")]
+[node name="Viewer" parent="Viewport" unique_id=1070929875 instance=ExtResource("1_pwfse")]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1164831268]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 1.6015723, 0)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1150058663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.7801108)
 
-[node name="Blocklight" type="MeshInstance3D" parent="."]
+[node name="Blocklight" type="MeshInstance3D" parent="." unique_id=188580856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12766695, 1.3699331, 8.788455)
 mesh = SubResource("CapsuleMesh_pwfse")
 
-[node name="VoxelGI" type="VoxelGI" parent="."]
+[node name="VoxelGI" type="VoxelGI" parent="." unique_id=1544725807]
 data = ExtResource("2_kvye0")

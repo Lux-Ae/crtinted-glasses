@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cguvfmele4381"]
+
+[ext_resource type="Shader" uid="uid://588tkdusut0w" path="res://resources/shaders/mit_dither_by sam_bigos.gdshader" id="1_nd8no"]
+
+[resource]
+shader = ExtResource("1_nd8no")
+shader_parameter/u_bit_depth = 8
+shader_parameter/u_contrast = 1.0
+shader_parameter/u_offset = 0.3
+shader_parameter/u_dither_size = 4

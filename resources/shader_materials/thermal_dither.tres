@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bhuvnyitabsru"]
+
+[ext_resource type="Shader" uid="uid://588tkdusut0w" path="res://resources/shaders/mit_dither_by sam_bigos.gdshader" id="1_irrv2"]
+[ext_resource type="Texture2D" uid="uid://bkaow5fhlhion" path="res://resources/gradients/thermal_cam_gradient.tres" id="2_irrv2"]
+[ext_resource type="Texture2D" uid="uid://dt0p86ye3yt7w" path="res://resources/textures/bayermatrix/bayer8.png" id="3_we0to"]
+
+[resource]
+shader = ExtResource("1_irrv2")
+shader_parameter/u_dither_tex = ExtResource("3_we0to")
+shader_parameter/u_color_tex = ExtResource("2_irrv2")
+shader_parameter/u_bit_depth = 8
+shader_parameter/u_contrast = 1.2
+shader_parameter/u_offset = 0.3
+shader_parameter/u_dither_size = 4

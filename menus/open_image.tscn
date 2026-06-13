@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://d2v1lk88msv5"]
+[gd_scene format=3 uid="uid://d2v1lk88msv5"]
 
 [ext_resource type="Script" uid="uid://swsnt5uqdquf" path="res://menus/open_image_to_texture.gd" id="1_6uduq"]
 
-[node name="OpenImage" type="FileDialog"]
+[node name="OpenImage" type="FileDialog" unique_id=1745130183]
 title = "Open File(s)"
 ok_button_text = "Open"
 dialog_hide_on_ok = true

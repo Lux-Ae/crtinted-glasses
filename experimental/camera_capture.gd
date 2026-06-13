@@ -11,7 +11,7 @@ var camera_texture: CameraTexture = CameraTexture.new()
 enum yuyv_modes {RGB, SEPARATE, GRAYSCALE, COPY}
 
 
-@onready var camera_preview: TextureRect = %CameraPreview
+#@onready var camera_preview: TextureRect = %CameraPreview
 
 
 func _ready() -> void:
@@ -26,7 +26,7 @@ func _ready() -> void:
 	feed_list.item_selected.connect(on_feed_selected)
 	enable_video_stream.toggled.connect(on_video_stream_enabled)
 	formats.pressed.connect(on_yuyv_mode_changed)
-	camera_preview.texture = camera_texture
+	#camera_preview.texture = camera_texture
 	
 	refresh_button.pressed.connect(update_cameras)
 	

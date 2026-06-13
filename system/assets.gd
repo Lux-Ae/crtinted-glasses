@@ -3,16 +3,41 @@ extends Node
 
 var shader_list = []
 var screen_shader_list = []
-var material_list = []
+var shader_material_list = []
+var screen_shader_material_list = []
 var gradient_list = []
 
-var resources_available = [
-	"shaders",
-	"screen_shaders",
-	"gradients",
-	"luts",
-	"textures",
-]
+var assets = {
+	"shaders": {
+		"default": "res://resources/shaders/cc0_crt_luminance_custom.gdshader",
+		"allow_external_assets":true,
+	},
+	"screen_shaders": {
+		"default": "res://resources/screen_shaders/mit-acerola_ascii_no_edge_detect-by-dan-custom.gdshader",
+		"allow_external_assets":true,
+	},
+	"gradients": {
+		"default": "",
+		"allow_external_assets":true,
+	},
+	"luts": {
+		"default": "",
+		"allow_external_assets":true,
+	},
+	"textures": {
+		"default": "",
+		"allow_external_assets":true,
+	},
+	"palettes": {
+		"default": "",
+		"allow_external_assets":true,
+	},
+	"bezels": {
+		"default": "",
+		"allow_external_assets":true,
+		"user_folders":"",
+	},
+}
 
 func _ready():
 	list_shaders()
@@ -70,16 +95,16 @@ func list_screen_shaders():
 	
 func list_materials(): #HACK Good for packing defaults Might overcomplicate all or just need to rebuild shader params taking shaders and materials with shaders
 	var default_material = "res://resources/materials/default_crt.tres"
-	material_list.append(default_material)
+	shader_material_list.append(default_material)
 	#var dir = DirAccess.open(System.user_data_dir) #Do not use external materials ever
 	#dir.make_dir("shaders")
 	var built_in_materials = ResourceLoader.list_directory("res://resources/materials")
 	var external_materials = System.list_dir_contents(System.user_data_dir+"/"+"materials")
 	for i in built_in_materials:
-		material_list.append("res://resources/materials/"+i)
+		shader_material_list.append("res://resources/materials/"+i)
 	for i in external_materials:
-		material_list.append(i)
-	printt("Available shaders:",material_list)
+		shader_material_list.append(i)
+	printt("Available shaders:",shader_material_list)
 
 
 
@@ -125,3 +150,5 @@ func list_textures():
 	#var texture = Texture3D.new()
 	#texture.
 	
+func reload():
+	pass

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=9 format=3 uid="uid://dergkmx46k2xk"]
+[gd_resource type="Theme" format=3 uid="uid://dergkmx46k2xk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l84ts"]
 bg_color = Color(0.24840015, 0.24840018, 0.24840012, 1)
@@ -23,6 +23,33 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e7i0c"]
+bg_color = Color(0.4745098, 0.4745098, 0.4745098, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0pd53"]
+bg_color = Color(0.80689263, 0.83012056, 0.84868664, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46xo7"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 expand_margin_top = 4.0
 expand_margin_bottom = 4.0
 
@@ -55,12 +82,16 @@ FoldableContainer/font_sizes/font_size = 18
 FoldableContainer/styles/focus = SubResource("StyleBoxEmpty_trpas")
 FoldableContainer/styles/panel = SubResource("StyleBoxFlat_4a5x1")
 FoldableContainer/styles/title_panel = SubResource("StyleBoxFlat_jkqby")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_e7i0c")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_0pd53")
+HSlider/styles/slider = SubResource("StyleBoxFlat_46xo7")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_6tjce")
 PopupPanel/styles/panel = SubResource("StyleBoxFlat_trpas")
 TabContainer/colors/font_hovered_color = Color(1, 0.747735, 0, 1)
-TabContainer/font_sizes/font_size = 24
+TabContainer/font_sizes/font_size = 20
 TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_g30mv")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_g30mv")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_g30mv")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_g30mv")
 TooltipLabel/styles/normal = SubResource("StyleBoxFlat_qsqt6")
+VBoxContainer/constants/separation = 8

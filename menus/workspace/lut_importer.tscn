@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bpsug1qh63n6w"]
+
+[ext_resource type="Script" uid="uid://doqmcntgkm32q" path="res://menus/workspace/lut_importer.gd" id="1_0onvh"]
+[ext_resource type="PackedScene" uid="uid://bwckx3fofvcqa" path="res://menus/buttons/import_texture_button.tscn" id="1_ke3ew"]
+[ext_resource type="PackedScene" uid="uid://cfmfc1gg416io" path="res://menus/buttons/import_folder_button.tscn" id="3_02x2b"]
+
+[node name="LutImporter" type="Control" unique_id=1762204305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0onvh")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1554362589]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1169397632]
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=146260052]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=258348020]
+layout_mode = 2
+text = "Import from Image"
+
+[node name="ImportTextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=416494335 instance=ExtResource("1_ke3ew")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1836987664]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=12293868]
+layout_mode = 2
+text = "Import from Folder"
+
+[node name="ImportFolderButton" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1699530403 instance=ExtResource("3_02x2b")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=840266358]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5" unique_id=625908316]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer" unique_id=78243686]
+layout_mode = 2
+
+[node name="Width" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer/HBoxContainer" unique_id=371721542]
+layout_mode = 2
+text = "Width"
+
+[node name="WidthValue" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer/HBoxContainer" unique_id=1994342543]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer" unique_id=284084570]
+layout_mode = 2
+
+[node name="Height" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer/HBoxContainer2" unique_id=1984492341]
+layout_mode = 2
+text = "Height"
+
+[node name="HeightValue" type="SpinBox" parent="MarginContainer/VBoxContainer/HBoxContainer5/VBoxContainer/HBoxContainer2" unique_id=252500]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Preview" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1993064379]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5/Preview" unique_id=659530577]
+layout_mode = 2
+text = "Preview"
+
+[node name="Preview" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer5/Preview" unique_id=1649214872]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+stretch_mode = 5

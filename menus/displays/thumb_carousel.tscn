@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bd4uattktf44e"]
+
+[ext_resource type="Script" uid="uid://cbxaqsx62glem" path="res://thumb_carousel.gd" id="1_wsylo"]
+[ext_resource type="PackedScene" uid="uid://ciwq8siqk71qj" path="res://addons/lazy_list_box/lazy_list_box.tscn" id="2_qnha7"]
+[ext_resource type="PackedScene" uid="uid://fpdtf3n7yy5m" path="res://menus/displays/thumbnail_frame.tscn" id="3_1010v"]
+
+[node name="ThumbCarousel" type="Control" unique_id=1098939482 node_paths=PackedStringArray("lazy_list")]
+visible = false
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_wsylo")
+lazy_list = NodePath("LazyListBox")
+
+[node name="Panel" type="Panel" parent="." unique_id=1315782743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LazyListBox" parent="." unique_id=1005123259 instance=ExtResource("2_qnha7")]
+custom_minimum_size = Vector2(0, 256)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+item_template = ExtResource("3_1010v")
+auto_calculate_visible_count = false
+visible_item_count = 9

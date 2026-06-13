@@ -6,9 +6,16 @@ var crop_position = Vector2(264,64)
 var texture_size = Vector2(64,64)
 var crop_size = Vector2(64,64)
 
+
+func _ready() -> void:
+	Signals.shader_changed.connect(set_shader)
+
 #func _unhandled_input(event: InputEvent) -> void:
 	#if Input.is_action_just_pressed("hide_image"):
 		#material = null
+
+func set_shader(new_shader):
+	material.shader = new_shader
 
 func _draw() -> void:
 	if crop:
@@ -17,5 +24,6 @@ func _draw() -> void:
 	
 	
 	
-	
+func _unhandled_input(event: InputEvent) -> void:
+	pass
 	

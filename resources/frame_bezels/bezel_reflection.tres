@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=8 format=3 uid="uid://dg2rpqeopkd41"]
+[gd_resource type="VisualShader" format=3 uid="uid://dg2rpqeopkd41"]
 
 [sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_wf711"]
 input_name = "screen_uv"
@@ -28,45 +28,6 @@ op_type = 0
 operator = 2
 
 [resource]
-code = "shader_type canvas_item;
-render_mode blend_mul;
-
-uniform sampler2D screen_tex_frg_3 : hint_screen_texture;
-
-
-
-void fragment() {
-// Input:2
-	vec2 n_out2p0 = SCREEN_UV;
-
-
-// VectorOp:9
-	vec2 n_in9p1 = vec2(-1.00000, -1.00000);
-	vec2 n_out9p0 = n_out2p0 * n_in9p1;
-
-
-	vec4 n_out3p0;
-// Texture2D:3
-	n_out3p0 = texture(screen_tex_frg_3, n_out9p0);
-
-
-// FloatConstant:8
-	float n_out8p0 = 4.000000;
-
-
-	vec4 n_out5p0;
-// Texture2D:5
-	n_out5p0 = textureLod(TEXTURE, UV, n_out8p0);
-	float n_out5p4 = n_out5p0.a;
-
-
-// Output:0
-	COLOR.rgb = vec3(n_out3p0.xyz);
-	COLOR.a = n_out5p4;
-
-
-}
-"
 mode = 1
 modes/blend = 3
 flags/light_only = false

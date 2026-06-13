@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://fpdtf3n7yy5m"]
+
+[ext_resource type="Script" uid="uid://jgsjy4tiqhs2" path="res://menus/displays/thumbnail_frame.gd" id="1_sfmp0"]
+[ext_resource type="Texture2D" uid="uid://c8epeu780cvt8" path="res://resources/placeholders/ti-99-4a.png" id="2_2fbqo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2fbqo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1u3v7"]
+
+[node name="ThumbnailFrame" type="Button" unique_id=1742130592]
+custom_minimum_size = Vector2(128, 128)
+offset_right = 64.0
+offset_bottom = 64.0
+size_flags_horizontal = 0
+flat = true
+script = ExtResource("1_sfmp0")
+
+[node name="Image" type="TextureRect" parent="." unique_id=857880811]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_2fbqo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="." unique_id=659199405]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2fbqo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1u3v7")

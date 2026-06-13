@@ -2,25 +2,32 @@ extends Control
 
 @onready var list: Container = $MarginContainer/ScrollContainer/List
 
-var example_image :Texture = System.PLACEHOLDER
+var current_image :Texture = System.PLACEHOLDER
 var default_environment = preload("uid://p4f0yjqhxeni")
 
 var thumbnail_offset = 32
 @export var thumbnail_size = Vector2(256,256)
 
+@export var preview_container : PackedScene
 
 func _ready() -> void:
-	thumbnail_size.y += thumbnail_offset
+	#return
+	update_gallery()
+	#thumbnail_size.y += thumbnail_offset
 	#Signals.displaying_new_image.connect(update_example_image)
+
+func populate_gallery_manually():
 	for i in Assets.gradient_list:
 		var color_correction_texture = ResourceLoader.load(i)
 		
-		var button = Label.new()
-		button.text = i.get_file()
+		var label = Label.new()
+		label.text = i.get_file().get_basename()
 		
 		
 		var viewport_container = SubViewportContainer.new()
 		viewport_container.stretch = true
+		viewport_container.pivot_offset_ratio = Vector2(0.5,0.5)
+		viewport_container.set_anchors_preset(PRESET_CENTER)
 		viewport_container.custom_minimum_size = thumbnail_size
 		#viewport_container.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		viewport_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -36,12 +43,21 @@ func _ready() -> void:
 		
 		var viewport = SubViewport.new()
 		viewport.disable_3d = true
-		viewport.own_world_3d = true
+		#viewport.own_world_3d = true
 		viewport.world_3d = vfx
-
-
+		#viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		
+		var preview_container = Control.new()
+		preview_container.set_anchors_preset(Control.PRESET_FULL_RECT)
+		
+		preview_container.size_flags_horizontal =Control.SIZE_EXPAND_FILL
+		preview_container.size_flags_vertical =Control.SIZE_EXPAND_FILL
+		#preview_container.size_flags_vertical =Control.SIZE_SHRINK_CENTER
+		
 		var image = TextureRect.new()
-		image.texture = example_image
+		image.texture = current_image
+		image.pivot_offset_ratio = Vector2(0.5,0.5)
+		#image.set_anchors_preset(PRESET_CENTER)
 		image.expand_mode =TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode =TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		image.custom_minimum_size = thumbnail_size
@@ -50,15 +66,37 @@ func _ready() -> void:
 		
 		var gradient_preview = TextureRect.new()
 		gradient_preview.texture = color_correction_texture
-		gradient_preview.custom_minimum_size = Vector2(128,32)
+		#gradient_preview.custom_minimum_size = Vector2(128,32)
+		gradient_preview.custom_minimum_size.y = 32
 		viewport_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		#viewport_container.size_flags_horizontal = Control.SIZE_SHRINK_END
+		#viewport_container.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		viewport_container.set_anchors_preset(Control.PRESET_TOP_WIDE)
 		
 		list.add_child(viewport_container)
 		viewport_container.add_child(viewport)
-		viewport.add_child(image)
-		viewport.add_child(button)
-		viewport.add_child(gradient_preview)
+		viewport.add_child(preview_container)
+		#viewport.add_child(image)
+		preview_container.add_child(image)
+		viewport_container.add_child(label)
+		#viewport.add_child(gradient_preview)
+		preview_container.add_child(gradient_preview)
 
+func update_gallery():
+	for i in Assets.gradient_list:
+		var instance = preview_container.instantiate()
+		list.add_child(instance)
+		instance.color_correction_data = i
 
 func update_example_image(new_image):
-	example_image = new_image
+	current_image = new_image
+
+
+func _on_thumbnail_size_value_changed(value: float) -> void:
+	thumbnail_size = value
+	update_thumbnails()
+
+func update_thumbnails():
+	for i in list.get_children():
+		i.custom_minimum_size = Vector2.ONE * thumbnail_size
+		#i.get_child(0).get_child(0).get_child(0).custom_minimum_size = Vector2.ONE * thumbnail_size

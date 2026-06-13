@@ -1,4 +1,4 @@
-extends VBoxContainer
+extends Container
 
 #TODO Might need status bar for quick help on each tool hover
 

@@ -24,7 +24,7 @@ var shader_presets = []
 func _ready():
 	#for i in DirAccess.get_files_at(themes_folder):
 	for i in ResourceLoader.list_directory(themes_folder):
-		#if i.get_extension() in ["tres","res"]:
+		if i.get_extension() in ["tres","res"]:
 			theme_list.append(themes_folder+"/"+i)
 	printt("Available themes:",theme_list)
 	load_settings()

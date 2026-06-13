@@ -14,10 +14,27 @@ Versioning MAJOR.MINOR.PATCH
 ### Added
 
 - Buttons for viewing Next,Previous and Random shader.
+- Quick access to OBS Virtual Camera for easy mirroring.
+- Color Adjustments (LUT and Gradients) preview gallery.
+- Settings menu for more complex options that the side panel can't fit.
+- Hotkey Remapping in the Settings menu.
+- Default Theme with alternative sliders.
+- Black Theme, items less cramped and more clearly separated.
 
 ### Changed
 
-- Changed default Fit Image setting to Fit Height (previously Fit Width)
+- Godot Engine version updated to 4.6.3 bringing Bloom rendering changes.
+- Notification popups always show what is activated, even when interface is hidden.
+- Default Fit Image setting to Fit Height (previously Fit Width).
+- Default Saturation to 1.0 in Color Adjustments (previously 1.15).
+- Misc. UI changes like spacing, separators and ordering.
+- Some Hokeys not responding as expected.
+
+### Fixed
+
+- Drag and drop one image folder should now open correctly.
+- Stretching now stretches equally to both sides, previously pivot was to top left corner.
+- Gallery View crashed when navigating a second image folder.
 
 ## 1.5.1 - 2026-03-02
 

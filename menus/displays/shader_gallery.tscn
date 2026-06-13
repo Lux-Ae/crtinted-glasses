@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c7b6yu51ukd5m"]
+
+[ext_resource type="Script" uid="uid://sumkrbfp5yeh" path="res://menus/displays/shader_gallery.gd" id="1_mbjum"]
+
+[node name="ShaderGallery" type="Control" unique_id=755904643]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+script = ExtResource("1_mbjum")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1409203064]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=1542706326]
+layout_mode = 2
+
+[node name="Grid" type="HFlowContainer" parent="MarginContainer/ScrollContainer" unique_id=923353823]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1

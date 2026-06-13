@@ -16,7 +16,6 @@ func _pressed() -> void:
 	Signals.reset_zoom.emit()
 
 
-
 func mouse_hover_enter():
 	mouse_hover = true
 	zoom_slider.show()

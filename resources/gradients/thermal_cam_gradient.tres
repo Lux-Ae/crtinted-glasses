@@ -1,4 +1,4 @@
-[gd_resource type="GradientTexture1D" load_steps=2 format=3 uid="uid://bkaow5fhlhion"]
+[gd_resource type="GradientTexture1D" format=3 uid="uid://bkaow5fhlhion"]
 
 [sub_resource type="Gradient" id="Gradient_ps6yw"]
 interpolation_mode = 2

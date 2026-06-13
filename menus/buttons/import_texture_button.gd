@@ -21,8 +21,9 @@ func setup_texture(image_path):
 	if texture_normal:
 		texture_imported.emit(texture_normal)
 		prints("Texture loaded: ", image_path.get_file())
-	
-func _draw():
-	#draw_rect(get_rect().grow(-2),Color.WHITE,false,2)
-	if mouse_hover:
-		draw_rect(get_rect().grow(-2),Color.ORANGE,false,2)
+
+
+#func _draw():
+	##draw_rect(get_rect().grow(-2),Color.WHITE,false,2)
+	#if mouse_hover:
+		#draw_rect(get_rect().grow(-2),Color.ORANGE,false,2)

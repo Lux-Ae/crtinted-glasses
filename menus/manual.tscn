@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://u3jfaofoehh1"]
+[gd_scene format=3 uid="uid://u3jfaofoehh1"]
 
 [ext_resource type="Script" uid="uid://ctf6wh8mj37mx" path="res://menus/manual.gd" id="1_2bfgl"]
 
-[node name="Manual" type="MarginContainer"]
+[node name="Manual" type="MarginContainer" unique_id=321866594]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,29 +14,29 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 script = ExtResource("1_2bfgl")
 
-[node name="SplitContainer" type="SplitContainer" parent="."]
+[node name="SplitContainer" type="SplitContainer" parent="." unique_id=472201742]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="SplitContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="SplitContainer" unique_id=1244822336]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.8
 
-[node name="TopicList" type="VBoxContainer" parent="SplitContainer/ScrollContainer"]
+[node name="TopicList" type="VBoxContainer" parent="SplitContainer/ScrollContainer" unique_id=1776020363]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="ScrollContainer2" type="ScrollContainer" parent="SplitContainer"]
+[node name="ScrollContainer2" type="ScrollContainer" parent="SplitContainer" unique_id=840358723]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TopicText" type="VBoxContainer" parent="SplitContainer/ScrollContainer2"]
+[node name="TopicText" type="VBoxContainer" parent="SplitContainer/ScrollContainer2" unique_id=1565392779]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TextFileDisplay" type="TextEdit" parent="SplitContainer/ScrollContainer2/TopicText"]
+[node name="TextFileDisplay" type="TextEdit" parent="SplitContainer/ScrollContainer2/TopicText" unique_id=754883819]
 layout_mode = 2
 size_flags_vertical = 3
 editable = false

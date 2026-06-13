@@ -30,10 +30,13 @@ func _input(event: InputEvent) -> void:
 		if event.double_click:
 			var input := LineEdit.new()
 			add_child(input)
-			input.size.x = size.x * 0.2
+			#input.size.x = size.x * 0.2
 			input.size.y = size.y
-			input.position.x = size.x + 8
-			input.position.y = global_position.y - 12
+			#input.position.x = size.x + 8
+			#input.position.y = global_position.y - 12
+			input.size.x = size.x * 0.3
+			input.position.x = size.x
+			input.position.y = global_position.y  -4
 			input.alignment = HORIZONTAL_ALIGNMENT_CENTER
 			input.grab_focus()
 			input.set_as_top_level(true)

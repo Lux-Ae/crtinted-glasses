@@ -19,8 +19,9 @@ var ghost_shader
 #Testing
 #Ghost peristence 0.2 fade 0.4 is very dark and slow
 func _ready() -> void:
-	ghost_shader = ShaderMaterial.new()
-	ghost_shader.shader = NAIVE_BEAM
+	#ghost_shader = ShaderMaterial.new()
+	#ghost_shader.shader = NAIVE_BEAM
+	pass
 	
 func update_ghosting():
 	if frame_skip: #DANGER Dangerous pulsating light

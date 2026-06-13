@@ -38,6 +38,7 @@ signal active_gradientmap_changed(gradient)
 signal image_scale_changed(scaling_factor)
 signal texture_selected(image)
 signal bezel_image_selected(texture)
+signal bezel_screen_area_changed(position,width,height)
 
 #Other sources
 signal camera_feed_enabled(camera_Texture)
@@ -52,6 +53,7 @@ signal focus_camera(focus_position)
 
 #Dialogs
 signal show_about
+signal show_settings
 
 #History undo redo
 signal commit_history_action(action)

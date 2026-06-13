@@ -434,8 +434,27 @@ func setup_transparent_window():
 		ProjectSettings.set_setting("display/window/size/transparent",allow_transparent_bg)
 		get_viewport().transparent_bg = allow_transparent_bg
 
-func import_3d_texture(path,width = 33,height = 33,depth = 33):
+func import_3d_texture_from_path(path,width = 33,height = 33,depth = 33):
 	var import_data = load_image(path)
 	var image_texture_3d = ImageTexture3D.new()
 	image_texture_3d.create(Image.FORMAT_RGBA8,width,height,depth,false,import_data.data)
 	return image_texture_3d
+	
+func import_3d_texture_from_image(image,width = 33,height = 33,depth = 33):
+	var import_data = image
+	var image_texture_3d = ImageTexture3D.new()
+	image_texture_3d.create(Image.FORMAT_RGBA8,width,height,depth,false,import_data.data)
+	return image_texture_3d
+
+static func flatten_dictionary_values_only(dictionary):
+	var values = []
+	return values
+static func flatten_dictionary_full_paths(dictionary):
+	var paths = []
+	return paths
+static func get_dictionary_values_recursive(dictionary):
+	for key in dictionary:
+		if dictionary[key] is Dictionary:
+			get_dictionary_values_recursive(dictionary[key])
+		else:
+			print(dictionary[key])

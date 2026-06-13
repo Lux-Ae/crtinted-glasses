@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cloijp752a1x0"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cloijp752a1x0"]
 
 [ext_resource type="Shader" uid="uid://chd23om5sdqis" path="res://experimental/shaders/mit-tilt_motion.gdshader" id="1_p2esq"]
 

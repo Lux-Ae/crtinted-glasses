@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cfmfc1gg416io"]
+
+[ext_resource type="PackedScene" uid="uid://dgk86mlmwa3de" path="res://menus/open_folder.tscn" id="2_35ku0"]
+[ext_resource type="Script" uid="uid://c2eu5cg3k11dm" path="res://menus/buttons/import_folder_button.gd" id="2_csxxl"]
+
+[node name="ImportFolderButton" type="Button" unique_id=1699530403]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Select folder"
+script = ExtResource("2_csxxl")
+
+[node name="OpenFolder" parent="." unique_id=655243974 instance=ExtResource("2_35ku0")]
+display_mode = 1

@@ -7,7 +7,7 @@ func _pressed() -> void:
 	fade_out()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("hide_settings"):
+	if Input.is_action_just_pressed("hide_interface"):
 		fade_out()
 
 func fade_out():

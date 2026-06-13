@@ -14,7 +14,7 @@ extends CanvasLayer
 
 
 @onready var help: Container = %Help
-@onready var settings: Container = %Settings
+@onready var menu_side_panel: PanelContainer = %MainSidePanel
 @onready var right_panel: PanelContainer = %RightPanel
 
 @onready var filename_display: Label = %Filename
@@ -23,6 +23,8 @@ extends CanvasLayer
 @onready var parallax_settings: Container = %ParallaxSettings
 @onready var ghosting_container: SubViewportContainer = %GhostingContainer
 @onready var bezel_container: Control = %BezelContainer
+@onready var navigation_panel: PanelContainer = %NavigationPanel
+
 
 @onready var bottom_status_bar: HBoxContainer = %BottomStatusBar
 
@@ -53,11 +55,16 @@ const OPEN_IMAGE = preload("uid://d2v1lk88msv5")
 @onready var minimap_preview: TextureRect = %Preview
 #@onready var zoom_control:= %CurrentZoom
 
+@onready var gallery_mode: Control = $"../GalleryMode/GalleryBG"
+
+
+
 @onready var file_reload_timer: Timer = %FileReloadTimer
 @onready var clipboard_monitor_timer: Timer = %ClipboardMonitorTimer
 
-@onready var theme_group = [settings,right_panel,help,parallax_settings] #about dialog should be always readable
-@onready var hide_group = [settings,help,bottom_status_bar,notifications,switch_status,minimap] #parallax_settings not ready yet, right_panel
+@onready var theme_group = [menu_side_panel,right_panel,help,parallax_settings,gallery_mode,navigation_panel] #about dialog should be always readable
+#@onready var hide_group = [settings,help,bottom_status_bar,notifications,switch_status,minimap] #parallax_settings not ready yet, right_panel
+@onready var hide_group = [menu_side_panel,help,bottom_status_bar,switch_status,minimap,gallery_mode,navigation_panel] #parallax_settings not ready yet, right_panel skip notifications
 
 #Subsections
 @onready var desktop_capture: FoldableContainer = %DesktopCapture
@@ -67,7 +74,7 @@ const OPEN_IMAGE = preload("uid://d2v1lk88msv5")
 
 func _ready() -> void:
 	set_filetype_filters()
-	set_theme()
+	#set_theme()
 	Signals.shader_parameter_changed.connect(_on_shader_parameter_changed)
 	hide_unsupported_features()
 	
@@ -92,7 +99,7 @@ func hide_unsupported_features():
 func hide_ui():
 	for i in hide_group:
 		i.visible = not i.visible
-	settings.theme = settings.theme
+	#menu_side_panel.theme = menu_side_panel.theme #HACK For bad resizing on hide show but didn't work
 
 
 func apply_settings():
@@ -110,17 +117,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_F1):
 		about.visible = true
 	
-	if Input.is_action_just_pressed("open_file"):
+	if Input.is_action_just_pressed("open_file",true):
 		open_files.popup_centered()
 		
-	if Input.is_action_just_pressed("open_folder"):
+	if Input.is_action_just_pressed("open_folder",true):
 		open_folder.popup_centered()
 		
 	#if Input.is_key_pressed(KEY_TAB):
-	if Input.is_action_just_pressed("hide_settings"):
+	if Input.is_action_just_pressed("hide_interface",true):
 		hide_ui()
 
-	if Input.is_action_just_pressed("bloom_toogle"):
+	if Input.is_action_just_pressed("bloom_toogle",true):
 		bloom_button.button_pressed = not bloom_button.button_pressed
 		if bloom_button.button_pressed:
 			Signals.new_notification.emit("Bloom ON")
@@ -128,7 +135,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("Bloom OFF")
 		Signals.switch_toggle.emit(bloom_button.button_pressed,ImageViewer.filters.BLOOM) #HACK
 		
-	if Input.is_action_just_pressed("adjustments_toggle"):
+	if Input.is_action_just_pressed("adjustments_toggle",true):
 		adjustments_button.button_pressed = not adjustments_button.button_pressed
 		if adjustments_button.button_pressed:
 			Signals.new_notification.emit("Color Correction and Adjustments ON")
@@ -136,11 +143,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			Signals.new_notification.emit("Color Correction and Adjustments OFF")
 		Signals.switch_toggle.emit(adjustments_button.button_pressed,ImageViewer.filters.ADJUSTMENTS)
 
-	if Input.is_action_just_pressed("ghosting_toggle"):
+	if Input.is_action_just_pressed("ghosting_toggle",true):
 		ghosting_container.visible = not ghosting_container.visible
 		ghosting_setup()
 	
-	if Input.is_action_just_pressed("capture_desktop_toggle"):
+	if Input.is_action_just_pressed("capture_desktop_toggle",true):
 		System.capture_desktop = not System.capture_desktop
 		mirroring_check_button.button_pressed = System.capture_desktop
 
@@ -149,14 +156,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			Signals.new_notification.emit("Desktop Mirroring OFF")
 	
-	if Input.is_action_just_pressed("mouse_passthrough_toggle"):
+	if Input.is_action_just_pressed("mouse_passthrough_toggle",true):
 		System.allow_mouse_passthrough = not System.allow_mouse_passthrough
 		mouse_passthrough_button.set_pressed_no_signal(System.allow_mouse_passthrough)
 		if System.allow_mouse_passthrough:
 			Signals.new_notification.emit("Mouse Passthrough Enabled")
 		else:
 			Signals.new_notification.emit("Mouse Passthrough Disabled")
-			
+	
+	if Input.is_action_just_pressed("settings_menu",true):
+		Signals.show_settings.emit()
+	
+	if Input.is_action_just_pressed("always_on_top",true):
+		get_window().always_on_top = not get_window().always_on_top
+		if get_window().always_on_top:
+			Signals.new_notification.emit("Window Always on Top")
+		else:
+			Signals.new_notification.emit("Always on Top Disabled")
+		
+		
 func ghosting_setup():
 		ghosting_toggle_button.button_pressed = ghosting_container.visible
 		if ghosting_container.visible:
@@ -407,7 +425,7 @@ func _on_engine_speed_slider_value_changed(value: float) -> void:
 
 func _on_ui_scale_slider_value_changed(value: float) -> void:
 	ProjectSettings.set_setting("display/window/stretch/scale",value)
-	settings.scale = Vector2.ONE * value
+	menu_side_panel.scale = Vector2.ONE * value
 	
 
 
@@ -451,3 +469,15 @@ func _on_help_button_pressed() -> void:
 func _on_run_command_button_pressed() -> void:
 	System.run_custom_command("flatpak",["run","com.obsproject.Studio"])
 	print("Opening OBS")
+
+func _on_white_reference_slider_value_changed(value: float) -> void:
+	vfx.get_environment().tonemap_white = value
+	vfx.get_environment().tonemap_agx_white = value
+
+
+func _on_agx_contrast_slider_value_changed(value: float) -> void:
+	vfx.get_environment().tonemap_agx_contrast = value
+
+
+func _on_settings_button_pressed() -> void:
+	Signals.show_settings.emit()

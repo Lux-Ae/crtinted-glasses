@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://s30r4cb8idok"]
+[gd_scene format=3 uid="uid://s30r4cb8idok"]
 
 [ext_resource type="Script" uid="uid://djp7iul3th7mv" path="res://menus/dialogs/about.gd" id="1_cs1ja"]
 [ext_resource type="PackedScene" uid="uid://d0j87n3k6kw3k" path="res://menus/dialogs/third_party.tscn" id="1_kg7uw"]
 [ext_resource type="PackedScene" uid="uid://cn22desxyq5xp" path="res://menus/help.tscn" id="2_8as0a"]
 [ext_resource type="PackedScene" uid="uid://u3jfaofoehh1" path="res://menus/manual.tscn" id="4_37a6e"]
 
-[node name="About" type="AcceptDialog"]
+[node name="About" type="AcceptDialog" unique_id=1346299564]
 own_world_3d = true
 oversampling_override = 1.0
 title = "ABOUT"
@@ -15,7 +15,7 @@ visible = true
 ok_button_text = "  OK  "
 script = ExtResource("1_cs1ja")
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=2137036027]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ offset_bottom = -41.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TabContainer" type="TabContainer" parent="Control"]
+[node name="TabContainer" type="TabContainer" parent="Control" unique_id=1197428755]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,11 +36,11 @@ grow_horizontal = 2
 grow_vertical = 2
 current_tab = 0
 
-[node name="Help" parent="Control/TabContainer" instance=ExtResource("2_8as0a")]
+[node name="Help" parent="Control/TabContainer" unique_id=158037319 instance=ExtResource("2_8as0a")]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="About CRTintedGlasses" type="MarginContainer" parent="Control/TabContainer"]
+[node name="About CRTintedGlasses" type="MarginContainer" parent="Control/TabContainer" unique_id=456759935]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
@@ -49,7 +49,7 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 1
 
-[node name="ThisSoftware" type="TextEdit" parent="Control/TabContainer/About CRTintedGlasses"]
+[node name="ThisSoftware" type="TextEdit" parent="Control/TabContainer/About CRTintedGlasses" unique_id=189690871]
 layout_mode = 2
 text = "CRTinted Glasses 
 Copyright (c) 2025 - present Lux-Ae
@@ -59,12 +59,12 @@ editable = false
 context_menu_enabled = false
 wrap_mode = 1
 
-[node name="ThirdParty" parent="Control/TabContainer" instance=ExtResource("1_kg7uw")]
+[node name="ThirdParty" parent="Control/TabContainer" unique_id=1198063000 instance=ExtResource("1_kg7uw")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="Manual" parent="Control/TabContainer" instance=ExtResource("4_37a6e")]
+[node name="Manual" parent="Control/TabContainer" unique_id=95249075 instance=ExtResource("4_37a6e")]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
