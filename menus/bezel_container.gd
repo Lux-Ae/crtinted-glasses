@@ -1,5 +1,9 @@
 extends Control
 
+@export var bezel_toggle: ResourceValue
+@export var bezel_stretch_mode: ResourceValue
+@export var bezel_reflection_toggle: ResourceValue
+
 
 @onready var bezel_bg: TextureRect = %BezelBG
 @onready var bezel_reflection_mask: TextureRect = %BezelReflectionMask
@@ -16,6 +20,9 @@ extends Control
 @onready var reflections = [reflection_u,reflection_d,reflection_l,reflection_r]
 #var reflection_visibility : bool = true : set = set_reflection_visibility
 
+@onready var screen_reflection: TextureRect = %ScreenReflection
+
+
 var reflection_visible: bool = true: set = set_reflection_visibility
 
 var screen_rect_start = Vector2.ZERO
@@ -25,26 +32,35 @@ const STRECH_MODE = [
 	TextureRect.StretchMode.STRETCH_SCALE, 
 	TextureRect.StretchMode.STRETCH_KEEP_ASPECT_COVERED,
 	]
-
-var stretch = STRECH_MODE[0] : set = set_bezel_stretch
+	
 
 var vfx 
 
 func _ready() -> void:
-	Signals.window_resized.connect(center_image)
-	Signals.bezel_image_selected.connect(setup_bezel)
+	setup_signals()
+	
 	vfx = reflection_viewport.world_3d.environment
 	reflection_image.pivot_offset = get_viewport().size * 0.5
+	
+func setup_signals():
+	Signals.window_resized.connect(center_image)
+	Signals.bezel_image_selected.connect(setup_bezel)
+	
+	bezel_stretch_mode.link(bezel_bg, "stretch_mode") #New
+	bezel_stretch_mode.link(bezel_reflection_mask,"stretch_mode")
+	
+	#HACK Testing resource based connections instead of editor signals for UI and value glue
+	#Signals.screen_reflection_opacity_changed.connect(set_screen_reflection_opacity)
+	#if screen_reflection_opacity: #HACK
+	#if not filled  print("Setting resource not defined in editor export")
 
+	
+	
 	
 func setup_bezel(texture):
 	bezel_bg.texture = texture
 	bezel_reflection_mask.texture = texture
-	
-func set_bezel_stretch(mode):
-	stretch = STRECH_MODE[mode]
-	bezel_bg.stretch_mode = stretch
-	bezel_reflection_mask.stretch_mode = stretch
+
 
 func set_reflection_visibility(toggle: bool) -> void:
 	reflection_visible = toggle
@@ -63,3 +79,6 @@ func center_image():
 
 #func advanced_adjustments():
 	#vfx.glow.normalized = false
+	
+
+	

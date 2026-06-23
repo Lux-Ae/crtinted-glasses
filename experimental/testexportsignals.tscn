@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bn1fpqwpriey4"]
+
+[ext_resource type="Script" uid="uid://bfdigtm54etek" path="res://experimental/testexportsignals.gd" id="1_3vlw2"]
+
+[node name="Button" type="Button" unique_id=291674041]
+offset_right = 40.0
+offset_bottom = 40.0
+text = "testButton"
+script = ExtResource("1_3vlw2")

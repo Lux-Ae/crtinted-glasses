@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c4tf00lg0l4dn"]
+
+[ext_resource type="Script" uid="uid://ba4p057w3fngn" path="res://menus/widgets/screen_area_select.gd" id="1_lahv7"]
+[ext_resource type="Texture2D" uid="uid://dqi5ksokmu52r" path="res://ui/icons/material_icons/fit_screen_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="2_a6i7g"]
+[ext_resource type="Script" uid="uid://busg5c3ojxloa" path="res://menus/widgets/reset_slider.gd" id="3_dcbja"]
+
+[node name="ScreenArea" type="VBoxContainer" unique_id=1995847090]
+script = ExtResource("1_lahv7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1639416296]
+layout_mode = 2
+
+[node name="DrawRectButton" type="Button" parent="HBoxContainer" unique_id=413948128]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+icon = ExtResource("2_a6i7g")
+icon_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1532756900]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+mouse_default_cursor_shape = 6
+text = "Screen Center"
+
+[node name="ScreenPositionX" type="HSlider" parent="." unique_id=1617113905]
+layout_mode = 2
+focus_mode = 0
+max_value = 2048.0
+value = 512.0
+allow_greater = true
+scrollable = false
+script = ExtResource("3_dcbja")
+default_value = 512.0
+
+[node name="ScreenPositionY" type="HSlider" parent="." unique_id=2040711842]
+layout_mode = 2
+focus_mode = 0
+max_value = 2048.0
+value = 256.0
+allow_greater = true
+scrollable = false
+script = ExtResource("3_dcbja")
+default_value = 256.0
+
+[node name="Label" type="Label" parent="." unique_id=292867410]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+mouse_default_cursor_shape = 6
+text = "Screen Area Width"
+
+[node name="ScreenAreaWidth" type="HSlider" parent="." unique_id=545865439]
+layout_mode = 2
+focus_mode = 0
+min_value = 1.0
+max_value = 2048.0
+value = 512.0
+allow_greater = true
+scrollable = false
+script = ExtResource("3_dcbja")
+default_value = 512.0
+
+[node name="Label3" type="Label" parent="." unique_id=1161003320]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+mouse_default_cursor_shape = 6
+text = "Screen Area Height"
+
+[node name="ScreenAreaHeight" type="HSlider" parent="." unique_id=700508182]
+layout_mode = 2
+focus_mode = 0
+min_value = 1.0
+max_value = 2048.0
+value = 512.0
+allow_greater = true
+scrollable = false
+script = ExtResource("3_dcbja")
+default_value = 512.0

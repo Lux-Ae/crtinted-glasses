@@ -5,6 +5,8 @@ signal texture_imported(texture)
 @onready var open_image: FileDialog = $OpenImage
 var mouse_hover = false
 
+var image_path :String = ""
+
 func _ready() -> void:
 	open_image.file_selected.connect(setup_texture)
 	open_image.confirmed.connect(setup_texture)

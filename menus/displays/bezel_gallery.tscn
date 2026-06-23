@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://csql8skrd22jb"]
+
+[ext_resource type="StyleBox" uid="uid://dfnfk0ilksm25" path="res://ui/styleboxes/black_panel.tres" id="1_s3dth"]
+[ext_resource type="Script" uid="uid://dubmjcuxabry0" path="res://menus/displays/bezel_gallery.gd" id="2_s3dth"]
+[ext_resource type="Texture2D" uid="uid://dbg21jwaqota2" path="res://ui/icons/app/v3_vhs_halfsize.png" id="3_57e1c"]
+
+[node name="Images" type="Control" unique_id=310316326]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=259006598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=260137723]
+layout_mode = 2
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+theme_override_styles/panel = ExtResource("1_s3dth")
+follow_focus = true
+
+[node name="ThumbnailGrid" type="FlowContainer" parent="MarginContainer/ScrollContainer" unique_id=758023496]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 8
+alignment = 1
+script = ExtResource("2_s3dth")
+
+[node name="TextureRect" type="Button" parent="MarginContainer/ScrollContainer/ThumbnailGrid" unique_id=550414703]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+icon = ExtResource("3_57e1c")
+icon_alignment = 1
+expand_icon = true

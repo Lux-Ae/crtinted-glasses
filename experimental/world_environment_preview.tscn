@@ -34,7 +34,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Image" type="TextureButton" parent="SubViewport/PreviewContainer" unique_id=273807103]
+[node name="Image" type="Button" parent="SubViewport/PreviewContainer" unique_id=181251040]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,9 +42,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture_normal = ExtResource("2_vr8f5")
-ignore_texture_size = true
-stretch_mode = 5
+icon = ExtResource("2_vr8f5")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Gradient" type="TextureRect" parent="SubViewport/PreviewContainer" unique_id=219217398]
 custom_minimum_size = Vector2(0, 32)

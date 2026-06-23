@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://by1pvg0pyvyxj"]
+
+[node name="BezelPolygon" type="Node2D" unique_id=918349851]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=698133562]
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=94347389]
+
+[node name="Polygon2D3" type="Polygon2D" parent="." unique_id=1042560029]
+
+[node name="Polygon2D4" type="Polygon2D" parent="." unique_id=759875722]

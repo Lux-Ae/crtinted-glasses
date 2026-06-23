@@ -1,0 +1,124 @@
+	if Input.is_action_just_pressed(&"center_camera"):
+		pass
+	if Input.is_action_just_pressed(&"zoom_in"):
+		pass
+	if Input.is_action_just_pressed(&"zoom_out"):
+		pass
+	if Input.is_action_just_pressed(&"zoom_reset"):
+		pass
+	if Input.is_action_just_pressed(&"pan_camera"):
+		pass
+	if Input.is_action_just_pressed(&"middle_click"):
+		pass
+	if Input.is_action_just_pressed(&"quit"):
+		pass
+	if Input.is_action_just_pressed(&"fullscreen_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"main_shader_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"hide_interface"):
+		pass
+	if Input.is_action_just_pressed(&"rotation_reset"):
+		pass
+	if Input.is_action_just_pressed(&"next_image"):
+		pass
+	if Input.is_action_just_pressed(&"prev_image"):
+		pass
+	if Input.is_action_just_pressed(&"left_click"):
+		pass
+	if Input.is_action_just_pressed(&"zoom_minus"):
+		pass
+	if Input.is_action_just_pressed(&"zoom_plus"):
+		pass
+	if Input.is_action_just_pressed(&"screenshot"):
+		pass
+	if Input.is_action_just_pressed(&"overlay_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"dot_matrix_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"bloom_toogle"):
+		pass
+	if Input.is_action_just_pressed(&"adjustments_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"open_file"):
+		pass
+	if Input.is_action_just_pressed(&"open_folder"):
+		pass
+	if Input.is_action_just_pressed(&"gallery_view"):
+		pass
+	if Input.is_action_just_pressed(&"increase_thumbnail_size"):
+		pass
+	if Input.is_action_just_pressed(&"decrease_thumbnail_size"):
+		pass
+	if Input.is_action_just_pressed(&"fit_image_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"flip_h"):
+		pass
+	if Input.is_action_just_pressed(&"flip_v"):
+		pass
+	if Input.is_action_just_pressed(&"rotate"):
+		pass
+	if Input.is_action_just_pressed(&"parallax_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"position_reset"):
+		pass
+	if Input.is_action_just_pressed(&"ghosting_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"scale_reset"):
+		pass
+	if Input.is_action_just_pressed(&"scale_up"):
+		pass
+	if Input.is_action_just_pressed(&"scale_down"):
+		pass
+	if Input.is_action_just_pressed(&"capture_desktop_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"clipboard_paste"):
+		pass
+	if Input.is_action_just_pressed(&"clipboard_copy"):
+		pass
+	if Input.is_action_just_pressed(&"mouse_passthrough_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_1"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_2"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_3"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_4"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_5"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_6"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_7"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_8"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_9"):
+		pass
+	if Input.is_action_just_pressed(&"shader_layer_hide_all"):
+		pass
+	if Input.is_action_just_pressed(&"bezel_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"reset_slider"):
+		pass
+	if Input.is_action_just_pressed(&"transparent_background_toggle"):
+		pass
+	if Input.is_action_just_pressed(&"next_image_jump"):
+		pass
+	if Input.is_action_just_pressed(&"prev_image_jump"):
+		pass
+	if Input.is_action_just_pressed(&"settings_menu"):
+		pass
+	if Input.is_action_just_pressed(&"always_on_top"):
+		pass
+	if Input.is_action_just_pressed(&"pixel_downscale_viewport"):
+		pass
+	if Input.is_action_just_pressed(&"next_shader"):
+		pass
+	if Input.is_action_just_pressed(&"previous_shader"):
+		pass
+	if Input.is_action_just_pressed(&"random_shader"):
+		pass
+	if Input.is_action_just_pressed(&"obs_virtual_camera_toggle"):
+		pass

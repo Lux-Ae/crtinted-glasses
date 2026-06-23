@@ -1,0 +1,11 @@
+Custom Shaders can be added to the shader folder and screen_shader folder.
+You can open the folder directly from the Shader section.
+The Shader file name needs to end with .gdshader extension in order to be detected. (i.e "crt_fast.gdshader")
+Shaders have to be of " shader_type canvas_item; " in order to work.
+Shader files that with  " shader_type spatial shader; " are not compatible.
+Shader files include " TEXTURE " parameter somewhere, this is the image to be modified.
+Shader parameter names vary depending on who wrote it, shaders included in CRTinted use the default "tex" for the parameter of the current image and apply it automatically.
+Screen texture shaders act as an Overlay and the images behind are distorted and can be moved across the screen, but the overlay stays in place.
+If the file includes " SCREEN_TEXTURE " or " hint_screen_texture " somewhere, they belong to be in screen_shader folder.
+Screen texture shaders act as an Overlay and the images behind are distorted and can be moved across the screen, but the overlay stays in place.
+The best way to learn how they work is checking built in shader in the source code here https://github.com/Lux-Ae/crtinted-glasses/tree/main/resources/shaders or studying user made shaders from godotshaders.com

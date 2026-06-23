@@ -1,16 +1,16 @@
 [gd_resource type="Theme" format=3 uid="uid://bmakr0sl7o5uu"]
 
 [ext_resource type="FontFile" uid="uid://dpic3yc81u685" path="res://ui/fonts/HomeVideo-BLG6G.ttf" id="1_2oioi"]
+[ext_resource type="Texture2D" uid="uid://cc25ip48kw003" path="res://ui/icons/rectangle_slider_grab.tres" id="1_cvt6l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2oioi"]
 bg_color = Color(0.74902, 0.560784, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l84ts"]
 bg_color = Color(0.122252, 0.122252, 0.122252, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trpas"]
+bg_color = Color(0.047058824, 0, 0.70980394, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cvt6l"]
 bg_color = Color(0.8548469, 0.73337764, 0, 0)
@@ -36,25 +36,46 @@ bg_color = Color(0.8548469, 0.73337764, 0, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xi8tl"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koilf"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3y2s"]
 bg_color = Color(0.81, 0.62100005, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h30lw"]
+content_margin_left = 4.0
+content_margin_top = 8.0
+content_margin_right = 4.0
+content_margin_bottom = 8.0
+bg_color = Color(0.047058824, 0, 0.70980394, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lf6po"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tjce"]
 bg_color = Color(0.0463517, 0, 0.710196, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trpas"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4skqm"]
+bg_color = Color(0.08, 0.08, 0.08, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7pwpk"]
 
 [resource]
 default_font = ExtResource("1_2oioi")
 default_font_size = 24
 Button/styles/hover = SubResource("StyleBoxFlat_2oioi")
 Button/styles/normal = SubResource("StyleBoxFlat_l84ts")
+Card/base_type = &"Button"
+Card/styles/normal = SubResource("StyleBoxFlat_trpas")
 FoldableContainer/styles/focus = SubResource("StyleBoxFlat_cvt6l")
 FoldableContainer/styles/panel = SubResource("StyleBoxFlat_lrhg8")
 FoldableContainer/styles/title_hover_panel = SubResource("StyleBoxFlat_8etkb")
 FoldableContainer/styles/title_panel = SubResource("StyleBoxFlat_sjbt3")
+HSlider/icons/grabber = ExtResource("1_cvt6l")
+HSlider/icons/grabber_highlight = ExtResource("1_cvt6l")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_xi8tl")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_koilf")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_q3y2s")
+NavigationBar/base_type = &"PanelContainer"
+NavigationBar/styles/panel = SubResource("StyleBoxFlat_h30lw")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_lf6po")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_6tjce")
-PopupPanel/styles/panel = SubResource("StyleBoxFlat_trpas")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_4skqm")
+PopupPanel/styles/panel = SubResource("StyleBoxFlat_7pwpk")
 TabContainer/styles/panel = SubResource("StyleBoxFlat_6tjce")

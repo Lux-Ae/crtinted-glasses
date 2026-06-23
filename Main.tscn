@@ -2,18 +2,18 @@
 
 [ext_resource type="Script" uid="uid://cxrti1w4fryp8" path="res://main.gd" id="1_3dxm6"]
 [ext_resource type="Material" uid="uid://c1g0sd4ndct2m" path="res://resources/shader_materials/default_dot_matrix.tres" id="1_x3yn0"]
-[ext_resource type="Material" uid="uid://cloijp752a1x0" path="res://tilt_mouse.tres" id="2_oy6xi"]
+[ext_resource type="Material" uid="uid://cloijp752a1x0" path="res://experimental/tilt_mouse.tres" id="2_oy6xi"]
+[ext_resource type="Image" uid="uid://b5admk3vlclei" path="res://system/values/image_viewer/current_image.tres" id="2_rg2x5"]
 [ext_resource type="Material" uid="uid://dqrdpf2bntlt3" path="res://resources/shader_materials/default_crt.tres" id="3_1w2xm"]
-[ext_resource type="Script" uid="uid://vajop84j8qtd" path="res://tilt_mouse.gd" id="3_a43ws"]
+[ext_resource type="Script" uid="uid://vajop84j8qtd" path="res://experimental/tilt_mouse.gd" id="3_a43ws"]
 [ext_resource type="Script" uid="uid://bhytki2na8e7k" path="res://menus/ui.gd" id="3_cm0pq"]
 [ext_resource type="Script" uid="uid://dab5pws5esp7p" path="res://experimental/camera_2d.gd" id="3_fos0i"]
 [ext_resource type="PackedScene" uid="uid://s30r4cb8idok" path="res://menus/dialogs/about.tscn" id="3_r0du0"]
 [ext_resource type="Script" uid="uid://dq8p5d7ymfbge" path="res://menus/shader_stack.gd" id="5_a34eg"]
 [ext_resource type="Script" uid="uid://cd378kouudk41" path="res://menus/shaded_image.gd" id="5_ac6pf"]
+[ext_resource type="Resource" uid="uid://b4byr6lalwu3t" path="res://system/values/image_viewer/jump_size.tres" id="5_al55t"]
 [ext_resource type="Texture2D" uid="uid://dbg21jwaqota2" path="res://ui/icons/app/v3_vhs_halfsize.png" id="5_kjvhd"]
-[ext_resource type="PackedScene" uid="uid://dnhval71xua26" path="res://experimental/ghosting_container.tscn" id="6_hri7i"]
-[ext_resource type="Script" uid="uid://car5uvtgtew4l" path="res://experimental/parallax.gd" id="6_sqvbp"]
-[ext_resource type="Texture2D" uid="uid://cm7g8r6im0w1u" path="res://ui/icons/app/v5vhs.png" id="7_hri7i"]
+[ext_resource type="PackedScene" uid="uid://dnhval71xua26" path="res://menus/displays/ghosting_container.tscn" id="6_hri7i"]
 [ext_resource type="Script" uid="uid://busg5c3ojxloa" path="res://menus/widgets/reset_slider.gd" id="7_wkp8b"]
 [ext_resource type="Script" uid="uid://6ruyi64tqrkn" path="res://menus/buttons/shader_list.gd" id="8_03owx"]
 [ext_resource type="Script" uid="uid://b61akxqn6gih7" path="res://menus/shader_layer.gd" id="8_4bst2"]
@@ -40,8 +40,6 @@
 [ext_resource type="Script" uid="uid://mmsgk74no4uy" path="res://menus/displays/help.gd" id="18_hri7i"]
 [ext_resource type="Texture2D" uid="uid://x13hopgmo23w" path="res://ui/icons/app/icon.png" id="18_rchyr"]
 [ext_resource type="Shader" uid="uid://bjy6ocip3qhdr" path="res://resources/screen_shaders/cc0_crt_luminance_custom_screenshader.gdshader" id="18_xncey"]
-[ext_resource type="StyleBox" uid="uid://dfnfk0ilksm25" path="res://ui/styleboxes/black_panel.tres" id="19_2gh4u"]
-[ext_resource type="Script" uid="uid://dk7bimbqepqh8" path="res://menus/displays/thumbnail_grid.gd" id="19_5tuhn"]
 [ext_resource type="Texture2D" uid="uid://c8epeu780cvt8" path="res://resources/placeholders/ti-99-4a.png" id="20_aoymy"]
 [ext_resource type="Script" uid="uid://2bx7i6k0h7ki" path="res://menus/bezel_container.gd" id="20_mplfx"]
 [ext_resource type="Script" uid="uid://beuiwy7kun22b" path="res://menus/buttons/screens_available.gd" id="20_oye8v"]
@@ -52,48 +50,64 @@
 [ext_resource type="Texture2D" uid="uid://b5ol76fscyeyq" path="res://resources/textures/switch_off.tres" id="23_hhcpw"]
 [ext_resource type="Texture2D" uid="uid://bgurbhtyo0klj" path="res://ui/icons/material_icons/content_copy_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="24_38apo"]
 [ext_resource type="Texture2D" uid="uid://b6awlfpfkiwnx" path="res://resources/textures/switch_on.tres" id="24_mxvw5"]
-[ext_resource type="Texture2D" uid="uid://cwa81m1o2ohes" path="res://resources/frame_bezels/frame_v2_black_vignette.svg" id="24_oy6xi"]
+[ext_resource type="Texture2D" uid="uid://cwa81m1o2ohes" path="res://resources/bezels/image/frame_v2_black_vignette.svg" id="24_oy6xi"]
 [ext_resource type="Texture2D" uid="uid://fbltbgj8dkad" path="res://ui/icons/material_icons/content_paste_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="25_khphd"]
 [ext_resource type="Script" uid="uid://dykdw6c42pauh" path="res://menus/buttons/glass_mode_button.gd" id="26_1w2xm"]
 [ext_resource type="Texture2D" uid="uid://c1je3b0g4gcsf" path="res://ui/icons/material_icons/screenshot_frame_2_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="26_g4yo4"]
 [ext_resource type="Script" uid="uid://c32ekf3d0xhu8" path="res://menus/buttons/current_zoom.gd" id="26_gb15f"]
 [ext_resource type="Script" uid="uid://c8tiruph4fqcb" path="res://menus/buttons/paste.gd" id="26_im7ls"]
+[ext_resource type="PackedScene" uid="uid://coe1vw5j0ic62" path="res://experimental/parallax.tscn" id="26_llcqu"]
 [ext_resource type="Script" uid="uid://dbt3rshxg4s1h" path="res://experimental/camera_capture.gd" id="26_x3yn0"]
+[ext_resource type="Texture2D" uid="uid://dy7brfb1ksh8c" path="res://resources/bezels/screen_reflection/alex-alvarez-FyucdEWo50U-bump.png" id="27_ady3b"]
+[ext_resource type="Resource" uid="uid://kr7nwu2mogh3" path="res://system/values/bezel/screen_reflection_opacity.tres" id="27_aoqpd"]
 [ext_resource type="Script" uid="uid://jjh1n0jkm5r6" path="res://menus/buttons/take_screenshot.gd" id="27_khphd"]
 [ext_resource type="Script" uid="uid://cuu32mpfucvot" path="res://menus/buttons/target_fps.gd" id="28_1w2xm"]
+[ext_resource type="Resource" uid="uid://dnpyimw5m2w0s" path="res://system/values/bezel/screen_reflection_toggle.tres" id="28_uy73y"]
 [ext_resource type="Texture2D" uid="uid://bfm84srjkdhum" path="res://ui/icons/material_icons/folder_open_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="29_im7ls"]
 [ext_resource type="Script" uid="uid://dluw4cqcipspl" path="res://experimental/minimap.gd" id="30_40n85"]
 [ext_resource type="Shader" uid="uid://bf740u1y8e4hm" path="res://resources/internal_use/cc0-marching_ants_selections.gdshader" id="30_bf5p3"]
+[ext_resource type="Resource" uid="uid://gaydtpc3inwl" path="res://system/values/bezel/bezel_toggle.tres" id="30_hln0y"]
 [ext_resource type="Texture2D" uid="uid://bl52rma0ftuh0" path="res://ui/icons/material_icons/help_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="30_nn00d"]
 [ext_resource type="Script" uid="uid://q05s8b2p1xwm" path="res://menus/displays/bezel_screen_area.gd" id="31_ady3b"]
+[ext_resource type="Resource" uid="uid://n34lj3b37x1x" path="res://system/values/bezel/bezel_reflection_toggle.tres" id="32_6nglk"]
 [ext_resource type="Texture2D" uid="uid://bikotd3lb48qr" path="res://ui/icons/app/v3_vhs_minimap.png" id="32_sph85"]
+[ext_resource type="Script" uid="uid://brb7vc0i4ja40" path="res://menus/buttons/screen_reflection.gd" id="33_llcqu"]
 [ext_resource type="Script" uid="uid://da1jdynwqp6e0" path="res://menus/buttons/add_shader_layer.gd" id="34_a34eg"]
+[ext_resource type="Script" uid="uid://c52vnf070g7jr" path="res://experimental/graph_node.gd" id="35_8dw04"]
 [ext_resource type="PackedScene" uid="uid://cawhtmlk7ho08" path="res://menus/shader_parameters.tscn" id="35_a34eg"]
 [ext_resource type="Script" uid="uid://dv62df8ulk5db" path="res://menus/shader_layers.gd" id="35_im7ls"]
 [ext_resource type="Texture2D" uid="uid://gdxsnvtxx0q1" path="res://ui/icons/material_icons/settings_input_component_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="36_lo0ny"]
+[ext_resource type="Script" uid="uid://28u3rs1lfxnt" path="res://experimental/input_actions.gd" id="38_tjmm3"]
 [ext_resource type="PackedScene" uid="uid://bwckx3fofvcqa" path="res://menus/buttons/import_texture_button.tscn" id="45_mplfx"]
 [ext_resource type="Texture2D" uid="uid://bpbn081v4m2xg" path="res://resources/gradients/warm_soft.tres" id="45_nn00d"]
 [ext_resource type="Script" uid="uid://5ppxocfysd3b" path="res://menus/buttons/bezel_texture_button.gd" id="46_gyych"]
 [ext_resource type="Script" uid="uid://hl876lsxmtbv" path="res://experimental/obs_virtual_camera_capture.gd" id="46_wnkxs"]
-[ext_resource type="Texture2D" uid="uid://bac8kk6vy10bc" path="res://resources/frame_bezels/white_frame.png" id="48_skfvt"]
+[ext_resource type="Texture2D" uid="uid://bac8kk6vy10bc" path="res://resources/bezels/image/white_frame.png" id="48_skfvt"]
 [ext_resource type="Texture2D" uid="uid://b2bpwbxgx4l7b" path="res://ui/icons/material_icons/discover_tune_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="49_mitij"]
 [ext_resource type="Script" uid="uid://di0e1jr4nqbri" path="res://menus/widgets/zoom_slider.gd" id="50_ek63v"]
 [ext_resource type="Script" uid="uid://rs4t365vpsga" path="res://addons/ReorderableContainer/reorderable_vbox.gd" id="52_uy3go"]
 [ext_resource type="Texture2D" uid="uid://cyijb1dg5yca3" path="res://ui/icons/material_icons/reorder_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="55_8h1yq"]
+[ext_resource type="PackedScene" uid="uid://b48kabthk06f5" path="res://menus/buttons/list_controls.tscn" id="56_m6lip"]
 [ext_resource type="Texture2D" uid="uid://bkqrg5dgu6sg8" path="res://ui/icons/material_icons/settings_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="63_8h1yq"]
-[ext_resource type="Script" uid="uid://ba4p057w3fngn" path="res://menus/widgets/screen_area_select.gd" id="64_aoqpd"]
 [ext_resource type="Script" uid="uid://dbnnwkmgwi5ox" path="res://menus/buttons/hide_ui.gd" id="66_cfjnh"]
+[ext_resource type="Script" uid="uid://bfdsjbd3ced8m" path="res://menus/buttons/screen_reflection_button.gd" id="68_slndv"]
+[ext_resource type="Script" uid="uid://dai1ndir4hpcj" path="res://menus/buttons/stretch_option_button.gd" id="70_cxcit"]
+[ext_resource type="Resource" uid="uid://epvt3h7a2igx" path="res://system/values/bezel/bezel_stretch_mode.tres" id="71_b1va2"]
+[ext_resource type="Resource" uid="uid://cc117gt8qb575" path="res://system/values/constants/texture_rect_stretch_modes.tres" id="72_b1va2"]
 [ext_resource type="PackedScene" uid="uid://cm4hxckbakghc" path="res://menus/dialogs/settings.tscn" id="75_nmx32"]
 [ext_resource type="Texture2D" uid="uid://bjbtqsey16cp0" path="res://ui/icons/material_icons/menu_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="75_wnkxs"]
-[ext_resource type="PackedScene" uid="uid://vs7dony83y4k" path="res://experimental/world_environment_gallery.tscn" id="78_0a21m"]
+[ext_resource type="Resource" uid="uid://doq2shq5k88qd" path="res://system/values/bezel/screen_reflection_stretch_mode.tres" id="77_8gn08"]
 [ext_resource type="Texture2D" uid="uid://dqi5ksokmu52r" path="res://ui/icons/material_icons/fit_screen_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="81_rvpn4"]
 [ext_resource type="Texture2D" uid="uid://bbjvf4snrwnpi" path="res://ui/icons/material_icons/arrow_back_ios_new_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="81_sef48"]
 [ext_resource type="Script" uid="uid://cbqhhxr2h5isa" path="res://menus/buttons/slider_navigation.gd" id="82_2gl7k"]
 [ext_resource type="Script" uid="uid://cd8svgbrepau6" path="res://menus/widgets/navigation_buttons.gd" id="82_rvpn4"]
+[ext_resource type="Resource" uid="uid://q4j4oa5qtdtc" path="res://system/values/image_viewer/index.tres" id="83_6ievk"]
 [ext_resource type="Texture2D" uid="uid://7dwinbc3grhk" path="res://ui/icons/material_icons/arrow_forward_ios_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="83_rvpn4"]
-[ext_resource type="PackedScene" uid="uid://c7b6yu51ukd5m" path="res://menus/displays/shader_gallery.tscn" id="85_5y3io"]
+[ext_resource type="Resource" uid="uid://cfqghdjw5o3jp" path="res://system/values/image_viewer/image_list.tres" id="84_rg2x5"]
 [ext_resource type="Texture2D" uid="uid://dun1yamhyslju" path="res://ui/icons/material_icons/fullscreen_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="85_rvpn4"]
 [ext_resource type="PackedScene" uid="uid://dgk86mlmwa3de" path="res://menus/open_folder.tscn" id="88_m6lip"]
+[ext_resource type="Script" uid="uid://dm65pnmufbj6d" path="res://menus/displays/gallery_mode.gd" id="90_m6lip"]
+[ext_resource type="PackedScene" uid="uid://b0v7tlixpdo6b" path="res://menus/displays/image_gallery.tscn" id="92_ady3b"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xncey"]
 
@@ -194,6 +208,9 @@ shader_parameter/aspect = 0.75
 shader_parameter/min_scanline_thickness = 0.660000019475
 shader_parameter/wobble_strength = 0.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aoqpd"]
+blend_mode = 1
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cfjnh"]
 shader = ExtResource("23_fykug")
 shader_parameter/tile_multiplier = 0.52999998815344
@@ -233,6 +250,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 metadata/_snap_enabled = true
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_slndv"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lo0ny"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_3ccbu"]
@@ -241,35 +260,6 @@ allow_unpress = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8h1yq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sqvbp"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sef48"]
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-bg_color = Color(0.18, 0.18, 0.18, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1nwvn"]
-bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 1
-corner_radius_bottom_right = 1
-corner_radius_bottom_left = 12
-expand_margin_top = 2.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfq0k"]
-bg_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
-corner_radius_top_left = 1
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 1
-expand_margin_top = 2.0
-expand_margin_bottom = 2.0
 
 [node name="Viewer" type="Control" unique_id=1667293046]
 layout_mode = 3
@@ -281,6 +271,10 @@ grow_vertical = 2
 mouse_filter = 2
 mouse_default_cursor_shape = 6
 script = ExtResource("1_3dxm6")
+current_image = ExtResource("2_rg2x5")
+image_list = ExtResource("84_rg2x5")
+index = ExtResource("83_6ievk")
+jump_size = ExtResource("5_al55t")
 
 [node name="PixelViewportContainer" type="SubViewportContainer" parent="." unique_id=630463918]
 unique_name_in_owner = true
@@ -541,48 +535,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Parallax" type="Node2D" parent="." unique_id=278550836]
+[node name="Parallax" parent="." unique_id=1301020904 instance=ExtResource("26_llcqu")]
 unique_name_in_owner = true
-visible = false
-script = ExtResource("6_sqvbp")
-
-[node name="ParallaxLayer" type="Parallax2D" parent="Parallax" unique_id=384384128]
-scale = Vector2(0.8, 0.8)
-scroll_scale = Vector2(0.8, 0.8)
-repeat_size = Vector2(512, 512)
-repeat_times = 32
-
-[node name="Sprite" type="Sprite2D" parent="Parallax/ParallaxLayer" unique_id=1806563961]
-position = Vector2(655, 301)
-texture = ExtResource("7_hri7i")
-
-[node name="ParallaxLayer2" type="Parallax2D" parent="Parallax" unique_id=2025297647]
-repeat_size = Vector2(512, 768)
-repeat_times = 16
-
-[node name="V5Vhs" type="Sprite2D" parent="Parallax/ParallaxLayer2" unique_id=1667872023]
-position = Vector2(655, 301)
-texture = ExtResource("7_hri7i")
-
-[node name="ParallaxLayer3" type="Parallax2D" parent="Parallax" unique_id=806943930]
-scale = Vector2(1.2, 1.2)
-scroll_scale = Vector2(1.2, 1.2)
-repeat_size = Vector2(512, 512)
-repeat_times = 8
-
-[node name="V5Vhs" type="Sprite2D" parent="Parallax/ParallaxLayer3" unique_id=976202086]
-position = Vector2(655, 301)
-texture = ExtResource("7_hri7i")
-
-[node name="ParallaxLayer4" type="Parallax2D" parent="Parallax" unique_id=399000272]
-scale = Vector2(1.4, 1.4)
-scroll_scale = Vector2(1.4, 1.4)
-repeat_size = Vector2(512, 512)
-repeat_times = 8
-
-[node name="V5Vhs" type="Sprite2D" parent="Parallax/ParallaxLayer4" unique_id=77595653]
-position = Vector2(655, 301)
-texture = ExtResource("7_hri7i")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=179014380]
 unique_name_in_owner = true
@@ -608,8 +562,28 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+mouse_filter = 1
 script = ExtResource("20_mplfx")
+bezel_toggle = ExtResource("30_hln0y")
+bezel_stretch_mode = ExtResource("71_b1va2")
+bezel_reflection_toggle = ExtResource("32_6nglk")
+
+[node name="ScreenReflection" type="TextureRect" parent="Overlays/BezelContainer" unique_id=2067558457]
+unique_name_in_owner = true
+self_modulate = Color(0.8776157, 0.8776158, 0.8776157, 0.14901961)
+material = SubResource("CanvasItemMaterial_aoqpd")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("27_ady3b")
+stretch_mode = 6
+script = ExtResource("33_llcqu")
+screen_reflection_opacity = ExtResource("27_aoqpd")
+screen_reflection_stretch_mode = ExtResource("77_8gn08")
+screen_reflection_toggle = ExtResource("28_uy73y")
 
 [node name="BezelBG" type="TextureRect" parent="Overlays/BezelContainer" unique_id=2030603354]
 unique_name_in_owner = true
@@ -740,6 +714,7 @@ pivot_offset = Vector2(128, 128)
 texture = ExtResource("5_kjvhd")
 
 [node name="BezelScreenArea" type="ColorRect" parent="Overlays/BezelContainer" unique_id=1597506596]
+visible = false
 z_index = 100
 material = SubResource("ShaderMaterial_ady3b")
 layout_mode = 0
@@ -750,6 +725,56 @@ offset_bottom = 768.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 script = ExtResource("31_ady3b")
+
+[node name="NodeGraph" type="Control" parent="Overlays" unique_id=1051608288]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="GraphEdit" type="GraphEdit" parent="Overlays/NodeGraph" unique_id=990238990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+grid_pattern = 1
+zoom_step = 1.15
+show_zoom_label = true
+
+[node name="GraphNode" type="GraphNode" parent="Overlays/NodeGraph/GraphEdit" unique_id=1221994090]
+custom_maximum_size = Vector2(320, -1)
+layout_mode = 0
+offset_left = 432.0
+offset_top = 183.0
+offset_right = 752.0
+offset_bottom = 497.0
+mouse_filter = 1
+position_offset = Vector2(432, 183)
+title = "Image"
+slot/0/left_enabled = true
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = true
+slot/0/right_type = 0
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+script = ExtResource("35_8dw04")
+
+[node name="TextureRect" type="TextureRect" parent="Overlays/NodeGraph/GraphEdit/GraphNode" unique_id=190545914]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("5_kjvhd")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="RevealLight" type="PointLight2D" parent="." unique_id=771504210]
 visible = false
@@ -777,6 +802,11 @@ environment = ExtResource("21_ek63v")
 
 [node name="SlideshowTimer" type="Timer" parent="NodeOnly" unique_id=1832713122]
 unique_name_in_owner = true
+
+[node name="ResourcePreloader" type="ResourcePreloader" parent="NodeOnly" unique_id=1769456899]
+
+[node name="InputActions" type="Node" parent="NodeOnly" unique_id=229060213]
+script = ExtResource("38_tjmm3")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=681837847]
 unique_name_in_owner = true
@@ -867,18 +897,21 @@ focus_mode = 0
 text = "Settings"
 icon = ExtResource("63_8h1yq")
 
-[node name="HSeparator2" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=1151747677]
-visible = false
-layout_mode = 2
-mouse_filter = 1
-
 [node name="Input" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=1953178870]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="SectionButton" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input" unique_id=561114716]
+[node name="Header" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input" unique_id=569038306]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_lo0ny")
+
+[node name="HSeparator" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input/Header" unique_id=1589230763]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SectionButton" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input/Header" unique_id=561114716]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_slndv")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_lo0ny")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_lo0ny")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_lo0ny")
@@ -886,6 +919,10 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_lo0ny")
 text = "Input"
 icon = ExtResource("36_lo0ny")
 flat = true
+
+[node name="HSeparator2" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input/Header" unique_id=1862564699]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Open" type="FoldableContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input" unique_id=275841018]
 layout_mode = 2
@@ -1268,37 +1305,52 @@ default_value = 0.5
 visible = false
 layout_mode = 2
 
-[node name="SectionButton" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=34630623]
+[node name="Effects" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=189187006]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects" unique_id=2085599901]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/Header" unique_id=1683972907]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SectionButton" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/Header" unique_id=34630623]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_lo0ny")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_lo0ny")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_lo0ny")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_lo0ny")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_lo0ny")
-text = "Adjustments"
+text = "Shaders & Effects"
 icon = ExtResource("49_mitij")
 flat = true
 
-[node name="Adjustments" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=189187006]
+[node name="HSeparator2" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/Header" unique_id=1917612056]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="ImageLabel" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments" unique_id=262353852]
+[node name="ImageProperties" type="FoldableContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects" unique_id=1239218485]
 layout_mode = 2
+focus_mode = 0
 mouse_filter = 1
-mouse_default_cursor_shape = 6
-text = "Image Properties"
+title = "Image Properties"
 
-[node name="Downscale" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments" unique_id=848647416]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties" unique_id=1330741751]
+layout_mode = 2
+
+[node name="Downscale" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer" unique_id=848647416]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Downscale" unique_id=2106594219]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/Downscale" unique_id=2106594219]
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 6
 text = "Downscale"
 
-[node name="ResolutionSlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Downscale" unique_id=873368527]
+[node name="ResolutionSlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/Downscale" unique_id=873368527]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -1309,16 +1361,16 @@ value = 1.0
 scrollable = false
 script = ExtResource("7_wkp8b")
 
-[node name="Scale" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments" unique_id=417462995]
+[node name="StretchX" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer" unique_id=417462995]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Scale" unique_id=931181755]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/StretchX" unique_id=931181755]
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 6
 text = "Width Stretch"
 
-[node name="ScaleXSlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Scale" unique_id=578381226]
+[node name="ScaleXSlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/StretchX" unique_id=578381226]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -1330,16 +1382,16 @@ allow_greater = true
 scrollable = false
 script = ExtResource("7_wkp8b")
 
-[node name="Scale2" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments" unique_id=822467911]
+[node name="StretchY" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer" unique_id=822467911]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Scale2" unique_id=884431864]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/StretchY" unique_id=884431864]
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 6
 text = "Height Stretch"
 
-[node name="ScaleYSlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Scale2" unique_id=677690404]
+[node name="ScaleYSlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/StretchY" unique_id=677690404]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -1351,56 +1403,56 @@ allow_greater = true
 scrollable = false
 script = ExtResource("7_wkp8b")
 
-[node name="ScaleFixed" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments" unique_id=1426400701]
+[node name="ScaleFixed" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer" unique_id=1426400701]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/ScaleFixed" unique_id=1388123487]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/ScaleFixed" unique_id=1388123487]
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 6
 text = "Scale"
 
-[node name="Button4" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/ScaleFixed" unique_id=567484175]
+[node name="Button4" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/ScaleFixed" unique_id=567484175]
 layout_mode = 2
 size_flags_horizontal = 3
 text = " 1/10 "
 
-[node name="Button3" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/ScaleFixed" unique_id=1418918386]
+[node name="Button3" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/ScaleFixed" unique_id=1418918386]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1/4"
 
-[node name="Button2" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/ScaleFixed" unique_id=958671792]
+[node name="Button2" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/ScaleFixed" unique_id=958671792]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1/2"
 
-[node name="Button5" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/ScaleFixed" unique_id=654846505]
+[node name="Button5" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/ScaleFixed" unique_id=654846505]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "1"
 
-[node name="Button" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/ScaleFixed" unique_id=1345839239]
+[node name="Button" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/ScaleFixed" unique_id=1345839239]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "x2"
 
-[node name="Button6" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/ScaleFixed" unique_id=294184771]
+[node name="Button6" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/ScaleFixed" unique_id=294184771]
 layout_mode = 2
 size_flags_horizontal = 3
 text = " x4"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments" unique_id=1580925479]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer" unique_id=1580925479]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/HBoxContainer" unique_id=197388802]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/HBoxContainer" unique_id=197388802]
 layout_mode = 2
 mouse_filter = 1
 mouse_default_cursor_shape = 6
 text = "TextureFilter"
 
-[node name="TextureFilterOptionButton" type="OptionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/HBoxContainer" unique_id=1756770250]
+[node name="TextureFilterOptionButton" type="OptionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/HBoxContainer" unique_id=1756770250]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1414,14 +1466,14 @@ popup/item_0/id = 1
 popup/item_1/text = "LINEAR"
 popup/item_1/id = 4
 
-[node name="Opacity" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments" unique_id=186577713]
+[node name="Opacity" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer" unique_id=186577713]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Opacity" unique_id=614194991]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/Opacity" unique_id=614194991]
 layout_mode = 2
 text = "Image Opacity"
 
-[node name="OpacitySlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Opacity" unique_id=337649921]
+[node name="OpacitySlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/Opacity" unique_id=337649921]
 layout_mode = 2
 focus_mode = 0
 min_value = 0.01
@@ -1431,7 +1483,7 @@ value = 1.0
 scrollable = false
 script = ExtResource("7_wkp8b")
 
-[node name="HSeparator3" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments" unique_id=500924443]
+[node name="HSeparator3" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects" unique_id=500924443]
 visible = false
 layout_mode = 2
 mouse_filter = 1
@@ -1448,6 +1500,7 @@ layout_mode = 2
 
 [node name="ShadersMenu" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer" unique_id=274457999]
 layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="ShaderList2" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu" unique_id=612092659]
 layout_mode = 2
@@ -1457,33 +1510,19 @@ horizontal_alignment = 1
 [node name="ShaderList" type="OptionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu" unique_id=913924290]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
+size_flags_vertical = 0
 focus_mode = 0
+theme_override_font_sizes/font_size = 18
+alignment = 1
 clip_text = true
 fit_to_longest_item = false
+search_bar_enabled = true
+search_bar_fuzzy_search_enabled = false
 script = ExtResource("8_03owx")
 
-[node name="ListControls" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu" unique_id=911799212]
+[node name="ListControls" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu" unique_id=1228540541 node_paths=PackedStringArray("list_ui") instance=ExtResource("56_m6lip")]
 layout_mode = 2
-
-[node name="Previous" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu/ListControls" unique_id=1282325476]
-custom_minimum_size = Vector2(24, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-focus_mode = 0
-text = "<"
-
-[node name="Next" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu/ListControls" unique_id=964920501]
-custom_minimum_size = Vector2(24, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-focus_mode = 0
-text = ">"
-
-[node name="Random" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu/ListControls" unique_id=1631467519]
-layout_mode = 2
-size_flags_horizontal = 3
-focus_mode = 0
-text = "Random"
+list_ui = NodePath("../ShaderList")
 
 [node name="Spacer" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu" unique_id=152506008]
 custom_minimum_size = Vector2(0, 8)
@@ -1514,7 +1553,6 @@ custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
 [node name="ShaderParams" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu" unique_id=117904760]
-visible = false
 layout_mode = 2
 text = "Shader Parameters"
 horizontal_alignment = 1
@@ -1787,8 +1825,14 @@ focus_mode = 0
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
+theme_override_font_sizes/font_size = 18
 alignment = 1
+search_bar_enabled = true
 script = ExtResource("17_w3rk5")
+
+[node name="ListControls" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/PostprocessingSection/PostprocessingList/ColorCorrection" unique_id=1655704519 node_paths=PackedStringArray("list_ui") instance=ExtResource("56_m6lip")]
+layout_mode = 2
+list_ui = NodePath("../ColorCorrectionOptionButton")
 
 [node name="ColorCorrectionPreview" type="TextureRect" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/PostprocessingSection/PostprocessingList/ColorCorrection" unique_id=1522282655]
 unique_name_in_owner = true
@@ -2023,7 +2067,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 mouse_default_cursor_shape = 6
-text = "Show Reflection"
+text = "Bezel Reflection"
 
 [node name="BezelReflectionButton" type="CheckButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer3" unique_id=175413401]
 layout_mode = 2
@@ -2040,17 +2084,15 @@ mouse_filter = 1
 mouse_default_cursor_shape = 6
 text = "Stretch"
 
-[node name="OptionButton" type="OptionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer2" unique_id=1603973421]
+[node name="BezelStretchStretchMode" type="OptionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer2" unique_id=1603973421]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 alignment = 1
-selected = 0
-item_count = 2
-popup/item_0/text = "Always"
-popup/item_0/id = 0
-popup/item_1/text = "Keep Aspect"
-popup/item_1/id = 6
+fit_to_longest_item = false
+script = ExtResource("70_cxcit")
+value = ExtResource("71_b1va2")
+options = ExtResource("72_b1va2")
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=115066561]
 layout_mode = 2
@@ -2068,92 +2110,91 @@ texture_normal = ExtResource("48_skfvt")
 texture_hover = ExtResource("48_skfvt")
 script = ExtResource("46_gyych")
 
-[node name="ScreenArea" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=328333459]
-layout_mode = 2
-script = ExtResource("64_aoqpd")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea" unique_id=711394983]
+[node name="HSeparator" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=1711618706]
 layout_mode = 2
 
-[node name="DrawRectButton" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea/HBoxContainer" unique_id=502262704]
-custom_minimum_size = Vector2(64, 32)
+[node name="HBoxContainer5" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=1674512987]
 layout_mode = 2
-icon = ExtResource("81_rvpn4")
-icon_alignment = 1
 
-[node name="Label2" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea" unique_id=890501044]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer5" unique_id=1058732247]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 mouse_default_cursor_shape = 6
-text = "Screen Center"
+text = "Screen Reflection"
 
-[node name="ScreenPositionX" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea" unique_id=998439752]
+[node name="ScreenReflectionToggle" type="CheckButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer5" unique_id=529832344]
 layout_mode = 2
 focus_mode = 0
-max_value = 2048.0
-value = 512.0
-allow_greater = true
-scrollable = false
-script = ExtResource("7_wkp8b")
-default_value = 512.0
+button_pressed = true
+script = ExtResource("68_slndv")
+setting_toggle = ExtResource("28_uy73y")
 
-[node name="ScreenPositionY" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea" unique_id=1012984319]
+[node name="HBoxContainer7" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=223173761]
 layout_mode = 2
-focus_mode = 0
-max_value = 2048.0
-value = 256.0
-allow_greater = true
-scrollable = false
-script = ExtResource("7_wkp8b")
-default_value = 256.0
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea" unique_id=1873179030]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer7" unique_id=1348358266]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 mouse_default_cursor_shape = 6
-text = "Screen Area Width"
+text = "Stretch"
 
-[node name="ScreenAreaWidth" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea" unique_id=713769730]
+[node name="ScreenReflectionStretchMode" type="OptionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer7" unique_id=256774471]
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
-min_value = 1.0
-max_value = 2048.0
-value = 512.0
-allow_greater = true
-scrollable = false
-script = ExtResource("7_wkp8b")
-default_value = 512.0
+alignment = 1
+fit_to_longest_item = false
+script = ExtResource("70_cxcit")
+value = ExtResource("77_8gn08")
+options = ExtResource("72_b1va2")
 
-[node name="Label3" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea" unique_id=2063445862]
+[node name="HBoxContainer6" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=1079661909]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer6" unique_id=1392165043]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 mouse_default_cursor_shape = 6
-text = "Screen Area Height"
+text = "Screen Reflection Overlay"
 
-[node name="ScreenAreaHeight" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenArea" unique_id=2026121938]
+[node name="ScreenReflectionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer6" unique_id=416494335 instance=ExtResource("45_mplfx")]
+layout_mode = 2
+texture_normal = ExtResource("27_ady3b")
+texture_hover = ExtResource("27_ady3b")
+script = ExtResource("46_gyych")
+
+[node name="ScreenReflectionOpacity" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=467088928]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenReflectionOpacity" unique_id=1804160608]
+layout_mode = 2
+mouse_filter = 1
+text = "Screen Reflection Opacity"
+
+[node name="ScreenReflectionOpacitySlider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/ScreenReflectionOpacity" unique_id=1722262006]
 layout_mode = 2
 focus_mode = 0
-min_value = 1.0
-max_value = 2048.0
-value = 512.0
-allow_greater = true
+max_value = 1.0
+step = 0.01
+value = 0.15
 scrollable = false
 script = ExtResource("7_wkp8b")
-default_value = 512.0
+default_value = 0.15
+setting_value = ExtResource("27_aoqpd")
 
-[node name="Advanced" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=467088928]
+[node name="Advanced2" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=816531804]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/Advanced" unique_id=1804160608]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/Advanced2" unique_id=114626040]
 layout_mode = 2
 mouse_filter = 1
 text = "Opacity"
 
-[node name="Slider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/Advanced" unique_id=1722262006]
+[node name="Slider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/Advanced2" unique_id=554449733]
 layout_mode = 2
 focus_mode = 0
 max_value = 1.0
@@ -2166,6 +2207,29 @@ default_value = 0.4
 [node name="HSeparator7" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer" unique_id=897836513]
 visible = false
 layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=471309178]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Header" unique_id=1827486225]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SectionButton" type="Button" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Header" unique_id=609189841]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_slndv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_lo0ny")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_lo0ny")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_lo0ny")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lo0ny")
+text = "Settings"
+icon = ExtResource("63_8h1yq")
+flat = true
+
+[node name="HSeparator2" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Header" unique_id=1309812090]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Theme" type="FoldableContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=1680414075]
 custom_minimum_size = Vector2(0, 16)
@@ -2215,54 +2279,54 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_sqvbp")
 [node name="Label2" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Background/Color" unique_id=1089243685]
 layout_mode = 2
 
-[node name="TemplateToCopy" type="FoldableContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=1749102738]
+[node name="TemplateForNewSections" type="FoldableContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=1749102738]
 visible = false
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 mouse_filter = 1
 title = "SectionTemplate"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy" unique_id=1966519534]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections" unique_id=1966519534]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer" unique_id=55371464]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer" unique_id=55371464]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer/HBoxContainer" unique_id=903720586]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer/HBoxContainer" unique_id=903720586]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 mouse_default_cursor_shape = 6
 text = "SettingName"
 
-[node name="ToggleButton" type="CheckButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer/HBoxContainer" unique_id=677449674]
+[node name="ToggleButton" type="CheckButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer/HBoxContainer" unique_id=677449674]
 layout_mode = 2
 focus_mode = 0
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer" unique_id=1507578062]
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer" unique_id=1507578062]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer/HBoxContainer2" unique_id=424810106]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer/HBoxContainer2" unique_id=424810106]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 mouse_default_cursor_shape = 6
 text = "SettingName2"
 
-[node name="OptionButton" type="OptionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer/HBoxContainer2" unique_id=924224168]
+[node name="OptionButton" type="OptionButton" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer/HBoxContainer2" unique_id=924224168]
 layout_mode = 2
 focus_mode = 0
 alignment = 1
 
-[node name="VBox" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer" unique_id=1752334216]
+[node name="VBox" type="VBoxContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer" unique_id=1752334216]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer/VBox" unique_id=354741107]
+[node name="Label" type="Label" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer/VBox" unique_id=354741107]
 layout_mode = 2
 mouse_filter = 1
 text = "SettingName"
 
-[node name="Slider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer/VBox" unique_id=659111692]
+[node name="Slider" type="HSlider" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer/VBox" unique_id=659111692]
 layout_mode = 2
 focus_mode = 0
 max_value = 1.0
@@ -2272,7 +2336,7 @@ scrollable = false
 script = ExtResource("7_wkp8b")
 default_value = 0.4
 
-[node name="HSeparator7" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateToCopy/VBoxContainer" unique_id=1249423994]
+[node name="HSeparator7" type="HSeparator" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/TemplateForNewSections/VBoxContainer" unique_id=1249423994]
 layout_mode = 2
 
 [node name="Window" type="FoldableContainer" parent="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections" unique_id=508560970]
@@ -2821,7 +2885,7 @@ offset_right = 180.0
 offset_bottom = -27.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_sef48")
+theme_type_variation = &"NavigationBar"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/NavigationPanel" unique_id=911488406]
 layout_mode = 2
@@ -2852,19 +2916,23 @@ min_value = 1.0
 max_value = 1.0
 value = 1.0
 script = ExtResource("82_2gl7k")
+image_list = ExtResource("84_rg2x5")
+index = ExtResource("83_6ievk")
 
 [node name="NavigationButtons" type="HBoxContainer" parent="UI/NavigationPanel/HBoxContainer/VBoxContainer" unique_id=335461082]
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 script = ExtResource("82_rvpn4")
+index = ExtResource("83_6ievk")
+image_list = ExtResource("84_rg2x5")
 
 [node name="PrevImage" type="Button" parent="UI/NavigationPanel/HBoxContainer/VBoxContainer/NavigationButtons" unique_id=1833855568]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_1nwvn")
-text = "              "
 icon = ExtResource("81_sef48")
 icon_alignment = 1
 
@@ -2881,15 +2949,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "/ 1"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/NavigationPanel/HBoxContainer/VBoxContainer/NavigationButtons" unique_id=166418358]
-layout_mode = 2
-
 [node name="NextImage" type="Button" parent="UI/NavigationPanel/HBoxContainer/VBoxContainer/NavigationButtons" unique_id=483501196]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
+size_flags_horizontal = 8
 focus_mode = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_dfq0k")
-text = "              "
 icon = ExtResource("83_rvpn4")
 icon_alignment = 1
 
@@ -3180,6 +3245,7 @@ text = "100%"
 script = ExtResource("26_gb15f")
 
 [node name="ZoomSlider" type="VSlider" parent="UI/BottomStatusBar/CurrentZoom" unique_id=1134135181]
+unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(64, 256)
 layout_mode = 1
@@ -3248,70 +3314,29 @@ icon = ExtResource("75_wnkxs")
 icon_alignment = 1
 script = ExtResource("66_cfjnh")
 
-[node name="GalleryMode" type="CanvasLayer" parent="." unique_id=756640620]
+[node name="GalleryMode" type="CanvasLayer" parent="." unique_id=476330069]
 unique_name_in_owner = true
 layer = 3
 visible = false
 
 [node name="GalleryBG" type="PanelContainer" parent="GalleryMode" unique_id=322100573]
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -377.0
-grow_horizontal = 0
-grow_vertical = 2
-mouse_force_pass_scroll_events = false
-
-[node name="TabContainer" type="TabContainer" parent="GalleryMode/GalleryBG" unique_id=600571589]
-layout_mode = 2
-mouse_filter = 0
-theme_override_font_sizes/font_size = 18
-current_tab = 0
-tab_focus_mode = 0
-
-[node name="Images" type="Control" parent="GalleryMode/GalleryBG/TabContainer" unique_id=1789598059]
 unique_name_in_owner = true
-layout_mode = 2
-metadata/_tab_index = 0
-
-[node name="ScrollContainer" type="ScrollContainer" parent="GalleryMode/GalleryBG/TabContainer/Images" unique_id=71618003]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 0
 mouse_force_pass_scroll_events = false
-theme_override_styles/panel = ExtResource("19_2gh4u")
-follow_focus = true
+script = ExtResource("90_m6lip")
 
-[node name="ThumbnailGrid" type="HFlowContainer" parent="GalleryMode/GalleryBG/TabContainer/Images/ScrollContainer" unique_id=1588784154]
+[node name="TabContainer" type="TabContainer" parent="GalleryMode/GalleryBG" unique_id=600571589]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 6
-alignment = 1
-script = ExtResource("19_5tuhn")
+theme_override_font_sizes/font_size = 18
+current_tab = 0
+tab_focus_mode = 0
 
-[node name="TextureRect" type="TextureRect" parent="GalleryMode/GalleryBG/TabContainer/Images/ScrollContainer/ThumbnailGrid" unique_id=2129286259]
-custom_minimum_size = Vector2(128, 128)
+[node name="Images" parent="GalleryMode/GalleryBG/TabContainer" unique_id=310316326 instance=ExtResource("92_ady3b")]
 layout_mode = 2
-texture = ExtResource("5_kjvhd")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Shaders" parent="GalleryMode/GalleryBG/TabContainer" unique_id=755904643 instance=ExtResource("85_5y3io")]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 1
-
-[node name="ColorCorrection" parent="GalleryMode/GalleryBG/TabContainer" unique_id=2071227323 instance=ExtResource("78_0a21m")]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 2
 
 [connection signal="timeout" from="NodeOnly/FileReloadTimer" to="." method="_on_file_reload_timer_timeout"]
 [connection signal="timeout" from="NodeOnly/ClipboardMonitorTimer" to="." method="_on_clipboard_monitor_timer_timeout"]
@@ -3330,11 +3355,11 @@ metadata/_tab_index = 2
 [connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input/MonitorSources/VBoxContainer/Clipboard2/ClipboardRefreshSlider" to="UI" method="_on_clipboard_refresh_slider_value_changed"]
 [connection signal="toggled" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input/MonitorSources/VBoxContainer/MonitorFile/FileMonitorButton" to="UI" method="_on_file_monitor_button_toggled"]
 [connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Input/MonitorSources/VBoxContainer/MonitorFile2/FileReloadSlider" to="UI" method="_on_file_reload_slider_value_changed"]
-[connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Downscale/ResolutionSlider" to="UI" method="_on_resolution_slider_value_changed"]
-[connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Scale/ScaleXSlider" to="UI" method="_on_scale_x_slider_value_changed"]
-[connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Scale2/ScaleYSlider" to="UI" method="_on_scale_y_slider_value_changed"]
-[connection signal="item_selected" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/HBoxContainer/TextureFilterOptionButton" to="UI" method="_on_texture_filter_option_button_item_selected"]
-[connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Adjustments/Opacity/OpacitySlider" to="UI" method="_on_opacity_slider_value_changed"]
+[connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/Downscale/ResolutionSlider" to="UI" method="_on_resolution_slider_value_changed"]
+[connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/StretchX/ScaleXSlider" to="UI" method="_on_scale_x_slider_value_changed"]
+[connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/StretchY/ScaleYSlider" to="UI" method="_on_scale_y_slider_value_changed"]
+[connection signal="item_selected" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/HBoxContainer/TextureFilterOptionButton" to="UI" method="_on_texture_filter_option_button_item_selected"]
+[connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Effects/ImageProperties/VBoxContainer/Opacity/OpacitySlider" to="UI" method="_on_opacity_slider_value_changed"]
 [connection signal="item_selected" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ShadersMenu/ShaderList" to="UI" method="_on_shader_list_item_selected"]
 [connection signal="item_selected" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ParametersContainer/Parameter/Option" to="UI" method="_on_option_item_selected"]
 [connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/ShaderParameters/VBoxContainer/ParametersContainer/Parameter2/LensSlider" to="UI" method="_on_lens_slider_value_changed"]
@@ -3360,7 +3385,6 @@ metadata/_tab_index = 2
 [connection signal="value_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Ghosting/VBoxContainer/FadeTime/GhostingFadeOutSlider" to="UI" method="_on_ghosting_fade_out_slider_value_changed"]
 [connection signal="toggled" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer/BezelToggleButton" to="UI" method="_on_bezel_toggle_button_toggled"]
 [connection signal="toggled" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer3/BezelReflectionButton" to="UI" method="_on_bezel_reflection_button_toggled"]
-[connection signal="item_selected" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Bezel/VBoxContainer/HBoxContainer2/OptionButton" to="UI" method="_on_option_button_item_selected"]
 [connection signal="item_selected" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Theme/ThemeButton" to="UI" method="_on_theme_button_item_selected"]
 [connection signal="color_changed" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Theme/VBoxContainer/Background/Color/BGColorPickerButton" to="UI" method="_on_bg_color_picker_button_color_changed"]
 [connection signal="toggled" from="UI/MainSidePanel/MarginContainer/ScrollContainer/ListSections/Window/VBoxContainer/Fullscreen/FullscreenButton" to="UI" method="_on_fullscreen_button_toggled"]

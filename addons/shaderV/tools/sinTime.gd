@@ -30,13 +30,17 @@ func _get_input_port_name(port: int):
 			return "speed"
 		1:
 			return "amplitude"
-
+		_:
+			return "" #return empty of the match type Godot4.7 Fix to Not all code paths return a value for enums
+	
 func _get_input_port_type(port: int):
 	match port:
 		0:
 			return VisualShaderNode.PORT_TYPE_SCALAR
 		1:
 			return VisualShaderNode.PORT_TYPE_SCALAR
+		_:
+			return 0
 
 func _get_output_port_count() -> int:
 	return 1

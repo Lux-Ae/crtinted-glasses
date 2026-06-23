@@ -3,7 +3,7 @@ extends TextureRect
 #@export var listening_to_signal :String = ""
 
 
-@export var parameter : ImageViewer.filters = 0
+@export var parameter : ImageViewer.filters = ImageViewer.filters.CRT
 
 const SWITCH_OFF = preload("res://resources/textures/switch_off.tres")
 const SWITCH_ON = preload("res://resources/textures/switch_on.tres")

@@ -55,16 +55,17 @@ const OPEN_IMAGE = preload("uid://d2v1lk88msv5")
 @onready var minimap_preview: TextureRect = %Preview
 #@onready var zoom_control:= %CurrentZoom
 
-@onready var gallery_mode: Control = $"../GalleryMode/GalleryBG"
 
+@onready var gallery_mode: CanvasLayer = %GalleryMode
+@onready var gallery_bg: PanelContainer = %GalleryBG
 
 
 @onready var file_reload_timer: Timer = %FileReloadTimer
 @onready var clipboard_monitor_timer: Timer = %ClipboardMonitorTimer
 
-@onready var theme_group = [menu_side_panel,right_panel,help,parallax_settings,gallery_mode,navigation_panel] #about dialog should be always readable
+@onready var theme_group = [menu_side_panel,right_panel,help,parallax_settings, gallery_bg,navigation_panel] #about dialog should be always readable
 #@onready var hide_group = [settings,help,bottom_status_bar,notifications,switch_status,minimap] #parallax_settings not ready yet, right_panel
-@onready var hide_group = [menu_side_panel,help,bottom_status_bar,switch_status,minimap,gallery_mode,navigation_panel] #parallax_settings not ready yet, right_panel skip notifications
+@onready var hide_group = [menu_side_panel,help,bottom_status_bar,switch_status,minimap,navigation_panel]  #parallax_settings not ready yet, right_panel skip notifications , gallery_mode,
 
 #Subsections
 @onready var desktop_capture: FoldableContainer = %DesktopCapture
@@ -301,7 +302,12 @@ func _on_folder_pressed() -> void:
 
 
 func _on_color_correction_option_button_item_selected(index: int) -> void:
-	var color_correction_texture = load(Assets.gradient_list[index])
+	var path = Assets.gradient_list[index]
+	var color_correction_texture : Texture
+	if "luts" in path.to_lower() and not "res://" in path.to_lower():
+		color_correction_texture = System.import_3d_texture_from_image(path,8,8)
+	else:
+		color_correction_texture = load(Assets.gradient_list[index])
 	vfx.environment.adjustment_color_correction = color_correction_texture
 	if not color_correction_texture is Texture3D:
 		color_correction_preview.show()
@@ -440,10 +446,6 @@ func _on_bezel_toggle_button_toggled(toggled_on: bool) -> void:
 func _on_bezel_reflection_button_toggled(toggled_on: bool) -> void:
 	bezel_container.reflection_visible = toggled_on
 
-
-func _on_option_button_item_selected(index: int) -> void:
-	bezel_container.stretch = index
-
 func _on_bezel_texture_button_pressed() -> void:
 	#var dialog = OPEN_IMAGE.instantiate()
 	#add_child(dialog)
@@ -460,6 +462,7 @@ func _on_screenshot_prefix_text_submitted(new_text: String) -> void:
 
 func _on_hdr_check_button_toggled(toggled_on: bool) -> void:
 	get_viewport().use_hdr_2d = toggled_on
+	get_window().hdr_output_requested = toggled_on
 
 
 func _on_help_button_pressed() -> void:

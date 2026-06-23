@@ -3,7 +3,13 @@
 [ext_resource type="Script" uid="uid://djp7iul3th7mv" path="res://menus/dialogs/about.gd" id="1_cs1ja"]
 [ext_resource type="PackedScene" uid="uid://d0j87n3k6kw3k" path="res://menus/dialogs/third_party.tscn" id="1_kg7uw"]
 [ext_resource type="PackedScene" uid="uid://cn22desxyq5xp" path="res://menus/help.tscn" id="2_8as0a"]
+[ext_resource type="Texture2D" uid="uid://bikotd3lb48qr" path="res://ui/icons/app/v3_vhs_minimap.png" id="3_yadqo"]
 [ext_resource type="PackedScene" uid="uid://u3jfaofoehh1" path="res://menus/manual.tscn" id="4_37a6e"]
+[ext_resource type="Script" uid="uid://dee0xy1rqynic" path="res://menus/dialogs/app_name.gd" id="4_ecbyh"]
+[ext_resource type="PackedScene" uid="uid://didophvkm2wmx" path="res://menus/dialogs/changelog.tscn" id="5_7obi7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yadqo"]
+font_size = 24
 
 [node name="About" type="AcceptDialog" unique_id=1346299564]
 own_world_3d = true
@@ -34,14 +40,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 0
+current_tab = 1
 
 [node name="Help" parent="Control/TabContainer" unique_id=158037319 instance=ExtResource("2_8as0a")]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="About CRTintedGlasses" type="MarginContainer" parent="Control/TabContainer" unique_id=456759935]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 12
@@ -49,8 +55,26 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 metadata/_tab_index = 1
 
-[node name="ThisSoftware" type="TextEdit" parent="Control/TabContainer/About CRTintedGlasses" unique_id=189690871]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TabContainer/About CRTintedGlasses" unique_id=2110632947]
 layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/TabContainer/About CRTintedGlasses/VBoxContainer" unique_id=946784360]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="TextureRect" type="TextureRect" parent="Control/TabContainer/About CRTintedGlasses/VBoxContainer/HBoxContainer" unique_id=1242256332]
+layout_mode = 2
+texture = ExtResource("3_yadqo")
+
+[node name="AppName" type="Label" parent="Control/TabContainer/About CRTintedGlasses/VBoxContainer/HBoxContainer" unique_id=1568718525]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_yadqo")
+script = ExtResource("4_ecbyh")
+
+[node name="ThisSoftware" type="TextEdit" parent="Control/TabContainer/About CRTintedGlasses/VBoxContainer" unique_id=189690871]
+layout_mode = 2
+size_flags_vertical = 3
 text = "CRTinted Glasses 
 Copyright (c) 2025 - present Lux-Ae
 
@@ -68,3 +92,6 @@ metadata/_tab_index = 2
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
+
+[node name="Changelog" parent="Control/TabContainer" unique_id=278394374 instance=ExtResource("5_7obi7")]
+layout_mode = 2

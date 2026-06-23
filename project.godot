@@ -16,7 +16,7 @@ config/version="1.6.0"
 run/main_scene="uid://8x4t7473uuf5"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="CRTinted_glasses"
-config/features=PackedStringArray("4.6", "Mobile")
+config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
 config/icon="uid://cm7g8r6im0w1u"
@@ -50,7 +50,7 @@ window/size/viewport_height=960
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/ReorderableContainer/plugin.cfg", "res://addons/Todo_Manager/plugin.cfg", "res://addons/keychain/plugin.cfg")
+enabled=PackedStringArray("res://addons/ReorderableContainer/plugin.cfg", "res://addons/Todo_Manager/plugin.cfg", "res://addons/keychain/plugin.cfg", "res://addons/markdownlabel/plugin.cfg")
 
 [gui]
 
@@ -352,10 +352,6 @@ reset_slider={
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":2,"canceled":false,"pressed":false,"double_click":false,"script":null)
 ]
 }
-pixel_downscale_viewport={
-"deadzone": 0.2,
-"events": []
-}
 transparent_background_toggle={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":66,"key_label":0,"unicode":98,"location":0,"echo":false,"script":null)
@@ -381,6 +377,26 @@ always_on_top={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":true,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":84,"key_label":0,"unicode":84,"location":0,"echo":false,"script":null)
 ]
 }
+pixel_downscale_viewport={
+"deadzone": 0.2,
+"events": []
+}
+next_shader={
+"deadzone": 0.2,
+"events": []
+}
+previous_shader={
+"deadzone": 0.2,
+"events": []
+}
+random_shader={
+"deadzone": 0.2,
+"events": []
+}
+obs_virtual_camera_toggle={
+"deadzone": 0.2,
+"events": []
+}
 
 [input_devices]
 
@@ -396,9 +412,14 @@ common/physics_ticks_per_second=5
 [rendering]
 
 textures/canvas_textures/default_texture_filter=3
+rendering_device/driver.windows="d3d12"
 textures/vram_compression/import_etc2_astc=true
 textures/webp_compression/compression_method=4
 textures/webp_compression/lossless_compression_factor=80.0
 anti_aliasing/quality/use_debanding=true
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 viewport/transparent_background=true
+
+[threading]
+
+worker_pool/low_priority_thread_ratio=0.21

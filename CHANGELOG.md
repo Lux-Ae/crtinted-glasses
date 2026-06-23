@@ -9,32 +9,50 @@ Versioning MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
-- Configure additional shader stack parameters and order
+- Configure additional shader stack parameters and order.
+- Shader Presets.
+- App presets.
+- User Folders.
+
+## 1.6.0 - 2026-06-
 
 ### Added
 
-- Buttons for viewing Next,Previous and Random shader.
-- Quick access to OBS Virtual Camera for easy mirroring.
-- Color Adjustments (LUT and Gradients) preview gallery.
-- Settings menu for more complex options that the side panel can't fit.
 - Hotkey Remapping in the Settings menu.
-- Default Theme with alternative sliders.
-- Black Theme, items less cramped and more clearly separated.
+- Buttons for viewing Next,Previous and Random Shader selection.
+- Buttons for viewing Next,Previous and Random ColorCorrection selection.
+- One button access to OBS Virtual Camera for easier mirroring.
+- Navigation bar for images.
+- Faster Gallery image loading and navigation.
+- Shader Gallery preview and selection for current image.
+- Color Adjustments (LUT and Gradients) preview gallery.
+- Settings window for more complex options that the side panel can't fit.
+- Default Theme alternative with thick bars instead of sliders.
+- New Themes, items are less cramped and more clearly separated.
+- Search box when selecting Shaders (exact search terms) and Color Correction (fuzzy search).
+- Screen reflection overlay from any custom image (separate from Bezel Reflections).
+- Show this CHANGELOG in the Help menu tabs.
 
 ### Changed
 
-- Godot Engine version updated to 4.6.3 bringing Bloom rendering changes.
+- Bloom rendering changes due to Godot Engine version updated to version 4.6.
 - Notification popups always show what is activated, even when interface is hidden.
 - Default Fit Image setting to Fit Height (previously Fit Width).
+- Fit Image NONE setting renamed to Fit Image KEEP_ZOOM.
 - Default Saturation to 1.0 in Color Adjustments (previously 1.15).
-- Misc. UI changes like spacing, separators and ordering.
+- Assorted Themes/UI changes like spacing, separators and ordering.
 - Some Hokeys not responding as expected.
+- HDR support from GodotEngine v4.7 implementation, mostly concerning to Bloom and ToneMapers.
+- Help menu font color is more visible, no longer dim gray.
 
 ### Fixed
 
 - Drag and drop one image folder should now open correctly.
 - Stretching now stretches equally to both sides, previously pivot was to top left corner.
 - Gallery View crashed when navigating a second image folder.
+- Spinbox input keeping focus after entering a value making harder to use all other shortcuts.
+- Hiding/showing settings panel while using Diettiramisu theme resized incorrectly after showing.
+- Shader parameters should should with their default values in sliders, previously it showed 0 or disabled for all.
 
 ## 1.5.1 - 2026-03-02
 
@@ -42,7 +60,7 @@ Versioning MAJOR.MINOR.PATCH
 - Transparent background being blocked by a black square from unused feature.
 
 ### Known Issues
-- Transparent background shows black canvas when combined new Shader Layers.
+- Transparent background shows black canvas when combined with new Shader Layers.
 
 ## 1.5.0 - 2026-03-02
 

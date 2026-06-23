@@ -96,9 +96,10 @@ func load_text(path):
 	var content = file.get_as_text()
 	return content
 
-#func is_dir(path): #Redundant
-	#var dir :DirAccess
-	#return dir.dir_exists_absolute(path)
+func is_dir(path:String): #HACK Simpler from is_dir from Dirclass
+	if not path.get_extension():
+		true
+	else: false
 
 func list_dir_contents(path):
 	var dir = DirAccess.open(path)
@@ -179,6 +180,7 @@ static func image_to_texture(filepath :String):
 						texture.set_meta("path",filepath)
 						return texture
 				#else:
+					#return PLACEHOLDER
 					#var texture = load_image_incorrect_extension_fallback(filepath)
 
 #FAILED
@@ -246,11 +248,11 @@ func get_texture_pixels(texture:Texture):
 	return pixels
 	
 
-func resize_keep_aspect_ratio(img_size :Vector2, max_size:Vector2 = Vector2(96,96)):
+static func resize_keep_aspect_ratio(img_size :Vector2, max_size:Vector2 = Vector2(128,128)):
 	var ratio = min(max_size.x / img_size.x, max_size.y / img_size.y)
 	return Vector2(img_size.x*ratio, img_size.y*ratio)
 	
-func generate_thumbnail(image :Image) -> ImageTexture:
+static func generate_thumbnail(image :Image) -> ImageTexture:#TODO Should be made before images is texture
 	#var thumbnail_size = Vector2(64,64)
 	var resize_dimensions = resize_keep_aspect_ratio(image.get_size())
 	image.resize(resize_dimensions.x,resize_dimensions.y,Image.INTERPOLATE_LANCZOS)
@@ -361,16 +363,17 @@ func desktop_as_texture() -> ImageTexture:
 	#print(desktop_capture.get_format())
 	var start_texture_time = Time.get_ticks_msec()
 	
-	prints("capture_time:",start_texture_time - start_time)
+#prints("capture_time:",start_texture_time - start_time)
 	desktop_capture.resize(desktop_capture.get_width() * capture_desktop_scale,desktop_capture.get_height()* capture_desktop_scale, capture_desktop_downscale_filtering)
-	var desktop_texture = ImageTexture.create_from_image(desktop_capture)
+	var desktop_texture := ImageTexture.create_from_image(desktop_capture)
 	#desktop_texture.update(desktop_capture)
 	
 	var end_time = Time.get_ticks_msec()
 	#prints("capture_to_texture:",end_time - start_texture_time)
 	#prints("total_texture_time:",end_time - start_time)
 	average_frametime = (average_frametime + (end_time - start_time) )/2
-	prints("avg:", average_frametime)
+	
+#prints("avg:", average_frametime)
 	return desktop_texture
 	
 func capture_desktop_custom_command():
@@ -440,10 +443,30 @@ func import_3d_texture_from_path(path,width = 33,height = 33,depth = 33):
 	image_texture_3d.create(Image.FORMAT_RGBA8,width,height,depth,false,import_data.data)
 	return image_texture_3d
 	
-func import_3d_texture_from_image(image,width = 33,height = 33,depth = 33):
-	var import_data = image
+#func import_3d_texture_from_image(image_atlas,width = 33,height = 33,depth = 33):
+func import_3d_texture_from_image(image_path : String, rows : int, columns : int):
+	#print(image_path)
+	var image_atlas = Image.load_from_file(image_path)
+	var image_format = image_atlas.get_format()
+	var image_atlas_size = image_atlas.get_size()
+	var width = image_atlas_size.x / columns
+	var height = image_atlas_size.y / rows
+
+	var image_data := []
+	var slice_size = Vector2i(width,height)
+	var offset = Vector2i(0,0)
+	for y in rows:
+		for x in columns:
+			offset.x = width * x
+			offset.y = height * y
+			var slice : Image = image_atlas.get_region(Rect2i(offset,slice_size))
+			image_data.append(slice)
+
+	var depth = image_data.size()
 	var image_texture_3d = ImageTexture3D.new()
-	image_texture_3d.create(Image.FORMAT_RGBA8,width,height,depth,false,import_data.data)
+	#image_texture_3d.create(Image.FORMAT_RGBA8,width,height,depth,false,image_data)
+	image_texture_3d.create(image_format,width,height,depth,false,image_data)
+	#ResourceSaver.save(image_texture_3d,"res://"+generic_filename("res"),)
 	return image_texture_3d
 
 static func flatten_dictionary_values_only(dictionary):

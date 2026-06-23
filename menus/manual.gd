@@ -4,7 +4,8 @@ var path = "res://manual"
 
 @onready var topic_list: VBoxContainer = $SplitContainer/ScrollContainer/TopicList
 @onready var topic_text: VBoxContainer = $SplitContainer/ScrollContainer2/TopicText
-@onready var text_file_display: TextEdit = $SplitContainer/ScrollContainer2/TopicText/TextFileDisplay
+#@onready var text_file_display: TextEdit = $SplitContainer/ScrollContainer2/TopicText/TextFileDisplay
+@onready var text_file_display: MarkdownLabel = $SplitContainer/ScrollContainer2/TopicText/MarkdownLabel
 
 func _ready() -> void:
 	list_help_topics(path)
@@ -34,5 +35,6 @@ func list_help_topics(path):
 func display_manual_text(file):
 	var text_file = FileAccess.open(file,FileAccess.READ)
 	var text = text_file.get_as_text()
-	text_file_display.text = text
+	#text_file_display.text = text
+	text_file_display.markdown_text = text
 	

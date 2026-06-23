@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b48kabthk06f5"]
+
+[ext_resource type="Script" uid="uid://c13axdr0aa7nh" path="res://menus/buttons/list_controls.gd" id="1_d33b8"]
+
+[node name="ListControls" type="BoxContainer" unique_id=1655704519]
+offset_right = 121.0
+offset_bottom = 23.0
+script = ExtResource("1_d33b8")
+
+[node name="Previous" type="Button" parent="." unique_id=1523848812]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "<"
+
+[node name="Next" type="Button" parent="." unique_id=493552674]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = ">"
+
+[node name="Random" type="Button" parent="." unique_id=274813591]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Random"

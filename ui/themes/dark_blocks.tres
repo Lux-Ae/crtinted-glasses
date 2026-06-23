@@ -2,6 +2,7 @@
 
 [ext_resource type="FontVariation" uid="uid://bydtiopnys8v4" path="res://ui/themes/default/default_bold.tres" id="1_pyndg"]
 [ext_resource type="FontVariation" uid="uid://cxa4wlxwwdpm2" path="res://ui/themes/default/default_thin.tres" id="2_g45g7"]
+[ext_resource type="StyleBox" uid="uid://cded05i7aiu0i" path="res://ui/styleboxes/navigation_bar_rounded.tres" id="3_7tfkw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l84ts"]
 bg_color = Color(0.24840015, 0.24840018, 0.24840012, 1)
@@ -11,6 +12,13 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 expand_margin_top = 2.0
 expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yjhq"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_trpas"]
 
@@ -98,6 +106,8 @@ bg_color = Color(0.0768358, 0.07683582, 0.076835774, 1)
 
 [resource]
 Button/styles/normal = SubResource("StyleBoxFlat_l84ts")
+Card/base_type = &"Button"
+Card/styles/normal = SubResource("StyleBoxFlat_2yjhq")
 CheckButton/colors/button_unchecked_color = Color(1, 1, 1, 1)
 FoldableContainer/font_sizes/font_size = 18
 FoldableContainer/fonts/font = ExtResource("1_pyndg")
@@ -112,6 +122,8 @@ Label/colors/font_color = Color(0.7750634, 0.7750634, 0.7750633, 1)
 Label/font_sizes/font_size = 17
 Label/fonts/font = ExtResource("2_g45g7")
 LineEdit/styles/focus = SubResource("StyleBoxFlat_0pd53")
+NavigationBar/base_type = &"PanelContainer"
+NavigationBar/styles/panel = ExtResource("3_7tfkw")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_6tjce")
 PopupPanel/styles/panel = SubResource("StyleBoxFlat_trpas")
 TabContainer/colors/font_hovered_color = Color(0.571438, 0.8370005, 0.9608665, 1)

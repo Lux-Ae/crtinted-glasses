@@ -1,12 +1,140 @@
 [gd_scene format=3 uid="uid://cn22desxyq5xp"]
 
+[ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="1_1coos"]
+[ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="2_pafvd"]
+[ext_resource type="Script" uid="uid://d0sin64i4v3op" path="res://addons/markdownlabel/header_formats/h2_format.gd" id="3_544go"]
+[ext_resource type="Script" uid="uid://dlok0dv1tq2bf" path="res://addons/markdownlabel/header_formats/h3_format.gd" id="4_uwqhn"]
+[ext_resource type="Script" uid="uid://bayuh2vafablg" path="res://addons/markdownlabel/header_formats/h4_format.gd" id="5_mltql"]
+[ext_resource type="Script" uid="uid://dfr1w7u3jgni3" path="res://addons/markdownlabel/header_formats/h5_format.gd" id="6_yalk0"]
+[ext_resource type="Script" uid="uid://bsi6dexoofpe6" path="res://addons/markdownlabel/header_formats/h6_format.gd" id="7_kmtil"]
+
+[sub_resource type="Resource" id="Resource_yc6lo"]
+resource_local_to_scene = true
+script = ExtResource("2_pafvd")
+
+[sub_resource type="Resource" id="Resource_mlvqu"]
+resource_local_to_scene = true
+script = ExtResource("3_544go")
+
+[sub_resource type="Resource" id="Resource_6nr6p"]
+resource_local_to_scene = true
+script = ExtResource("4_uwqhn")
+
+[sub_resource type="Resource" id="Resource_ira5e"]
+resource_local_to_scene = true
+script = ExtResource("5_mltql")
+
+[sub_resource type="Resource" id="Resource_pxihf"]
+resource_local_to_scene = true
+script = ExtResource("6_yalk0")
+
+[sub_resource type="Resource" id="Resource_uf7qu"]
+resource_local_to_scene = true
+script = ExtResource("7_kmtil")
+
+[sub_resource type="Resource" id="Resource_1coos"]
+resource_local_to_scene = true
+script = ExtResource("2_pafvd")
+
+[sub_resource type="Resource" id="Resource_pafvd"]
+resource_local_to_scene = true
+script = ExtResource("3_544go")
+
+[sub_resource type="Resource" id="Resource_544go"]
+resource_local_to_scene = true
+script = ExtResource("4_uwqhn")
+
+[sub_resource type="Resource" id="Resource_uwqhn"]
+resource_local_to_scene = true
+script = ExtResource("5_mltql")
+
+[sub_resource type="Resource" id="Resource_mltql"]
+resource_local_to_scene = true
+script = ExtResource("6_yalk0")
+
+[sub_resource type="Resource" id="Resource_yalk0"]
+resource_local_to_scene = true
+script = ExtResource("7_kmtil")
+
+[sub_resource type="Resource" id="Resource_kmtil"]
+resource_local_to_scene = true
+script = ExtResource("2_pafvd")
+
+[sub_resource type="Resource" id="Resource_50gek"]
+resource_local_to_scene = true
+script = ExtResource("3_544go")
+
+[sub_resource type="Resource" id="Resource_ovico"]
+resource_local_to_scene = true
+script = ExtResource("4_uwqhn")
+
+[sub_resource type="Resource" id="Resource_htx8q"]
+resource_local_to_scene = true
+script = ExtResource("5_mltql")
+
+[sub_resource type="Resource" id="Resource_d86y4"]
+resource_local_to_scene = true
+script = ExtResource("6_yalk0")
+
+[sub_resource type="Resource" id="Resource_5ptgk"]
+resource_local_to_scene = true
+script = ExtResource("7_kmtil")
+
+[sub_resource type="Resource" id="Resource_rsyf3"]
+resource_local_to_scene = true
+script = ExtResource("2_pafvd")
+
+[sub_resource type="Resource" id="Resource_t762h"]
+resource_local_to_scene = true
+script = ExtResource("3_544go")
+
+[sub_resource type="Resource" id="Resource_v8imr"]
+resource_local_to_scene = true
+script = ExtResource("4_uwqhn")
+
+[sub_resource type="Resource" id="Resource_44g2s"]
+resource_local_to_scene = true
+script = ExtResource("5_mltql")
+
+[sub_resource type="Resource" id="Resource_jvrun"]
+resource_local_to_scene = true
+script = ExtResource("6_yalk0")
+
+[sub_resource type="Resource" id="Resource_3gjku"]
+resource_local_to_scene = true
+script = ExtResource("7_kmtil")
+
+[sub_resource type="Resource" id="Resource_gcp28"]
+resource_local_to_scene = true
+script = ExtResource("2_pafvd")
+
+[sub_resource type="Resource" id="Resource_g0sju"]
+resource_local_to_scene = true
+script = ExtResource("3_544go")
+
+[sub_resource type="Resource" id="Resource_6afui"]
+resource_local_to_scene = true
+script = ExtResource("4_uwqhn")
+
+[sub_resource type="Resource" id="Resource_6npiq"]
+resource_local_to_scene = true
+script = ExtResource("5_mltql")
+
+[sub_resource type="Resource" id="Resource_ws4pn"]
+resource_local_to_scene = true
+script = ExtResource("6_yalk0")
+
+[sub_resource type="Resource" id="Resource_ec53o"]
+resource_local_to_scene = true
+script = ExtResource("7_kmtil")
+
 [node name="MarginContainer" type="MarginContainer" unique_id=134134791]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 12
+theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
@@ -16,248 +144,243 @@ layout_mode = 2
 
 [node name="Help" type="VBoxContainer" parent="ScrollContainer" unique_id=409351352]
 layout_mode = 2
-theme_override_constants/separation = 8
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
 metadata/_tab_index = 0
 
-[node name="Label8" type="Label" parent="ScrollContainer/Help" unique_id=694044583]
+[node name="Opening" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=977588610]
+custom_minimum_size = Vector2(0, 404)
 layout_mode = 2
-text = "Currently png, jpg, and webp static images are supported,
-Animated GIF and svg compatibility exists but its limited, GIFs with more than 256 frames can cause issues and incorrect image extensions won't open."
+size_flags_vertical = 3
+mouse_filter = 1
+bbcode_enabled = true
+script = ExtResource("1_1coos")
+markdown_text = "##Opening Images
 
-[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/Help" unique_id=1690902123]
-layout_mode = 2
+Currently png, jpg, and webp static images are supported, images with incorrect extensions won't be loaded.
+Animated GIF and svg compatibility is not guaranteed, GIFs with more than 256 frames can cause issues and incorrect image extensions won't open.
 
-[node name="Label25" type="Label" parent="ScrollContainer/Help" unique_id=542598365]
-layout_mode = 2
-text = "OPENING IMAGES"
+### Drag and Drop
+Drag and drop an images or folders with images into the window to view them.
 
-[node name="Label12" type="Label" parent="ScrollContainer/Help" unique_id=1956601076]
-layout_mode = 2
-text = "Drag and drop an images into the window to view them.
-"
+###With the file explorer
+You can use the buttons in the **Open** panel or use the following shortcuts.
+- Control+O = Open one or more images
+- Shift+O = Open folder containing the images
 
-[node name="Label18" type="Label" parent="ScrollContainer/Help" unique_id=794811341]
-layout_mode = 2
-text = "With the file explorer"
-
-[node name="Label30" type="Label" parent="ScrollContainer/Help" unique_id=979722100]
-layout_mode = 2
-text = "Control+O = Open one or more images"
-
-[node name="Label29" type="Label" parent="ScrollContainer/Help" unique_id=1315504036]
-layout_mode = 2
-text = "Shift+O = Open folder containing the images
-"
-
-[node name="Label31" type="Label" parent="ScrollContainer/Help" unique_id=1773121298]
-layout_mode = 2
-text = "Starting the app from the terminal (Linux only)"
+###Starting the app from the terminal (Linux only)"
+h1 = SubResource("Resource_yc6lo")
+h2 = SubResource("Resource_mlvqu")
+h3 = SubResource("Resource_6nr6p")
+h4 = SubResource("Resource_ira5e")
+h5 = SubResource("Resource_pxihf")
+h6 = SubResource("Resource_uf7qu")
+enable_checkbox_clicks = false
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
 [node name="Label32" type="LineEdit" parent="ScrollContainer/Help" unique_id=417561093]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = " > path/to/crtinted_glasses.x86_64 -- --input . #Open current folder"
 editable = false
 
 [node name="Label33" type="LineEdit" parent="ScrollContainer/Help" unique_id=1864616712]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = " > path/to/crtinted_glasses.x86_64 -- --input ./myfolder1 ./myfolder2 #Multiple folders"
 editable = false
 
 [node name="Label34" type="LineEdit" parent="ScrollContainer/Help" unique_id=976049253]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = " > path/to/crtinted_glasses.x86_64 -- --input ./myimage1.gif ./myimage2.png #One or Multiple files"
 editable = false
 
 [node name="Label35" type="Label" parent="ScrollContainer/Help" unique_id=1560151162]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = "Or using xargs to pass image list, path/to/crtinted_glasses.x86_64 -- --input  #Should work (mostly)"
 
 [node name="HSeparator2" type="HSeparator" parent="ScrollContainer/Help" unique_id=995654559]
 layout_mode = 2
 
-[node name="Label44" type="Label" parent="ScrollContainer/Help" unique_id=236631731]
+[node name="Mirroring" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=2142368192]
+custom_minimum_size = Vector2(0, 672)
 layout_mode = 2
-text = "OTHER SOURCES"
+mouse_filter = 1
+bbcode_enabled = true
+script = ExtResource("1_1coos")
+markdown_text = "##Mirroring and Monitoring Other Sources
 
-[node name="Label40" type="Label" parent="ScrollContainer/Help" unique_id=1381591049]
-layout_mode = 2
-text = "W = Toggle desktop screen capture / mirroring (Linux X11, Windows, Mac requires permissions, no Wayland support yet)
+You can clone the desktop and apply effects in real time\\* to any application with the provided methods. 
+	*Some effects are more taxing than others and delay can vary depending on such load.
+
+- Switch to use Virtual Camera streams as source (Linux, MacOS).
+	Intended to receive OBS Studio Virtual Camera stream as workaround for Wayland permissions ,but also enabled OBS in X11.
+
+	Using OBS Studio allows you to send single game windows to CRTinted and enables fullscreen use in single screen setups, at the cost of higher CPU usage and latency.
+
+- Ctrl+Shift+I = Mouse click passthrough, bypasses CRTinted when set Always on Top/Fullscreen and sends clicks to the application behind.
+
+- W = Toggle desktop screen capture / mirroring (Linux X11, Windows, Mac requires permissions, this method is not available in Wayland )
    * it can create a feedback loop if this is application is on the center so try to resize and reposition it first
     Due to the nature of the capture, there is a frame+ of delay,
-    It can also be setup to mirror from another screen in a dual screen setup *UNTESTED"
+    It can also be setup to mirror from another screen in a dual screen setup *UNTESTED
 
-[node name="Label46" type="Label" parent="ScrollContainer/Help" unique_id=1733428532]
-layout_mode = 2
-text = "Ctrl + V = Paste an image from clipboard, same image format limitations apply"
+- Ctrl + V = Paste an image from clipboard, same image format limitations apply
 
-[node name="Label45" type="Label" parent="ScrollContainer/Help" unique_id=1166813795]
-layout_mode = 2
-text = "Switch to monitor clipboard for images (like Image editors selection, copy file from File Explorers work too) 
-so copying to clipboard in that application with monitoring enabled should show the image in CRTinted Glasses"
+- Switch to monitor clipboard for images (like Image editors selection, copy file from File Explorers can work too) , so copying to clipboard in that application with monitoring enabled should show the image inside CRTinted Glasses.
 
-[node name="Label47" type="Label" parent="ScrollContainer/Help" unique_id=1959310802]
-layout_mode = 2
-text = "Switch to monitor a saved image file after opening it inside CRTinted once per OPENING IMAGES section"
-
-[node name="Label52" type="Label" parent="ScrollContainer/Help" unique_id=2069870417]
-layout_mode = 2
-text = "Switch to use Virtual Camera streams as source (Linux, MacOS).
-	Intended to receive OBS Studio local stream as workaround for Wayland permissions ,but also access OBS features in X11.
-	Using OBS Studio allows you to send single game windows to CRTinted and enables fullscreen use in single screen setups,
-at the cost of significantly higher CPU usage.
-Ctrl+Shift+I = Mouse click passthrough, bypasses CRTinted when set Always on Top/Fullscreen and sends clicks to the application behind."
+- Switch to monitor a saved image file after opening it inside CRTinted once per OPENING IMAGES section."
+h1 = SubResource("Resource_1coos")
+h2 = SubResource("Resource_pafvd")
+h3 = SubResource("Resource_544go")
+h4 = SubResource("Resource_uwqhn")
+h5 = SubResource("Resource_mltql")
+h6 = SubResource("Resource_yalk0")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
 [node name="HSeparator5" type="HSeparator" parent="ScrollContainer/Help" unique_id=2079226126]
 layout_mode = 2
 
-[node name="Label27" type="Label" parent="ScrollContainer/Help" unique_id=900243885]
+[node name="ShadersEffects" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=1111654653]
+custom_minimum_size = Vector2(0, 704)
+custom_maximum_size = Vector2(900, -1)
 layout_mode = 2
-text = "FILTERS"
+mouse_filter = 1
+bbcode_enabled = true
+script = ExtResource("1_1coos")
+markdown_text = "##Shaders , Bezels and Effects
 
-[node name="Label19" type="Label" parent="ScrollContainer/Help" unique_id=1244195442]
-layout_mode = 2
-text = "1 or SPACE or LClick = Show / Hide Image with Shader vs Original Image, keeps Postprocessing and Shader Overlays on both"
+CRTinted Glasses can have many effects active independent of others so you can mix and match according to your liking.
 
-[node name="Label20" type="Label" parent="ScrollContainer/Help" unique_id=878637618]
-layout_mode = 2
-text = "2 = Toggle First Screen Shader (overlay) currently (GB Palette recolor)"
+- *Shaders* have many properties built in, and can be imported from a custom folder, so you can write your own.
 
-[node name="Label21" type="Label" parent="ScrollContainer/Help" unique_id=805838172]
-layout_mode = 2
-text = "3 or D = Toggle DOT Matrix for original image only"
+- *Screen Shader Overlays* applied over the shader above, the way it works is slightly different, anything under the oveerlay is distorted accordingly, each new layer adds delay and requires more performance.
 
-[node name="Label22" type="Label" parent="ScrollContainer/Help" unique_id=2017023581]
-layout_mode = 2
-text = "4 or B = Bloom"
+- *Bloom* Intensity can be customized or disabled entirely.
 
-[node name="Label23" type="Label" parent="ScrollContainer/Help" unique_id=1939779734]
-layout_mode = 2
-text = "5 = Enable Color Correction and adjustments for both images"
+- *Color Correction* can recolor the output with LUT files (png,webp only many freely available on the web) and built in gradients.
 
-[node name="Label39" type="Label" parent="ScrollContainer/Help" unique_id=889297662]
-layout_mode = 2
-text = "6 or P = WORK IN PROGRESS Show Images as parallax layers starting from current image and onwards"
+- *Bezel Reflection and Screen Reflection Overlays* can be a custom image with settings for fitting the screen and stretching, each effect impacts performance differently.
 
-[node name="Label43" type="Label" parent="ScrollContainer/Help" unique_id=640205305]
-layout_mode = 2
-text = "7 = Toggle Ghosting"
+- *Ghosting* Warning! can simulate some form of screen persistence and low refresh rate and color bleed, but needs Bloom to be set to minimum or disabled, and some combinations can lead to fast pulsating flashes.
 
-[node name="Label53" type="Label" parent="ScrollContainer/Help" unique_id=1953807979]
-layout_mode = 2
-text = "0 = Toggle Bezel overlay"
 
-[node name="Label54" type="Label" parent="ScrollContainer/Help" unique_id=205240743]
-layout_mode = 2
-text = "Numpad 0 = Disables all 9 Additional Shader Overlays"
+- 1 / SPACE / LClick = Show / Hide Image with Shader vs Original Image.
+- 2 = Toggle First Screen Shader Overlay default (GB Palette recolor)
+- 3 or D = Toggle DOT Matrix for original image only
+- 4 = Bloom
+- 5 = Enable Color Correction and adjustments for both images
+- 6 or P = Show Images as parallax layers starting from current image and onwards WORK IN PROGRESS.
+- 7 = Toggle Ghosting.
+- 0 = Toggle Bezel overlay"
+h1 = SubResource("Resource_kmtil")
+h2 = SubResource("Resource_50gek")
+h3 = SubResource("Resource_ovico")
+h4 = SubResource("Resource_htx8q")
+h5 = SubResource("Resource_d86y4")
+h6 = SubResource("Resource_5ptgk")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
-[node name="Label55" type="Label" parent="ScrollContainer/Help" unique_id=746443006]
+[node name="Label55" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=1126942367]
+custom_minimum_size = Vector2(0, 512)
+custom_maximum_size = Vector2(900, -1)
 layout_mode = 2
-text = "Numpad 1 to 9 = Enables additional Shader Overlays that can be stacked on top of each other, currently assigned.
+bbcode_enabled = true
+script = ExtResource("1_1coos")
+markdown_text = "Numpad 0 = Disables all 9 Additional Shader Overlays.
+Numpad 1 to 9 = Enables additional Shader Overlays that can be stacked on top of each other, currently assigned.
 Numpad1 = Pixelate
 Numpad2 = LED
-Numpad3 = Sobel Edge Detection, better looking on original image
+Numpad3 = Sobel Edge Detection, better looking on original image with no additional shaders, try it with Bloom.
 Numpad4 = CRT by henrique
-Numpad5 = DOT Matrix Work In Progress
+Numpad5 = DOT Matrix (Work In Progress)
 Numpad6 = ASCII
 Numpad7 = CRT All in one
 Numpad8 = Screen curvature only
 Numpad9 = CRT Luminance Default
 "
+h1 = SubResource("Resource_rsyf3")
+h2 = SubResource("Resource_t762h")
+h3 = SubResource("Resource_v8imr")
+h4 = SubResource("Resource_44g2s")
+h5 = SubResource("Resource_jvrun")
+h6 = SubResource("Resource_3gjku")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
 [node name="HSeparator" type="HSeparator" parent="ScrollContainer/Help" unique_id=1266926073]
 layout_mode = 2
 
-[node name="Label24" type="Label" parent="ScrollContainer/Help" unique_id=1786213063]
+[node name="ImageViewerNavigation" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=1853411934]
+custom_minimum_size = Vector2(0, 512)
+custom_maximum_size = Vector2(900, -1)
 layout_mode = 2
-text = "NAVIGATION"
+mouse_filter = 1
+bbcode_enabled = true
+script = ExtResource("1_1coos")
+markdown_text = "##Image View Navigation
 
-[node name="Label37" type="Label" parent="ScrollContainer/Help" unique_id=1582848210]
-layout_mode = 2
-text = "Left Click Drag = Move images /  Parallax without moving the camera (Required for Parallax and Ghosting)"
+- Left Click Drag = Move images /  Parallax without moving the camera (Required for Parallax and Ghosting)
 
-[node name="Label38" type="Label" parent="ScrollContainer/Help" unique_id=865275852]
-layout_mode = 2
-text = "Alt + G = Reset Image and Parallax position without moving the camera"
+- Alt + G = Reset Image and Parallax position without moving the camera
+- S  or H = Show/Hide settings and UI
+- F / Alt+Enter/ F11 = Fullscreen toggle
+- T = Toggle image to fit width, height or original size (zoom x1), or keep current zoom level always
+- C or Numpad \".\" = Center Image
+- Z / X  | Left  / Right | , / . | Mouse Side Buttons = Previous/next image
+- Shift + Previous/Next = Jump 10 images
+- M = Show thumbnail mode when more than one image is open, click to navigate to that image.
+- R = Rotate 45 degrees Clockwise
+- Alt + Left Click = Rotate with mouse
+- Alt + R = Reset Rotation
+- G + Mouse = Pan camera
+- MiddleClick + Mouse = Pan camera
+- Mouse Wheel = Zoom, zoom far enough and you break free all illusions
+- Numpad * = Reset zoom to x1 (Default is 2x when opening the app)
+- Numpad Plus or Minus = Zoom step +/- 0.25"
+h1 = SubResource("Resource_gcp28")
+h2 = SubResource("Resource_g0sju")
+h3 = SubResource("Resource_6afui")
+h4 = SubResource("Resource_6npiq")
+h5 = SubResource("Resource_ws4pn")
+h6 = SubResource("Resource_ec53o")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
 [node name="Label42" type="Label" parent="ScrollContainer/Help" unique_id=2028416975]
 visible = false
 layout_mode = 2
-text = "Ctrl + MouseWheel = Increase/Decrease image size while using Ghosting effect"
-
-[node name="Label41" type="Label" parent="ScrollContainer/Help" unique_id=187662962]
-layout_mode = 2
-text = "Alt + S = Reset Image Scale while using Ghosting effect"
-
-[node name="Label5" type="Label" parent="ScrollContainer/Help" unique_id=274854122]
-layout_mode = 2
-text = "S  or H = Show/Hide settings and UI"
-
-[node name="Label28" type="Label" parent="ScrollContainer/Help" unique_id=239346392]
-layout_mode = 2
-text = "F / Alt+Enter/ F11 = Fullscreen toggle"
-
-[node name="Label36" type="Label" parent="ScrollContainer/Help" unique_id=1114584222]
-layout_mode = 2
-text = "T = Toggle image to fit width, height or original size (zoom x1), or keep current zoom level always"
-
-[node name="Label4" type="Label" parent="ScrollContainer/Help" unique_id=793966870]
-layout_mode = 2
-text = "C or Numpad \".\" = Center Image"
-
-[node name="Label26" type="Label" parent="ScrollContainer/Help" unique_id=1776976379]
-layout_mode = 2
-text = "Z / X  | Left  / Right | , / . | Mouse Side Buttons = Previous/next image
-Shift + Previous/Next = Jump 10 images"
-
-[node name="Label56" type="Label" parent="ScrollContainer/Help" unique_id=328029087]
-layout_mode = 2
-text = "M = Show thumbnail mode when more than one image is open, click to navigate to that image."
-
-[node name="Label2" type="Label" parent="ScrollContainer/Help" unique_id=68186651]
-layout_mode = 2
-text = "R = Rotate 45 degrees Clockwise
-Alt + Left Click = Rotate with mouse
-Alt + R = Reset Rotation"
-
-[node name="Label6" type="Label" parent="ScrollContainer/Help" unique_id=705158470]
-layout_mode = 2
-text = "G + Mouse = Pan camera
-MiddleClick + Mouse = Pan camera"
-
-[node name="Label14" type="Label" parent="ScrollContainer/Help" unique_id=1308707692]
-layout_mode = 2
-text = "Mouse Wheell  = Zoom, zoom far enough and you break free all illusions"
-
-[node name="Label9" type="Label" parent="ScrollContainer/Help" unique_id=122105615]
-layout_mode = 2
-text = "Numpad * = Reset zoom to x1 (Default is 2x when opening the app)"
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
+text = "Ctrl + MouseWheel = Increase/Decrease image size while using Ghosting effect
+Alt + S = Reset Image Scale while using Ghosting effect"
 
 [node name="Label13" type="Label" parent="ScrollContainer/Help" unique_id=911596445]
 layout_mode = 2
-text = "Numpad Plus or Minus = Zoom step +/- 0.25"
-
-[node name="Label16" type="Label" parent="ScrollContainer/Help" unique_id=1432956321]
-layout_mode = 2
-text = "Right click over a slider = Reset to defaults"
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 
 [node name="Label17" type="Label" parent="ScrollContainer/Help" unique_id=755316591]
 layout_mode = 2
-text = "F1 = Show this window"
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
+text = "F1 = Show Help window"
 
 [node name="Label10" type="Label" parent="ScrollContainer/Help" unique_id=1336084112]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = "F5 = Reset sliders, recenter  positions, keeps images and filters"
 
 [node name="Label7" type="Label" parent="ScrollContainer/Help" unique_id=256581340]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = "F11 or Alt+Enter = Fullscreen toggle"
 
 [node name="Label15" type="Label" parent="ScrollContainer/Help" unique_id=1696072174]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = "F12 = Save screenshot to app folder"
 
 [node name="Label11" type="Label" parent="ScrollContainer/Help" unique_id=362501145]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = "Q = Quit"
 
 [node name="HSeparator4" type="HSeparator" parent="ScrollContainer/Help" unique_id=759943335]
@@ -265,14 +388,17 @@ layout_mode = 2
 
 [node name="Label48" type="Label" parent="ScrollContainer/Help" unique_id=832203185]
 layout_mode = 2
-text = "SLIDERS"
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
+text = "##Sliders"
 
 [node name="Label49" type="Label" parent="ScrollContainer/Help" unique_id=229765734]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = "Right Click over a slider = Reset to default Value"
 
 [node name="Label50" type="Label" parent="ScrollContainer/Help" unique_id=683186233]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = "Double Click over a slider = Manually input value"
 
 [node name="HSeparator6" type="HSeparator" parent="ScrollContainer/Help" unique_id=1905132914]
@@ -280,6 +406,7 @@ layout_mode = 2
 
 [node name="Label51" type="Label" parent="ScrollContainer/Help" unique_id=2126077570]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
 text = "To scroll down the panel you can click and drag up and down any text area.
 Using the mouse scroll wheel should work too.
 Optionally you can fold settings sections."

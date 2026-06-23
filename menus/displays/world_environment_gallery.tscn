@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://vs7dony83y4k"]
+
+[ext_resource type="Script" uid="uid://xrl4py8bqsdo" path="res://menus/displays/world_environment_gallery.gd" id="1_o3g6w"]
+[ext_resource type="PackedScene" uid="uid://dwtxv3ks5lo6u" path="res://experimental/world_environment_preview.tscn" id="2_gektl"]
+[ext_resource type="PackedScene" uid="uid://by4ynt4pvs21k" path="res://menus/widgets/reset_slider.tscn" id="3_xurer"]
+
+[node name="ColorCorrectionGallery" type="Control" unique_id=550090564]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+script = ExtResource("1_o3g6w")
+thumbnail_size = Vector2(320, 320)
+preview_container = ExtResource("2_gektl")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1555971358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=2013965648]
+layout_mode = 2
+
+[node name="List" type="FlowContainer" parent="MarginContainer/ScrollContainer" unique_id=2110262861]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=714060637]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Columns" type="HBoxContainer" parent="PanelContainer" unique_id=528867012]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/Columns" unique_id=457311067]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Preview Size"
+vertical_alignment = 1
+
+[node name="ThumbnailSize" parent="PanelContainer/Columns" unique_id=1043339041 instance=ExtResource("3_xurer")]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 128.0
+max_value = 512.0
+step = 16.0
+value = 256.0
+default_value = 256.0
+
+[connection signal="value_changed" from="PanelContainer/Columns/ThumbnailSize" to="." method="_on_thumbnail_size_value_changed"]

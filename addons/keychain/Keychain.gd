@@ -24,7 +24,7 @@ var ignore_ui_actions := true
 ## and the fourth for [InputEventJoypadMotion]s.
 var changeable_types: PackedByteArray = [true, true, true, true]
 ## The file path of the [code]config_file[/code].
-var config_path := "user://config.ini"
+var config_path := "user://shortcuts.cfg"
 ## Used to store the settings to the filesystem.
 var config_file: ConfigFile
 

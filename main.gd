@@ -1,6 +1,14 @@
 extends Control
 class_name ImageViewer
 
+@export var current_image: Resource
+@export var image_list: ResourceValue
+@export var index: ResourceValue
+var last_index = 0
+var images = []
+
+@export var jump_size: ResourceValue
+
 
 @onready var image_container: Control = %ImageContainer
 @onready var shaded_image: TextureRect = %ShadedImage
@@ -27,9 +35,9 @@ class_name ImageViewer
 @onready var clipboard_monitor_timer: Timer = %ClipboardMonitorTimer
 @onready var slideshow_timer: Timer = %SlideshowTimer
 
-var images = []
+
 var image_cache = []
-var index = 0
+
 
 var original_image_data : Image
 var downscale = false
@@ -51,24 +59,26 @@ var fit_window_current = FIT_WINDOW_TOGGLE.HEIGHT
 
 var drag_sensibility = 1
 
-var jump_size = 10
 
 @onready var layer_stack: Control = %LayerStack #HACK Do it right
 
 @onready var vfx: WorldEnvironment = %WorldEnvironment
-
-var thread : Thread
+#
+#var thread : Thread
 
 func _ready() -> void:
 	#thread = Thread.new()
 	#thread.start(_threaded_desktop_capture)
+	index.changed.connect(index_changed)
+	image_list.changed.connect(image_list_changed)
 	
 	get_viewport().disable_3d = true
 	Signals.paste.connect(paste)
 	Signals.camera_feed_enabled.connect(setup_image)
 	Signals.screen_shader_added.connect(add_shader_layer)
-	Signals.index_changed.connect(jump_to_image)
-	pivot_offset = get_window().size * 0.5
+	
+	pivot_offset_ratio = Vector2(0.5,0.5)
+	
 	images.append(shaded_image.texture)
 	get_window().files_dropped.connect(on_files_dropped)
 	#get_viewport().render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER #FIXME The root viewport hack breaks this
@@ -114,13 +124,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		System.allow_transparent_bg = not System.allow_transparent_bg
 	#var jump_direction = Input.get_axis("next_image","prev_image")
 	if Input.is_action_just_pressed("prev_image",true):
-		navigate_image_index(-1)
+		index.value -=1
 	if Input.is_action_just_pressed("prev_image_jump",true):
-		navigate_image_index(-jump_size)
+		index.value -= jump_size.value
 	if Input.is_action_just_pressed("next_image",true):
-		navigate_image_index(1)
+		index.value += 1
 	if Input.is_action_just_pressed("next_image_jump",true):
-		navigate_image_index(jump_size)
+		index.value +=jump_size.value
 		
 		
 	if event is InputEventMouseButton and event.button_index == 1 and event.double_click:
@@ -154,7 +164,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("gallery_view",true):
 		gallery_mode.visible = not gallery_mode.visible
 		if gallery_mode.visible:
-			Signals.new_notification.emit("Showing Gallery View")
+			Signals.new_notification.emit("Show Gallery View")
 		else:
 			Signals.new_notification.emit("Hide Gallery View")
 	if Input.is_action_just_pressed("parallax_toggle",true):
@@ -234,66 +244,72 @@ func on_files_dropped(files_dropped: PackedStringArray):
 	#if load_all_at_once:
 		#images = []
 		#load_all_images_at_once(files_dropped)
-	#if load_on_demand:
-	if not str(files_dropped[0]).get_extension(): #HACK Could be better for multi dirs drag
-		load_from_folder(files_dropped[0])
+	
+	if files_dropped.size() == 1:
+		if not str(files_dropped[0]).get_extension(): #HACK Could be better for multi dirs drag
+			load_from_folder(files_dropped[0])
+		else:
+			image_list.value = files_dropped as Array
+			load_first_available_image()
 	else:
-		images = files_dropped #/this is all reusable
-		Signals.open_request.emit(images) #TODO
-		#image_cache.clear()
-		#image_cache.resize(images.size())
+		image_list.value = files_dropped as Array
 		load_first_available_image()
+	#else:
+		#image_list.value.append_array(Array(files_dropped)[i]) #/this is all reusable
+		##Signals.open_request.emit(images) #TODO
+		##image_cache.clear()
+		##image_cache.resize(images.size())
+		#load_first_available_image()
 
 
 func parse_cli_arguments():
 	if System.cli_arguments and System.cli_arguments.has("--input"):
-		images.clear()
-		images = System.cli_arguments
-		images.erase("--input")
+		image_list.value.clear()
+		image_list.value = System.cli_arguments
+		image_list.value.erase("--input")
 		
-		if images.size() == 1:
+		if image_list.value.size() == 1:
 			#if images[0] == "-":
 				#images = OS.read_string_from_stdin()
-			if images[0] == ".":
+			if image_list.value[0] == ".":
 				var path = System.print_working_directory()
 				load_from_folder(path)
-			elif images[0].get_extension():
+			elif image_list.value[0].get_extension():
 				load_first_available_image()
-			elif System.get_absolute_path(images[0]):
-				var path = System.get_absolute_path(images[0])
+			elif System.get_absolute_path(image_list.value[0]):
+				var path = System.get_absolute_path(image_list.value[0])
 				load_from_folder(path)
 		else:
-			images = images.map(System.get_absolute_path)
+			image_list.value = image_list.value.map(System.get_absolute_path)
 			load_first_available_image()
 				
 func load_from_folder(path):
 	var dir_contents = System.list_dir_images(path)
-	images = dir_contents
+	image_list.value = dir_contents
 	Signals.open_request.emit(images)
 	load_first_available_image()
 
 
 func load_first_available_image():
-	index = 0
-	if images.is_empty():
+	index.value = 0
+	if image_list.value.is_empty():
 		use_placeholder_image()
 		Signals.new_notification.emit("Could not find supported images")
 		return
 	
-	if images.size() == 1:
-		if change_image(images[0],0):
-			use_placeholder_image()
-			Signals.new_notification.emit("Could not open image" + str(images[0]))
+	if image_list.value.size() == 1:
+		index.value = 0
+		change_image(index.value)
 		
-	elif images.size() > 1:
-		if change_image(images[index],index):
+	elif image_list.value.size() > 1:
+		if change_image(index.value):
 			use_placeholder_image()
-			index += 1
-		while change_image(images[index],index) and index < (images.size() -1):
-			Signals.new_notification.emit("Could not find supported image files" + str(images[0]))
-			index += 1
+			index.value += 1
+		while change_image(index.value) and index.value < (image_list.value.size() -1):
+			Signals.new_notification.emit("Could not find supported image files" + str(image_list.value[0]))
+			index.value += 1
 			use_placeholder_image()
-			change_image(images[index],index)
+			change_image(index.value)
 		#else: #FIXME Never reaches condition
 			#use_placeholder_image()
 			#Signals.new_notification.emit("Could not find images")
@@ -305,46 +321,45 @@ func use_placeholder_image():
 	original_image.pivot_offset_ratio = Vector2(0.5,0.5)
 	shaded_image.get_material().set_shader_parameter("tex",System.PLACEHOLDER)
 
-func load_all_images_at_once(path_array):
+func load_all_images_at_once(path_array): #Danger crash eats all RAM if many images
 	for i in path_array:
 		var load_img = System.image_to_texture(i)
 		if load_img:
 			images.append(load_img)
 	if not images.is_empty():
-		change_image(images[0],0)
-
-func load_image_on_demand(path,index):
-	var image = System.image_to_texture(path)
-	printt("Opening",path,index,images.size())
-	if image:
-		return image
-
+		change_image(0)
 	
-func change_image(new_image,new_index):
-	index = new_index
-	if new_image is Texture2D:
-		setup_image(new_image)
-
-	if new_image is String:
-		if images[index] == "":
-			return FAILED
-		#var image = search_image_cache(index)
-		#if image:
-			#return image
+func change_image(new_index):
+	var navigation_direction = sign(index.value - last_index)
+	var image_path = image_list.value[index.value]
+	#if System.is_dir(image_path):
+		#if navigation_direction == 0:
+			#index_changed(index.value + 1)
 		#else:
-		var image = load_image_on_demand(new_image,index)
-		if image:
-			#image_cache.set(index,new_image)
-			var file_data = str(image.get_meta("path","").get_file())
-			Signals.emit_signal("file_opened",file_data)
-			setup_image(image)
-		else:
-			Signals.new_notification.emit("Could not load file %s" % new_image)
-			images.set(index,"")
-			return FAILED
+			#index_changed(index.value + navigation_direction)
+	if image_path == "":
+		index.value += navigation_direction
+		return FAILED
 
-func search_image_cache(index : int): #TODO
-	if image_cache[index] != null:
+	var image = System.image_to_texture(image_path) #Known working
+	#printt("Opening",image_path,index.value,image_list.value.size())
+	
+	if image:
+		var file_data = str(image.get_meta("path","").get_file())
+		Signals.emit_signal("file_opened",file_data)
+		setup_image(image)
+		Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
+		last_index = index.value
+	else:
+		Signals.new_notification.emit("Could not load file %s" % image_path)
+		image_list.value.set(index.value,"")
+		index.value += navigation_direction
+		return FAILED
+		
+	
+
+func search_image_cache(index): #TODO
+	if image_cache[index.value]:
 		print("Texture cache found")
 		return image_cache.get(index)
 	else:
@@ -354,28 +369,24 @@ func setup_image(image):
 	#Signals.emit_signal("file_opened",image.get_meta("path",""))
 	shaded_image.texture = image
 	original_image.texture = image
-	#vfx.environment.glow_map = image #Didn't work as intended 
-	
-	#if image is Texture2D: #Godot 4.6 has relative pivot now
-		#shaded_image.pivot_offset = image.get_size() * 0.5
-		#original_image.pivot_offset = image.get_size() * 0.5
-		
+	#vfx.environment.glow_map = image #Didn't work as intended  #TODO now with resourcevalues
+
 	if shaded_image.get_material().get_shader_parameter("tex"):
 		shaded_image.get_material().set_shader_parameter("tex",image)
 	Signals.displaying_new_image.emit(shaded_image.texture)
 
 
 func _on_open_files_files_selected(paths: PackedStringArray) -> void:
-	images = paths
+	image_list.value = paths as Array
 	load_first_available_image()
-	Signals.open_request.emit(images)
+	#Signals.open_request.emit(images)
 
 
 func _on_open_folder_dir_selected(dir: String) -> void:
 	var dir_contents = System.list_dir_images(dir)
-	images = dir_contents
+	image_list.value = dir_contents
 	load_first_available_image()
-	Signals.open_request.emit(images)
+	#Signals.open_request.emit(image_list)
 
 
 func _on_open_folder_confirmed() -> void:
@@ -395,9 +406,13 @@ func _process(delta: float) -> void:
 		#Known working
 		var desktop_texture = System.desktop_as_texture()
 		setup_image(desktop_texture)
-		#call_deferred("setup_image",desktop_texture)
+		
+		#ThreadPool
+		#WorkerThreadPool.add_task(_threaded_desktop_capture,true)
 		
 		
+		#var desktop_texture = System.desktop_as_texture()
+		#setup_image.call_deferred(desktop_texture)
 		
 		#New thread each time
 		#thread = Thread.new()
@@ -413,22 +428,6 @@ func _threaded_desktop_capture():
 	var desktop_texture = System.desktop_as_texture()
 	call_deferred("setup_image",desktop_texture)
 
-
-func navigate_image_index(jump_size = 1):
-	if images:
-		index = index + jump_size
-		index = wrap(index,0,images.size())
-		#Signals.index_changed.emit(index)
-		while change_image(images[index],index):
-			index = index + (1 * sign(jump_size))
-			index = wrap(index,0,images.size())
-			change_image(images[index],index)
-		#Signals.emit_signal("file_opened",images[index].name)
-	Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
-	
-func jump_to_image(new_index):
-	change_image(images[new_index],new_index)
-	Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
 
 func paste(): #Works, slow, can break if clipboard data is invalid
 	var clipboard = System.get_clipboard_contents()
@@ -477,15 +476,28 @@ func _on_mouse_entered():
 	#thread.wait_to_finish()
 
 
+
 func slideshow_mode(time := 1.0):
-	if images.size() > 1:
+	if image_list.value.size() > 1:
 		slideshow_timer.start(time)
-		change_image(images[index],index)
-		index += 1
+		change_image(index)
+		index.value += 1
+		
 func _on_slideshow_timer_timeout() -> void:
-	if images.size() > 1:
-	#change_image(images[index],index)
-	#index += 1
-		var random_pick = images.pick_random()
+	if image_list.value.size() > 1:
+	#change_image(images[index.value],index)
+	#index.value += 1
+		var random_pick = image_list.value.pick_random()
 		setup_image(System.load_image(random_pick))
-	
+
+func index_changed(new_index):
+	if not image_list.value.is_empty():
+		index.value = wrap(new_index,0,image_list.value.size())
+		change_image(index.value)
+
+func image_list_changed(new_list):
+	index.value = 0
+	image_list.value = new_list
+
+func set_jump_size(new_jump_size):
+	jump_size.value = new_jump_size

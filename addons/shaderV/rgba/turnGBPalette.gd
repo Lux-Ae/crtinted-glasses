@@ -29,6 +29,8 @@ func _get_input_port_name(port: int):
 			return "color"
 		1:
 			return "threshold"
+		_:
+			return ""
 
 func _get_input_port_type(port: int):
 	match port:
@@ -36,6 +38,9 @@ func _get_input_port_type(port: int):
 			return VisualShaderNode.PORT_TYPE_VECTOR_3D
 		0:
 			return VisualShaderNode.PORT_TYPE_SCALAR
+		_:
+			return 0
+
 
 func _get_output_port_count() -> int:
 	return 1

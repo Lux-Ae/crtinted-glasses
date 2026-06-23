@@ -3,7 +3,9 @@ extends FoldableContainer
 @onready var parameters_container: VBoxContainer = %ParametersContainer
 
 
-#var shader : Shader
+
+static var preview_shader_material = ShaderMaterial.new() #Used in preview
+
 var current_shader = preload("uid://drg5vjtuoktn8")
 var parameters := []
 enum PARAMETER_TYPE {BOOL = 1, ENUM = 2, SLIDER = 3,VECTOR2 = 5, VECTOR3 = 9, COLOR = 20,TEXTURE = 24}
@@ -18,12 +20,13 @@ func _ready() -> void:
 
 func setup_shader(new_shader):
 	current_shader = new_shader
+	prints("path:",current_shader.resource_path)
 	list_shader_parameters()
 	populate_parameters_list()
 	
 func list_shader_parameters():
 	parameters = current_shader.get_shader_uniform_list()
-	#print(parameters)
+	prints("parameters: ",parameters)
 	for i in parameters:
 		print(i)
 		printt(i.name)
@@ -33,20 +36,21 @@ func list_shader_parameters():
 
 func populate_parameters_list():
 	clear_list()
-	create_shader_preview()
+	#create_shader_preview()
 	create_shader_controls()
 	
 func create_shader_preview():
 	var shader_preview = ColorRect.new()
+	#shader_preview.text = "Preview"
 	shader_preview.custom_minimum_size.x = 32
 	shader_preview.custom_minimum_size.y = 32
-	var shader_material = ShaderMaterial.new()
-	shader_material.set_shader(current_shader)
-	shader_preview.material = shader_material
-	parameters_container.add_child(shader_preview)
-	print(shader_preview.material)
-	print(shader_preview.material.get_shader_parameter("size"))
-	prints("Shader name:",shader_preview.material.shader.resource_name)
+	
+	preview_shader_material.set_shader(current_shader)
+	shader_preview.material = preview_shader_material
+	parameters_container.add_child(shader_preview) #TODO Maybe not needed here
+	#print(shader_preview.material)
+	#print(shader_preview.material.get_shader_parameter("size")) #???
+	#prints("Shader name:",shader_preview.material.shader.resource_name)
 
 func create_shader_controls():
 	if parameters.is_empty():
@@ -69,9 +73,11 @@ func create_shader_controls():
 			PARAMETER_TYPE.BOOL:
 				var button = CheckButton.new()
 				button.focus_mode = Control.FOCUS_NONE
-				button.button_pressed = false
+				#button.button_pressed = false
 				label_section.add_child(button)
 				button.toggled.connect(parameter_changed.bind([i.name]))
+				button.button_pressed = RenderingServer.shader_get_parameter_default(current_shader.get_rid(), i.name)
+				#button.button_pressed = 
 				
 			PARAMETER_TYPE.ENUM:
 				var button = OptionButton.new()
@@ -89,9 +95,13 @@ func create_shader_controls():
 							print(p)
 							button.add_item(p)
 					parameter_section.add_child(button)
+				button.selected = RenderingServer.shader_get_parameter_default(current_shader.get_rid(), i.name)
 				button.item_selected.connect(parameter_changed.bind([i.name]))
 		
 			PARAMETER_TYPE.SLIDER:
+				#var separator = HSeparator.new()
+				#separator.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				#label_section.add_child(separator)
 				create_slider_parameter(i,parameter_section)
 
 			PARAMETER_TYPE.VECTOR2:
@@ -109,14 +119,16 @@ func create_shader_controls():
 				
 			PARAMETER_TYPE.COLOR:
 				var button = ColorPickerButton.new()
-				button.custom_minimum_size = Vector2.ONE * 24
+				button.custom_minimum_size = Vector2.ONE * 32
+				button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				button.focus_mode = Control.FOCUS_NONE
 				#Set default value if found
 				#button.color = Color.WHITE #Force this default
-				if parameters_container.material.get_shader_parameter(str(i.name)):
-					button.color = parameters_container.get_material().get_shader_parameter(str(i.name))
-					
-				parameter_section.add_child(button)
+				#button.color = parameters_container.get_material().get_shader_parameter(str(i.name)) #Didn't work
+				button.color = RenderingServer.shader_get_parameter_default(current_shader.get_rid(), i.name)
+				
+				#parameter_section.add_child(button)
+				label_section.add_child(button)
 				button.color_changed.connect(parameter_changed.bind([i.name]))
 				
 			PARAMETER_TYPE.TEXTURE:
@@ -134,7 +146,7 @@ func create_shader_controls():
 
 
 func create_slider_parameter(i,parameter_section):
-	prints("slider info", i, parameter_section)
+	prints("slider info:", i, parameter_section)
 	#var slider = HSlider.new()
 	var slider = RESET_SLIDER.instantiate()
 	#slider.focus_mode = Control.FOCUS_NONE
@@ -146,25 +158,38 @@ func create_slider_parameter(i,parameter_section):
 		slider.allow_lesser = true
 		slider.allow_greater = true
 	if not i.hint_string == "":
-		slider.min_value = float(i.hint_string.split_floats(",",false)[0])
-		slider.max_value = float(i.hint_string.split_floats(",",false)[1])
-		slider.step = float(i.hint_string.split_floats(",",false)[2])
-	
-	#Set default value if found
-	#slider.value = float(i.hint_string.split_floats(",",false)[0]) #HACK Min value for everything to be safe, assuming high values can flash
+		var hint_values = i.hint_string.split_floats(",",false)
+		slider.min_value = float(hint_values[0])
+		slider.max_value = float(hint_values[1])
+		if hint_values.size() > 2:
+			slider.step = float(i.hint_string.split_floats(",",false)[2])
+			
+		else:
+			slider.step = 1.0
+			
+			
 	#slider.value = lerp(float(i.hint_string.split_floats(",",false)[0]) , float(i.hint_string.split_floats(",",false)[1]),0.5)
-	printt(i.name)
-	print(parameters_container.get_material().get_shader_parameter(i.name))
-	if parameters_container.get_material().get_shader_parameter(i.name):
-		printt("Default value:", parameters_container.get_material().get_shader_parameter(i.name))
-		slider.value = parameters_container.get_material().get_shader_parameter(i.name)
+	printt("Parameter: ",i.name)
+	#var default = preview_shader_material.get_shader_parameter(i.name)
+	#if default == null:
+		#var shader : Shader = preview_shader_material.shader
+		#if shader != null:
+			#default = RenderingServer.shader_get_parameter_default(shader.get_rid(), i.name)
+	#slider.value = default
+	slider.value = RenderingServer.shader_get_parameter_default(current_shader.get_rid(), i.name)
+
+	#print(parameters_container.get_material().get_shader_parameter(i.name))
+	#if parameters_container.get_material().get_shader_parameter(i.name):
+		#printt("Default value:")#, parameters_container.get_material().get_shader_parameter(i.name))
+		#printt(parameters_container.get_material().get_shader_parameter(i.name))
+		#slider.value = parameters_container.get_material().get_shader_parameter(i.name)
+		
 	parameter_section.add_child(slider)
 
 	
 	var horizontal_labels = HBoxContainer.new()
 	var min_label = Label.new()
 	var max_label = Label.new()
-	var separator = HSeparator.new()
 	min_label.text = str(slider.min_value)
 	max_label.text = str(slider.max_value)
 	min_label.size_flags_horizontal =Control.SIZE_EXPAND_FILL
@@ -173,18 +198,29 @@ func create_slider_parameter(i,parameter_section):
 	parameter_section.add_child(horizontal_labels)
 	horizontal_labels.add_child(min_label)
 	horizontal_labels.add_child(max_label)
+	
+	#For big spaced separation between sliders, maybe too much, moved separator to top section
+	#Didn't look good back here
+	var separator = HSeparator.new()
 	parameter_section.add_child(separator)
+	
 	#slider.value_changed.connect(parameter_changed.bind([i.name,slider.value]))
 	slider.value_changed.connect(parameter_changed.bind([i.name]))
 
 func create_vector_input_buttons(i,container, axis_number):
 	var axis = SpinBox.new() #WARNING Doesn't allow removing focus
+	axis.suffix = "pixels"
+	axis.focus_mode = Control.FOCUS_NONE
+	#axis.get_line_edit().focus_mode =Control.FOCUS_NONE
 	axis.allow_greater = true
 	axis.size_flags_horizontal =Control.SIZE_EXPAND_FILL
-	axis.focus_mode = Control.FOCUS_NONE
-	axis.set_suffix("pixels")
+	axis.value = RenderingServer.shader_get_parameter_default(current_shader.get_rid(), i.name)[axis_number]
 	container.add_child(axis)
 	axis.value_changed.connect(vector_parameter_changed.bind([i.name,axis_number]))
+	axis.get_line_edit().text_submitted.connect(
+		func():
+			axis.get_line_edit().release_focus())
+	
 
 func parameter_changed(value,parameter):
 	#Signals.emit_signal("shader_parameter_changed",[data[0],data[1]])
@@ -194,7 +230,6 @@ func parameter_changed(value,parameter):
 		Signals.emit_signal("shader_parameter_changed",[parameter[0],value])
 	
 	
-
 	
 func vector_parameter_changed(value, parameter_data):
 	prints(parameter_data)
@@ -427,3 +462,12 @@ func clear_list():
 	#print("Loaded " + str(shader_id) + " Shaders.")
 #
 	#print(shader_cache)
+
+#HACK Workaround https://github.com/godotengine/godot/issues/44454
+static func get_shader_material_default_value(material: ShaderMaterial, param_name: StringName):
+	var parameter_default = material.get_shader_parameter(param_name)
+	if parameter_default == null:
+		var shader : Shader = material.shader
+		if shader != null:
+			parameter_default = RenderingServer.shader_get_parameter_default(shader.get_rid(), param_name)
+	return parameter_default

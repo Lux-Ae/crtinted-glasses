@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://didophvkm2wmx"]
+
+[ext_resource type="Script" uid="uid://bcmli408naqe5" path="res://menus/dialogs/changelog.gd" id="1_jrnof"]
+[ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="2_qs3tw"]
+[ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="3_4qh8k"]
+[ext_resource type="Script" uid="uid://d0sin64i4v3op" path="res://addons/markdownlabel/header_formats/h2_format.gd" id="4_myflh"]
+[ext_resource type="Script" uid="uid://dlok0dv1tq2bf" path="res://addons/markdownlabel/header_formats/h3_format.gd" id="5_8f16o"]
+[ext_resource type="Script" uid="uid://bayuh2vafablg" path="res://addons/markdownlabel/header_formats/h4_format.gd" id="6_e25bf"]
+[ext_resource type="Script" uid="uid://dfr1w7u3jgni3" path="res://addons/markdownlabel/header_formats/h5_format.gd" id="7_2l18t"]
+[ext_resource type="Script" uid="uid://bsi6dexoofpe6" path="res://addons/markdownlabel/header_formats/h6_format.gd" id="8_a6we3"]
+
+[sub_resource type="Resource" id="Resource_47bgo"]
+resource_local_to_scene = true
+script = ExtResource("3_4qh8k")
+
+[sub_resource type="Resource" id="Resource_kyo4x"]
+resource_local_to_scene = true
+script = ExtResource("4_myflh")
+
+[sub_resource type="Resource" id="Resource_utms4"]
+resource_local_to_scene = true
+script = ExtResource("5_8f16o")
+
+[sub_resource type="Resource" id="Resource_kmn5g"]
+resource_local_to_scene = true
+script = ExtResource("6_e25bf")
+
+[sub_resource type="Resource" id="Resource_bbits"]
+resource_local_to_scene = true
+script = ExtResource("7_2l18t")
+
+[sub_resource type="Resource" id="Resource_eihe2"]
+resource_local_to_scene = true
+script = ExtResource("8_a6we3")
+
+[node name="Changelog" type="MarginContainer" unique_id=278394374]
+visible = false
+script = ExtResource("1_jrnof")
+metadata/_tab_index = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1540604939]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="TextEdit" type="RichTextLabel" parent="MarginContainer" unique_id=539237617]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+script = ExtResource("2_qs3tw")
+h1 = SubResource("Resource_47bgo")
+h2 = SubResource("Resource_kyo4x")
+h3 = SubResource("Resource_utms4")
+h4 = SubResource("Resource_kmn5g")
+h5 = SubResource("Resource_bbits")
+h6 = SubResource("Resource_eihe2")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"

@@ -1,5 +1,7 @@
 extends Node
 
+#TODO Make input handling functions to settings its own autoload? Remove from UI Node anyways somwhow
+
 #@export var highlight_color :Color = Color.ORANGE
 const highlight_color :Color = Color.ORANGE
 #var highlight_color :Color = Color.ORANGE
@@ -20,6 +22,11 @@ var borderless = false
 
 
 var shader_presets = []
+
+#All the settings #HACK TODO Use sections built in each setting value, then act on sections instead
+@export var bezel_reflection_stretch :ResourceValue =ResourceValue.new()
+@export var bezel_reflection_opacity :ResourceValue =ResourceValue.new()
+
 
 func _ready():
 	#for i in DirAccess.get_files_at(themes_folder):
@@ -72,7 +79,7 @@ func load_settings():
 		print("No saved settings found, using default config")
 		return
 
-	current_theme = config.get_value("theme", "theme")
+	current_theme = config.get_value("theme", "theme","res://ui/themes/default.tres")
 	bg_color = config.get_value("theme", "bg_color")
 	
 	remember_size_position = config.get_value("window", "remember_size_position", false)
@@ -98,7 +105,7 @@ func save_profile(): #Full fat application settings for a dedicated app or emula
 func load_profile():
 	pass
 
-func load_shader_presets(): #Test using built in resources, but tit really really neds to be text based, or dictionary of values
+func load_shader_presets(): #Test using built in resources, but it really really needs to be text based, or dictionary of values even cfg file, but textures need paths instead of texture
 	shader_presets.clear()
 	var default_preset = "res://resources/materials/default_crt.tres"
 	shader_presets.append(default_preset)
@@ -112,9 +119,26 @@ func load_shader_presets(): #Test using built in resources, but tit really reall
 		shader_presets.append(i)
 
 func save_shader_preset(material): #Shader name and parameters only, window settings may be part of an app preset that includes shaders preset
-	#material
-	pass
+	var shader_preset_name #Filename
+	var shader_preset_file = ConfigFile.new()
+	var shader_path
+	var uniforms
+	for i in uniforms:
+		var uniform_name
+		var uniform_value
 	
-func load_shader_preset():
+	shader_preset_file.save("user://scores.cfg")
+
+func load_shader_preset(): #Maybe apply here too
+	var preset_data = ConfigFile.new()
+	var load_preset = preset_data.load("user://scores.cfg")
+	if load_preset != OK:
+		return
 	#Validate that external shader exists and validate parameters too
-	pass
+	var load_shader_preset_file
+	var load_shader #Shader material
+	var uniforms #If shader loaded apply values directly
+	for i in uniforms:
+		var uniform #= set value
+	#Example
+	#for player in config.get_sections():	# Fetch the data for each section.	var player_name = config.get_value(player, "player_name")	var player_score = config.get_value(player, "best_score")	score_data[player_name] = player_score

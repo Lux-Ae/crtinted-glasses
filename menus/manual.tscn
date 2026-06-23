@@ -1,6 +1,37 @@
 [gd_scene format=3 uid="uid://u3jfaofoehh1"]
 
 [ext_resource type="Script" uid="uid://ctf6wh8mj37mx" path="res://menus/manual.gd" id="1_2bfgl"]
+[ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="2_dg8xr"]
+[ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="3_4rhai"]
+[ext_resource type="Script" uid="uid://d0sin64i4v3op" path="res://addons/markdownlabel/header_formats/h2_format.gd" id="4_v45ke"]
+[ext_resource type="Script" uid="uid://dlok0dv1tq2bf" path="res://addons/markdownlabel/header_formats/h3_format.gd" id="5_g57vx"]
+[ext_resource type="Script" uid="uid://bayuh2vafablg" path="res://addons/markdownlabel/header_formats/h4_format.gd" id="6_rcoav"]
+[ext_resource type="Script" uid="uid://dfr1w7u3jgni3" path="res://addons/markdownlabel/header_formats/h5_format.gd" id="7_23n3r"]
+[ext_resource type="Script" uid="uid://bsi6dexoofpe6" path="res://addons/markdownlabel/header_formats/h6_format.gd" id="8_qn2wy"]
+
+[sub_resource type="Resource" id="Resource_drpdl"]
+resource_local_to_scene = true
+script = ExtResource("3_4rhai")
+
+[sub_resource type="Resource" id="Resource_84wx2"]
+resource_local_to_scene = true
+script = ExtResource("4_v45ke")
+
+[sub_resource type="Resource" id="Resource_wlw4i"]
+resource_local_to_scene = true
+script = ExtResource("5_g57vx")
+
+[sub_resource type="Resource" id="Resource_o4a4g"]
+resource_local_to_scene = true
+script = ExtResource("6_rcoav")
+
+[sub_resource type="Resource" id="Resource_3vg2o"]
+resource_local_to_scene = true
+script = ExtResource("7_23n3r")
+
+[sub_resource type="Resource" id="Resource_bymh4"]
+resource_local_to_scene = true
+script = ExtResource("8_qn2wy")
 
 [node name="Manual" type="MarginContainer" unique_id=321866594]
 anchors_preset = 15
@@ -21,11 +52,13 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.8
+follow_focus = true
 
 [node name="TopicList" type="VBoxContainer" parent="SplitContainer/ScrollContainer" unique_id=1776020363]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/separation = 8
 
 [node name="ScrollContainer2" type="ScrollContainer" parent="SplitContainer" unique_id=840358723]
 layout_mode = 2
@@ -37,6 +70,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="TextFileDisplay" type="TextEdit" parent="SplitContainer/ScrollContainer2/TopicText" unique_id=754883819]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 editable = false
@@ -45,3 +79,16 @@ emoji_menu_enabled = false
 shortcut_keys_enabled = false
 drag_and_drop_selection_enabled = false
 wrap_mode = 1
+
+[node name="MarkdownLabel" type="RichTextLabel" parent="SplitContainer/ScrollContainer2/TopicText" unique_id=1286715198]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+script = ExtResource("2_dg8xr")
+h1 = SubResource("Resource_drpdl")
+h2 = SubResource("Resource_84wx2")
+h3 = SubResource("Resource_wlw4i")
+h4 = SubResource("Resource_o4a4g")
+h5 = SubResource("Resource_3vg2o")
+h6 = SubResource("Resource_bymh4")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"

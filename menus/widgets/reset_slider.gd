@@ -1,10 +1,18 @@
 extends HSlider
 
+@export var display_value := true
 @export var default_value := 1.0
+@export var setting_value : ResourceValue
 
 var mouse_hover = false
 
+
 func _ready() -> void:
+	#HACK Testing resource based values instead of signals as glue
+	if setting_value:
+		setting_value.changed.connect(func(value):set_value_no_signal(value))
+		value_changed.connect(func(new_value):setting_value.value=new_value)
+
 	#self.mouse_entered.connect(func():mouse_hover = true) #Error on instances
 	self.mouse_entered.connect(mouse_hover_enter)
 	#self.drag_ended.connect(resize_range)
@@ -13,7 +21,8 @@ func _ready() -> void:
 	#mouse_filter = Control.MOUSE_FILTER_PASS
 	tooltip_text = "Right click to reset to default value"
 	default_value = value
-
+	
+	
 #func _gui_input(event: InputEvent) -> void:
 	#if event is InputEventMouseButton:
 		#if event.button_index in [4,5]:
@@ -26,6 +35,8 @@ func _input(event: InputEvent) -> void:
 		if Input.is_action_just_pressed("reset_slider"):
 			value = default_value
 			value_changed.emit(value)
+			if setting_value:
+				setting_value.value = value
 		
 		if event.double_click:
 			var input := LineEdit.new()
@@ -53,7 +64,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		value_changed.emit(value)
 
 func _draw() -> void:
-	draw_string(get_theme_default_font(),Vector2(get_size().x - 40,-8),str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color(1,1,1,0.4),)
+	if display_value:
+		draw_string(get_theme_default_font(),Vector2(get_size().x - 40,-8),str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color(1,1,1,0.4),)
 	#draw_string(get_theme_default_font(),Vector2(get_size().x - 40,-8),str(value),HORIZONTAL_ALIGNMENT_LEFT,-1,16,get_theme_color("font_color"),)
 
 func mouse_hover_enter():

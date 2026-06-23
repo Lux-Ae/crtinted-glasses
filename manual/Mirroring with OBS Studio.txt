@@ -1,0 +1,15 @@
+When you open OBS Studio, the button Virtual Camera should be available in supported operating systems, below the Start Recording button.
+
+![This is an image](res://manual/assets/obs_virtual_camera.webp)
+
+After you press it, it will ask for permission to capture the screen by creating the virtual camera.
+The capture quality and framerate will be defined per **OBS Studio -> Settings -> Video -> General**
+Additional settings can be set in **OBS Studio -> Settings -> Advanced - Video**
+
+In CRTinted Glasses enable **OBS Virtual Camera** setting in the Input section, it should start showing the stream.
+
+Only the window / scene setup defined in OBS Studio will be visible inside CRTinted Glasses.
+When streaming the whole desktop CRTinted Glasses should not be in the same screen, otherwise it will cause a visual feedback loop.
+
+Compatible with Linux X11 / Wayland (needs confirmation) / MacOS (needs confirmation)
+

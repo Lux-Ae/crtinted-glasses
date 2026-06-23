@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ResourceValue" format=3 uid="uid://q4j4oa5qtdtc"]
+
+[ext_resource type="Script" uid="uid://c4ftlp0rokvq3" path="res://system/classes/resource_value.gd" id="1_772o7"]
+
+[resource]
+script = ExtResource("1_772o7")
+value = 0
+section = 0
+name = "index"
+metadata/_custom_type_script = "uid://c4ftlp0rokvq3"

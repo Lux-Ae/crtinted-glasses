@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://btsm8o75eirth" path="res://menus/dialogs/settings.gd" id="1_plkhq"]
 [ext_resource type="Texture2D" uid="uid://cgvfcj4lvxcsf" path="res://ui/icons/material_icons/display_settings_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="2_hr68u"]
 [ext_resource type="Texture2D" uid="uid://bucd8vlow01i6" path="res://ui/icons/material_icons/colors_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="3_fv1lo"]
+[ext_resource type="Texture2D" uid="uid://ck5pu5covyk2v" path="res://ui/icons/material_icons/start_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="4_1al05"]
 [ext_resource type="Texture2D" uid="uid://bfm84srjkdhum" path="res://ui/icons/material_icons/folder_open_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="4_plkhq"]
 [ext_resource type="Texture2D" uid="uid://drpxdvcyhjl77" path="res://ui/icons/material_icons/keyboard_alt_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="5_fv1lo"]
+[ext_resource type="Texture2D" uid="uid://cipg5s6mltn1a" path="res://ui/icons/material_icons/input_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="7_6nln3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0mc0"]
 content_margin_left = 1.0
@@ -115,15 +117,19 @@ theme_override_constants/v_separation = 12
 theme_override_constants/icon_margin = 8
 theme_override_styles/panel = SubResource("StyleBoxFlat_oebrd")
 auto_width = true
-item_count = 4
+item_count = 6
 item_0/text = "General"
 item_0/icon = ExtResource("2_hr68u")
-item_1/text = "Appearance"
-item_1/icon = ExtResource("3_fv1lo")
-item_2/text = "Hotkeys"
-item_2/icon = ExtResource("5_fv1lo")
-item_3/text = "Folders"
-item_3/icon = ExtResource("4_plkhq")
+item_1/text = "Startup"
+item_1/icon = ExtResource("4_1al05")
+item_2/text = "Appearance"
+item_2/icon = ExtResource("3_fv1lo")
+item_3/text = "Hotkeys"
+item_3/icon = ExtResource("5_fv1lo")
+item_4/text = "Folders"
+item_4/icon = ExtResource("4_plkhq")
+item_5/text = "OBS Studio"
+item_5/icon = ExtResource("7_6nln3")
 
 [node name="Folders" type="FoldableContainer" parent="Control/MarginContainer/TopVBox/SplitContainer/MarginContainer/ScrollContainer/LeftPanel" unique_id=1821404715]
 layout_mode = 2

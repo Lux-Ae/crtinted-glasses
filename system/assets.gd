@@ -11,6 +11,7 @@ var assets = {
 	"shaders": {
 		"default": "res://resources/shaders/cc0_crt_luminance_custom.gdshader",
 		"allow_external_assets":true,
+		"filter": ["gdshader"]
 	},
 	"screen_shaders": {
 		"default": "res://resources/screen_shaders/mit-acerola_ascii_no_edge_detect-by-dan-custom.gdshader",
@@ -73,8 +74,10 @@ func list_shaders():
 		#if i.get_extension() in ["gdshader","tres"]:
 			shader_list.append("res://resources/shaders/"+i)
 	for i in external_shaders:
-		shader_list.append(i)
-	printt("Available shaders:",shader_list)
+		if i.get_extension() in ["gdshader"]:
+			shader_list.append(i)
+			
+	#printt("Available shaders:",shader_list)
 
 func list_screen_shaders():
 	var default_shader = "res://resources/screen_shaders/mit-acerola_ascii_no_edge_detect-by-dan-custom.gdshader"
@@ -91,7 +94,8 @@ func list_screen_shaders():
 			screen_shader_list.append("res://resources/screen_shaders/"+i)
 	for i in external_shaders:
 		screen_shader_list.append(i)
-	printt("Available screen_shaders:",screen_shader_list)
+		
+	#printt("Available screen_shaders:",screen_shader_list)
 	
 func list_materials(): #HACK Good for packing defaults Might overcomplicate all or just need to rebuild shader params taking shaders and materials with shaders
 	var default_material = "res://resources/materials/default_crt.tres"
@@ -104,7 +108,8 @@ func list_materials(): #HACK Good for packing defaults Might overcomplicate all 
 		shader_material_list.append("res://resources/materials/"+i)
 	for i in external_materials:
 		shader_material_list.append(i)
-	printt("Available shaders:",shader_material_list)
+		
+	#printt("Available shaders:",shader_material_list)
 
 
 
@@ -117,6 +122,7 @@ func list_gradients():
 	var built_in_luts = ResourceLoader.list_directory("res://resources/luts")
 	#var built_in_palettes = ResourceLoader.list_directory("res://resources/palettes")
 	var external_gradients = System.list_dir_contents(System.user_data_dir+"/"+"gradients")
+	var external_luts = System.list_dir_contents(System.user_data_dir+"luts")
 	#built_in_gradients.append_array(external_gradients)
 	for i in built_in_gradients:
 		#if i.get_extension() == "tres":
@@ -124,7 +130,7 @@ func list_gradients():
 		#if i.get_extension() == "tres":
 	for i in built_in_luts:
 		if i.ends_with("/"):
-			print(i)
+			#print(i)
 			var sub_dir = ResourceLoader.list_directory("res://resources/luts/"+i)
 			for s in sub_dir:
 				gradient_list.append("res://resources/luts/"+i+s)
@@ -134,6 +140,9 @@ func list_gradients():
 			#gradient_list.append("res://resources/palettes/"+i)
 	for i in external_gradients:
 		gradient_list.append(i)
+	for i in external_luts:
+		gradient_list.append(i)
+
 	#printt("Available color correction presets:",gradient_list)
 	#External luts require additional parameters for Texture3D conversion, namely grid x and y lenght
 	

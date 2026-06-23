@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ResourceValue" format=3 uid="uid://dnpyimw5m2w0s"]
+
+[ext_resource type="Script" uid="uid://c4ftlp0rokvq3" path="res://system/classes/resource_value.gd" id="1_6525d"]
+
+[resource]
+script = ExtResource("1_6525d")
+value = true
+section = 3
+name = "screen_reflection_toggle"
+metadata/_custom_type_script = "uid://c4ftlp0rokvq3"

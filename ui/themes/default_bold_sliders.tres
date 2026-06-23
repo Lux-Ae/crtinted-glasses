@@ -2,6 +2,8 @@
 
 [ext_resource type="FontVariation" uid="uid://bydtiopnys8v4" path="res://ui/themes/default/default_bold.tres" id="1_326p1"]
 [ext_resource type="FontVariation" uid="uid://cxa4wlxwwdpm2" path="res://ui/themes/default/default_thin.tres" id="2_51mr2"]
+[ext_resource type="Texture2D" uid="uid://cc25ip48kw003" path="res://ui/icons/rectangle_slider_grab.tres" id="2_r66rh"]
+[ext_resource type="StyleBox" uid="uid://cded05i7aiu0i" path="res://ui/styleboxes/navigation_bar_rounded.tres" id="3_51mr2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l84ts"]
 bg_color = Color(0.24840015, 0.24840018, 0.24840012, 1)
@@ -33,20 +35,6 @@ expand_margin_bottom = 4.0
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_l84ts"]
 color = Color(0.32172796, 0.32172796, 0.32172787, 1)
-
-[sub_resource type="Gradient" id="Gradient_trpas"]
-interpolation_mode = 2
-offsets = PackedFloat32Array(0.90873015, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_6tjce"]
-gradient = SubResource("Gradient_trpas")
-width = 8
-height = 22
-fill = 2
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-metadata/_snap_enabled = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46xo7"]
 bg_color = Color(0.744, 0.7766667, 0.8, 1)
@@ -108,8 +96,8 @@ FoldableContainer/styles/focus = SubResource("StyleBoxEmpty_trpas")
 FoldableContainer/styles/panel = SubResource("StyleBoxFlat_4a5x1")
 FoldableContainer/styles/title_panel = SubResource("StyleBoxFlat_jkqby")
 HSeparator/styles/separator = SubResource("StyleBoxLine_l84ts")
-HSlider/icons/grabber = SubResource("GradientTexture2D_6tjce")
-HSlider/icons/grabber_highlight = SubResource("GradientTexture2D_6tjce")
+HSlider/icons/grabber = ExtResource("2_r66rh")
+HSlider/icons/grabber_highlight = ExtResource("2_r66rh")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_46xo7")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_46xo7")
 HSlider/styles/slider = SubResource("StyleBoxFlat_e7i0c")
@@ -117,6 +105,8 @@ Label/colors/font_color = Color(0.7750634, 0.7750634, 0.7750633, 1)
 Label/font_sizes/font_size = 17
 Label/fonts/font = ExtResource("2_51mr2")
 LineEdit/styles/focus = SubResource("StyleBoxFlat_0pd53")
+NavigationBar/base_type = &"PanelContainer"
+NavigationBar/styles/panel = ExtResource("3_51mr2")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_6tjce")
 PopupPanel/styles/panel = SubResource("StyleBoxFlat_trpas")
 TabContainer/colors/font_hovered_color = Color(1, 0.747735, 0, 1)

@@ -13,7 +13,7 @@ func _ready() -> void:
 
 func image_to_3dtexture(texture):
 	var image = texture.get_image()
-	var lut = System.import_3d_texture_from_image(image)
+	var lut = System.import_3d_texture_from_image(image,8,8)
 	
 func folder_to_3dtexture(path):
 	var list = System.list_dir_images(path)

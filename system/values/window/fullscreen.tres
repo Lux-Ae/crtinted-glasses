@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ResourceValue" format=3 uid="uid://ciubs12hyrlea"]
+
+[ext_resource type="Script" uid="uid://c4ftlp0rokvq3" path="res://system/classes/resource_value.gd" id="1_pfp3k"]
+
+[resource]
+script = ExtResource("1_pfp3k")
+value = false
+name = "fullscreen"
+metadata/_custom_type_script = "uid://c4ftlp0rokvq3"

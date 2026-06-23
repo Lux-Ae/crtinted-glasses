@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://tls21wgbc1eh"]
+
+[ext_resource type="Script" uid="uid://dximjdrve64y2" path="res://menus/widgets/timer.gd" id="1_qkfx3"]
+[ext_resource type="Texture2D" uid="uid://nnjjni6ugfaa" path="res://ui/icons/material_icons/more_time_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="2_r8wv0"]
+[ext_resource type="Texture2D" uid="uid://cptwaam8s0bvs" path="res://ui/icons/material_icons/timer_play_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="3_tpews"]
+[ext_resource type="Texture2D" uid="uid://cy2m13x4k0aw8" path="res://ui/icons/material_icons/alarm_pause_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="4_3y0lf"]
+[ext_resource type="Texture2D" uid="uid://ywpcg3if7d1h" path="res://ui/icons/material_icons/acute_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="5_jrul5"]
+[ext_resource type="PackedScene" uid="uid://by4ynt4pvs21k" path="res://menus/widgets/reset_slider.tscn" id="6_1m270"]
+[ext_resource type="Texture2D" uid="uid://dnctyfb4holuf" path="res://ui/icons/material_icons/auto_delete_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="7_t5d07"]
+[ext_resource type="Texture2D" uid="uid://biss6qbstuy0m" path="res://ui/icons/material_icons/avg_time_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="8_7y05x"]
+
+[node name="Timer" type="Control" unique_id=1824680989]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qkfx3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=41385061]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1782856911]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+text = "New"
+icon = ExtResource("2_r8wv0")
+
+[node name="Button4" type="Button" parent="HBoxContainer" unique_id=1216956434]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+text = "Start"
+icon = ExtResource("3_tpews")
+
+[node name="Button5" type="Button" parent="HBoxContainer" unique_id=1482163988]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+text = "Pause"
+icon = ExtResource("4_3y0lf")
+
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=388700444]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+text = "Speed"
+icon = ExtResource("5_jrul5")
+
+[node name="ResetSlider" parent="HBoxContainer" unique_id=1043339041 instance=ExtResource("6_1m270")]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+max_value = 16.0
+step = 0.01
+value = 1.0
+exp_edit = true
+
+[node name="Delete" type="Button" parent="HBoxContainer" unique_id=1166287391]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+text = "Delete"
+icon = ExtResource("7_t5d07")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=524543227]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=1406182477]
+layout_mode = 2
+texture = ExtResource("8_7y05x")
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=2047002958]
+layout_mode = 2
+text = "Sine"
+
+[node name="Button2" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1602620668]
+layout_mode = 2
+text = "Sine Abs"
+
+[node name="Button3" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=972516697]
+layout_mode = 2
+text = "Triangle"
+
+[node name="Button4" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=630590153]
+layout_mode = 2
+text = "Sine Noise"
