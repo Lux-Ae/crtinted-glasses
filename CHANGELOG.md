@@ -9,15 +9,21 @@ Versioning MAJOR.MINOR.PATCH
 
 ## [Unreleased]
 
+- Select and configure screen_shaders / layers.
 - Configure additional shader stack parameters and order.
-- Shader Presets.
 - App presets.
-- User Folders.
+- Apply and remember presets on startup.
+- Custom User Folders.
+- Expand LUT importer from png files (currently only 8x8 tiles autoimport).
+- Navigation bar visible only when viewing more than 1 image.
+- More settings in their respective settings window section.
+- Palette importer for shaders that require one.
 
-## 1.6.0 - 2026-06-
+## 1.6.0 - 2026-06-30
 
 ### Added
 
+- Save and Load shader presets.
 - Hotkey Remapping in the Settings menu.
 - Buttons for viewing Next,Previous and Random Shader selection.
 - Buttons for viewing Next,Previous and Random ColorCorrection selection.
@@ -26,12 +32,20 @@ Versioning MAJOR.MINOR.PATCH
 - Faster Gallery image loading and navigation.
 - Shader Gallery preview and selection for current image.
 - Color Adjustments (LUT and Gradients) preview gallery.
+- Bezel live preview gallery from user folder.
+- Screen Reflections live preview gallery from user folder.
+- Gallery view can be docked to show a single row or fullscreen.
 - Settings window for more complex options that the side panel can't fit.
 - Default Theme alternative with thick bars instead of sliders.
 - New Themes, items are less cramped and more clearly separated.
 - Search box when selecting Shaders (exact search terms) and Color Correction (fuzzy search).
-- Screen reflection overlay from any custom image (separate from Bezel Reflections).
+- Screen reflection overlay from any custom image (separate from Bezel Reflections area), so you can edit any image you fancy and keep bezel+screen reflections.
 - Show this CHANGELOG in the Help menu tabs.
+- Parallax shows warning when not enough images are loaded to show parallax layers (default 8).
+- Retro CRT Style Notifications on screen.
+- Notifications and Switch status can be disabled, but changes do not persist yet.
+- PostProcessing option to affect only Images(Default) -> plus Bezels and Ghosting.
+- More built in shaders.
 
 ### Changed
 
@@ -40,19 +54,27 @@ Versioning MAJOR.MINOR.PATCH
 - Default Fit Image setting to Fit Height (previously Fit Width).
 - Fit Image NONE setting renamed to Fit Image KEEP_ZOOM.
 - Default Saturation to 1.0 in Color Adjustments (previously 1.15).
-- Assorted Themes/UI changes like spacing, separators and ordering.
+- Assorted Themes/UI changes like font color, spacing, separators and ordering.
+- DietTiramisu theme looks better than ever.
 - Some Hokeys not responding as expected.
 - HDR support from GodotEngine v4.7 implementation, mostly concerning to Bloom and ToneMapers.
-- Help menu font color is more visible, no longer dim gray.
+- Help menu font color is more visible, higher contrast.
+- Removed duplicate hotkeys for some Effects (Ghosting Key Y / Dot Matrix Key D), most effects are mapped to Keys 1 - 9, but now all hotkeys can be remapped.
 
 ### Fixed
 
-- Drag and drop one image folder should now open correctly.
-- Stretching now stretches equally to both sides, previously pivot was to top left corner.
+- Drag and drop a single image folder should now open correctly, drag multiple folders currently not supported.
+- Stretching now affects both sides equally, previously pivot was to top left corner.
 - Gallery View crashed when navigating a second image folder.
 - Spinbox input keeping focus after entering a value making harder to use all other shortcuts.
 - Hiding/showing settings panel while using Diettiramisu theme resized incorrectly after showing.
-- Shader parameters should should with their default values in sliders, previously it showed 0 or disabled for all.
+- Shader parameters should start with their default values in sliders, previously it showed 0 or disabled for all.
+
+### Known Issues
+- Shader values with the pixel suffix sometimes fail to update, try entering values in both boxes.
+- OBS Virtual Camera shortcut is not mapped, only the OBS switch enables the feature.
+- Pixel Downscale Toggle shortcut is not mapped since feature its a work in progress.
+- Most Settings don't persist between runs.
 
 ## 1.5.1 - 2026-03-02
 

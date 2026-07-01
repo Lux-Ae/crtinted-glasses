@@ -1,7 +1,7 @@
 extends Control
 class_name ImageViewer
 
-@export var current_image: Resource
+@export var current_image: ResourceTexture
 @export var image_list: ResourceValue
 @export var index: ResourceValue
 var last_index = 0
@@ -21,11 +21,10 @@ var images = []
 @onready var pixel_viewport_container: SubViewportContainer = %PixelViewportContainer
 @onready var pixel_viewport: SubViewport = %PixelViewport
 
-
-@onready var gallery_mode: CanvasLayer = %GalleryMode
+@onready var gallery_mode: PanelContainer = %GalleryMode
 @onready var parallax: Node2D = %Parallax
 @onready var ghosting_container: SubViewportContainer = %GhostingContainer
-@onready var bezel_container: Control = %BezelContainer
+
 
 
 @onready var camera_2d: Camera2D = %Camera2D
@@ -96,13 +95,15 @@ func apply_settings():
 func _unhandled_input(event: InputEvent) -> void:
 	#if Input.is_key_pressed(KEY_F5):
 		#get_tree().reload_current_scene()
-	if Input.is_action_just_pressed("pixel_downscale_viewport",true):
+	if Input.is_action_just_pressed("pixel_downscale_toggle",true):
 		downscale = not downscale
 		if downscale:
 			image_container.reparent(pixel_viewport)
+			pixel_viewport.visible = true
 		else:
 			image_container.reparent(self)
 			self.move_child(image_container,1)
+			pixel_viewport.visible = false
 		
 	if Input.is_action_just_pressed("main_shader_toggle",true):
 		original_image.visible = not original_image.visible
@@ -111,6 +112,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			shader_stack_container.reparent(original_image)
 			#shaded_image.self_modulate.a = 0
 			Signals.new_notification.emit("Main Shader OFF")
+			Signals.crt_notification.emit("SHADER")
 		if shaded_image.visible:
 			shader_stack_container.reparent(shaded_image)
 			#shaded_image.self_modulate.a = 1.0
@@ -120,8 +122,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("fullscreen_toggle",true):
 		resize_window()
 	
-	if Input.is_action_just_pressed("transparent_background_toggle",true):
-		System.allow_transparent_bg = not System.allow_transparent_bg
+	
 	#var jump_direction = Input.get_axis("next_image","prev_image")
 	if Input.is_action_just_pressed("prev_image",true):
 		index.value -=1
@@ -143,6 +144,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		base_layer.visible = not base_layer.visible
 		if base_layer.visible:
 			Signals.new_notification.emit("Shader Overlay ON")
+			Signals.crt_notification.emit("SHDROVER")
 		else:
 			Signals.new_notification.emit("Shader Overlay OFF")
 		Signals.switch_toggle.emit(base_layer.visible,ImageViewer.filters.SCREEN_SHADER)
@@ -157,6 +159,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if original_image.use_parent_material:
 		#if shaded_image.use_parent_material:
 			Signals.new_notification.emit("DOT Matrix filter ON")
+			Signals.crt_notification.emit("DOTMATRX")
 		else:
 			Signals.new_notification.emit("DOT Matrix disabled")
 		Signals.switch_toggle.emit(original_image.use_parent_material,ImageViewer.filters.DOT)
@@ -165,27 +168,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		gallery_mode.visible = not gallery_mode.visible
 		if gallery_mode.visible:
 			Signals.new_notification.emit("Show Gallery View")
+			#Signals.crt_notification.emit("GALLERY")
 		else:
 			Signals.new_notification.emit("Hide Gallery View")
 	if Input.is_action_just_pressed("parallax_toggle",true):
 		parallax.visible = not parallax.visible
 		if parallax.visible:
 			Signals.new_notification.emit("Showing images as Parallax layers")
+			Signals.crt_notification.emit("PARALLAX")
 		else:
 			Signals.new_notification.emit("Parallax OFF")
 		Signals.switch_toggle.emit(parallax.visible,ImageViewer.filters.PARALLAX)
-		
-	if Input.is_action_just_pressed("bezel_toggle",true):
-		bezel_container.visible = not bezel_container.visible
-		if bezel_container.visible:
-			Signals.new_notification.emit("Bezel Overlay ON")
-		else:
-			Signals.new_notification.emit("Bezel Overlay Disabled")
+
 			
 	if Input.is_action_just_pressed("fit_image_toggle",true):
 		fit_window_current = posmod(fit_window_current + 1, FIT_WINDOW_TOGGLE.size())
 		Signals.fit_image_to_window.emit(original_image.texture.get_size(),fit_window_current)
 		Signals.new_notification.emit("Fit image %s" % FIT_WINDOW_TOGGLE.keys()[fit_window_current])
+		Signals.crt_notification.emit("%s" % FIT_WINDOW_TOGGLE.keys()[fit_window_current])
 
 
 	if Input.is_action_pressed("left_click",true):
@@ -249,9 +249,18 @@ func on_files_dropped(files_dropped: PackedStringArray):
 		if not str(files_dropped[0]).get_extension(): #HACK Could be better for multi dirs drag
 			load_from_folder(files_dropped[0])
 		else:
-			image_list.value = files_dropped as Array
-			load_first_available_image()
+			if not files_dropped[0].get_extension() in System.valid_formats:
+				Signals.new_notification.emit("Could not load %s" % files_dropped[0])
+			else:
+				image_list.value = files_dropped as Array
+				load_first_available_image()
 	else:
+		#for i in files_dropped.size():
+			##print(i)
+			##if not files_dropped[i-1].get_extension() in System.valid_formats:
+				##files_dropped[i -1] = ""
+				##files_dropped.remove_at(i -1)
+			#if not files_dropped.is_empty():
 		image_list.value = files_dropped as Array
 		load_first_available_image()
 	#else:
@@ -295,6 +304,7 @@ func load_first_available_image():
 	if image_list.value.is_empty():
 		use_placeholder_image()
 		Signals.new_notification.emit("Could not find supported images")
+		Signals.crt_notification.emit("NO INPUT")
 		return
 	
 	if image_list.value.size() == 1:
@@ -307,6 +317,7 @@ func load_first_available_image():
 			index.value += 1
 		while change_image(index.value) and index.value < (image_list.value.size() -1):
 			Signals.new_notification.emit("Could not find supported image files" + str(image_list.value[0]))
+			Signals.crt_notification.emit("NO INPUT")
 			index.value += 1
 			use_placeholder_image()
 			change_image(index.value)
@@ -332,6 +343,10 @@ func load_all_images_at_once(path_array): #Danger crash eats all RAM if many ima
 func change_image(new_index):
 	var navigation_direction = sign(index.value - last_index)
 	var image_path = image_list.value[index.value]
+	if not image_path.get_extension() in System.valid_formats:
+		index.value += navigation_direction
+		return FAILED
+	
 	#if System.is_dir(image_path):
 		#if navigation_direction == 0:
 			#index_changed(index.value + 1)
@@ -367,14 +382,25 @@ func search_image_cache(index): #TODO
 
 func setup_image(image):
 	#Signals.emit_signal("file_opened",image.get_meta("path",""))
-	shaded_image.texture = image
+	
+	
+	#shaded_image.texture = current_image.texture
+	
+	shaded_image.texture = image #Known working
 	original_image.texture = image
+	current_image.texture = image
 	#vfx.environment.glow_map = image #Didn't work as intended  #TODO now with resourcevalues
 
 	if shaded_image.get_material().get_shader_parameter("tex"):
 		shaded_image.get_material().set_shader_parameter("tex",image)
+
 	Signals.displaying_new_image.emit(shaded_image.texture)
 
+
+func hover_preview(new_image):
+	#Here the images get replaced temporaly
+	pass
+	
 
 func _on_open_files_files_selected(paths: PackedStringArray) -> void:
 	image_list.value = paths as Array

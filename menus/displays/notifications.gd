@@ -1,8 +1,11 @@
 extends Label
 
+@export var notifications_toggle: ResourceValue
+
 var anim : Tween
 var time = 1
 func _ready() -> void:
+	notifications_toggle.link(self,"visible")
 	Signals.new_notification.connect(new_notification_text)
 	
 func new_notification_text(msg):

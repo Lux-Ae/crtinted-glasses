@@ -28,12 +28,19 @@ var current_shader = CRT_CUSTOM
 func _ready() -> void:
 	center_position()
 	Signals.connect("window_resized",center_position)
-	image_list.changed.connect(setup_parallax)
+	visibility_changed.connect(index_changed.bind(index.value))
+	#image_list.changed.connect(setup_parallax)
 	index.changed.connect(index_changed)
 
+
+
 func index_changed(new_index):
-	base_index = new_index
-	setup_parallax(image_list.value)
+	if image_list.value.size() < max_layers:
+		if visible:
+			Signals.new_notification.emit("Not enough images to display parallax layers")
+	if visible:
+		base_index = new_index
+		setup_parallax(image_list.value)
 
 func setup_parallax(image_paths):
 	#index.value = 0

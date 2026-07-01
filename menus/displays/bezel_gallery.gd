@@ -1,8 +1,9 @@
-extends FlowContainer
+extends Control
 
-#TODO Queue free is too slow when opening a second folder with many images so counts go first foldercount+second folder mismatching indexes
+@export var dir_path : String = "" #TODO
 
-@export var path = ""
+@export var thumbnail_grid: FlowContainer
+@export var bezel_toggle: ResourceValue
 
 var thumbnail_size = Vector2.ONE * 512
 var scroll_bar_width = 32
@@ -12,17 +13,15 @@ var visibility_timer #TODO dont remove images immediately but also don't keep th
 
 var animate : Tween
 
-var thread : Thread
-
 var image_list = []
 
-
 func _ready() -> void:
+	#image_list = Assets.bezel_list
 	
 	#Signals.connect("open_request",_populate_grid)
-	Signals.connect("open_request",_populate_grid_threaded)
-	#get_parent().gui_input.connect(func(event):if event.is_action_pressed("ui_cancel"):get_parent().hide())
-	#create_cursor_highlight() #FIXME Can't get parent onready yet, cursor anim dizziness, leave it to highlight each node
+	#Signals.connect("open_request",_populate_grid_threaded)
+	
+	call_deferred("populate_grid_threaded",Assets.bezel_list)
 
 func window_size_changed():
 	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)
@@ -41,51 +40,13 @@ func update_thumbnails():
 	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)
 	#animate_zoom()
 
-func animate_zoom():
-	if animate:
-		animate.kill()
-	animate = create_tween()
-	animate.set_ease(Tween.EASE_OUT)
-	animate.set_trans(Tween.TRANS_BACK)
-	
-	animate.set_parallel(true)
-	for i in get_children():
-		#animate.tween_property(i,"scale",thumbnail_size,1)
-		animate.tween_property(i,"custom_minimum_size",Vector2.ONE * 1/images_per_row,0.3)
-
-func _clear():
-	if get_child_count():
-		for i in get_children():
+func clear():
+	if thumbnail_grid.get_child_count():
+		for i in thumbnail_grid.get_children():
 			i.queue_free()
 
-func _populate_grid(images):
-	print("Populating Thumbnail Grid")
-	_clear()
-	#columns = floor(images.size() / thumbnail_size.x)
-	#columns = min (6,images.size())
-	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)
-	for i in images.size():
-		var visibility_detector = VisibleOnScreenNotifier2D.new()
-		visibility_detector.rect = Rect2(Vector2.ZERO,thumbnail_size * 8)
-		var image_button = TextureButton.new()
-		image_button.custom_minimum_size = thumbnail_size
-		image_button.ignore_texture_size = true
-		image_button.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		#image_button.texture = System.image_to_texture(i)
-		image_button.texture_normal = System.PLACEHOLDER
-		image_button.pivot_offset_ratio = Vector2(0.5,0.5)
-		#visibility_detector.screen_entered.connect(load_thumbnail.bind(image_button,images[i])) #Current working
-		visibility_detector.screen_entered.connect(create_thread.bind(image_button,images[i])) #Current working
-		visibility_detector.screen_exited.connect(func():image_button.texture_normal = System.PLACEHOLDER) #Current working
-		
-		#visibility_detector.screen_entered.connect(func():image.texture_normal = System.generate_thumbnail(System.load_image(i)))
-
-		image_button.add_child(visibility_detector)
-		add_child(image_button)
-		image_button.pressed.connect(image_selected.bind(i))
-
-func _populate_grid_threaded(images):
-	_clear()
+func populate_grid_threaded(images):
+	clear()
 	image_list = images
 	#columns = floor(images.size() / thumbnail_size.x)
 	#columns = min (6,images.size())
@@ -94,26 +55,32 @@ func _populate_grid_threaded(images):
 
 	var task_id = WorkerThreadPool.add_group_task(load_image_threaded, image_list.size())
 	WorkerThreadPool.wait_for_group_task_completion(task_id) #Blocks game loop until completed, but safer
-		
-	#for i in image_list.size(): #Kinda dies when scrollbar goes fast
-		#load_image_threaded(i)
-		
+
 func create_thread(button,path):
-	#thread = Thread.new()
-	#thread.start(_thread_function.bind(button,path))
-	##button.texture_normal = System.image_to_texture(path)
-	#thread.wait_to_finish()
-	
 	var task = WorkerThreadPool.add_task(load_texture.bind(button,path))
 	#WorkerThreadPool.wait_for_task_completion(task)
 
-func image_selected(index):
-	Signals.index_changed.emit(index)
+func image_selected(button):
+	var texture = button.get_button_icon()
+	#print(texture.get_meta("path"))
+	Signals.bezel_image_selected.emit(texture)
+	Signals.gallery_toggle.emit()
 
+func image_hover(button):
+	var texture = button.get_button_icon()
+	if texture: # HACK In case it hovers over empty button and crashes, also kinda awkward when you open the menu again since hover does the thing
+		bezel_toggle.value = true
+		#print(texture.get_meta("path"))
+		Signals.bezel_image_selected.emit(texture)
 
 func load_texture(button,path):
-	var loaded_texture = System.image_to_texture(path)
+	var loaded_texture
+	if "res://" in path:
+		loaded_texture = ResourceLoader.load(path)
+	else:
+		loaded_texture = System.image_to_texture(path)
 	#var thumbnail = System.generate_thumbnail(loaded_texture.get_image())
+	
 	if loaded_texture:
 		#button.call_deferred("set_texture_normal",loaded_texture)
 		button.call_deferred("set_button_icon",loaded_texture)
@@ -131,9 +98,6 @@ func load_image_threaded(index):
 	var visibility_detector = VisibleOnScreenNotifier2D.new()
 	visibility_detector.rect = Rect2(Vector2.ZERO,thumbnail_size * 8)
 
-	#var image_button = TextureButton.new()
-	#image_button.ignore_texture_size = true
-	#image_button.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var image_button = Button.new()
 	image_button.custom_minimum_size = thumbnail_size
 	image_button.expand_icon = true
@@ -152,12 +116,12 @@ func load_image_threaded(index):
 	image_button.call_deferred("add_child",visibility_detector)
 	visibility_detector.screen_entered.connect(create_thread.bind(image_button,image_list[index]))
 	
-	#visibility_detector.screen_exited.connect(func():image_button.call_deferred("set_texture_normal",null))
 	visibility_detector.screen_exited.connect(func():image_button.call_deferred("set_button_icon",null))
-	image_button.pressed.connect(image_selected.bind(index))
-	call_deferred("add_child",image_button)
-	#image_button.texture_normal = System.image_to_texture(image_list[index])
-
+	image_button.pressed.connect(image_selected.bind(image_button))
+	image_button.mouse_entered.connect(image_hover.bind(image_button))
+	thumbnail_grid.call_deferred("add_child",image_button)
+	
+	#print("loaded %s" % image_list[index])
 
 func animate_fade_in(image_node: Control):
 	var t = create_tween()

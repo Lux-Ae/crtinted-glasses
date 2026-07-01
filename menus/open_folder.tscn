@@ -2,6 +2,7 @@
 
 [node name="OpenFolder" type="FileDialog" unique_id=655243974]
 auto_translate_mode = 1
+oversampling_override = 1.0
 title = "Open a Directory"
 ok_button_text = "Select Current Folder"
 dialog_hide_on_ok = true

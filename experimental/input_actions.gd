@@ -1,6 +1,8 @@
 extends Node
 
 @export var debug = false
+#@export var bezel_toggle: ResourceValue
+
 
 func _ready() -> void:
 	#if OS.has_feature("editor"): #Generate custom actions
@@ -147,14 +149,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed(&"settings_menu",true):
 		pass
 	if Input.is_action_just_pressed(&"always_on_top",true):
-		pass
-	if Input.is_action_just_pressed(&"pixel_downscale_viewport",true):
-		pass
-	if Input.is_action_just_pressed(&"next_shader",true):
-		pass
-	if Input.is_action_just_pressed(&"previous_shader",true):
-		pass
-	if Input.is_action_just_pressed(&"random_shader",true):
 		pass
 	if Input.is_action_just_pressed(&"obs_virtual_camera_toggle",true):
 		pass

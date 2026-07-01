@@ -3,8 +3,10 @@
 [ext_resource type="StyleBox" uid="uid://dfnfk0ilksm25" path="res://ui/styleboxes/black_panel.tres" id="1_2yjhq"]
 [ext_resource type="Script" uid="uid://dk7bimbqepqh8" path="res://menus/displays/image_gallery.gd" id="2_xj077"]
 [ext_resource type="Texture2D" uid="uid://dbg21jwaqota2" path="res://ui/icons/app/v3_vhs_halfsize.png" id="3_q1i03"]
-[ext_resource type="Resource" uid="uid://cfqghdjw5o3jp" path="res://system/values/image_viewer/image_list.tres" id="3_xj077"]
-[ext_resource type="Resource" uid="uid://q4j4oa5qtdtc" path="res://system/values/image_viewer/index.tres" id="4_q1i03"]
+[ext_resource type="Resource" uid="uid://w34430l6mqnf" path="res://system/resource_values/image_viewer/current_image.tres" id="3_wi0sx"]
+[ext_resource type="Resource" uid="uid://cfqghdjw5o3jp" path="res://system/resource_values/image_viewer/image_list.tres" id="3_xj077"]
+[ext_resource type="Resource" uid="uid://c140nmk4l2pks" path="res://system/resource_values/image_viewer/hover_preview_image.tres" id="4_jhjny"]
+[ext_resource type="Resource" uid="uid://q4j4oa5qtdtc" path="res://system/resource_values/image_viewer/index.tres" id="4_q1i03"]
 
 [node name="Images" type="Control" unique_id=310316326]
 layout_mode = 3
@@ -42,6 +44,8 @@ theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 8
 alignment = 1
 script = ExtResource("2_xj077")
+current_image = ExtResource("3_wi0sx")
+hover_preview_image = ExtResource("4_jhjny")
 image_list = ExtResource("3_xj077")
 index = ExtResource("4_q1i03")
 

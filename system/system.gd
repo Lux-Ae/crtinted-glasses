@@ -480,4 +480,27 @@ static func get_dictionary_values_recursive(dictionary):
 		if dictionary[key] is Dictionary:
 			get_dictionary_values_recursive(dictionary[key])
 		else:
-			print(dictionary[key])
+			#print(dictionary[key])
+			pass
+
+#func button_drag_preview_from_icon():
+	#var drag_preview = TextureRect.new()
+	#drag_preview.custom_minimum_size = Vector2(64,64)
+	#drag_preview.expand_mode =TextureRect.EXPAND_IGNORE_SIZE
+	#drag_preview.stretch_mode =TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	#set_drag_preview(drag_preview)
+	#if icon:
+		#drag_preview.texture = icon
+		#return icon
+	#else:
+		#drag_preview.texture = PLACEHOLDER
+		#return PLACEHOLDER
+
+#Converts any palette to a 1px texture strip
+func palette_to_texture(palette :ColorPalette):
+	var palette_strip = Image.new()
+	palette_strip.create(palette.colors.size(),1,false,Image.FORMAT_RGB8)
+	for i in palette.colors.size():
+		palette_strip.set_pixel(i, 1,palette.colors[i])
+	var texture = ImageTexture.create_from_image(palette_strip)
+	return texture

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://duukpcm6v3610"]
+
+[ext_resource type="Environment" uid="uid://befod0jkit14b" path="res://resources/channel_environment_bloom.tres" id="1_e6wj3"]
+[ext_resource type="Shader" uid="uid://gulk57lp7dme" path="res://resources/shaders/CRTNessie_crt.gdshader" id="1_u56ju"]
+[ext_resource type="PackedScene" uid="uid://cdls3kf5fvvdo" path="res://menus/displays/channel_display.tscn" id="2_x5y5f"]
+[ext_resource type="Resource" uid="uid://cedqqw6jc3f38" path="res://system/resource_values/general/channel_toggle.tres" id="4_u56ju"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e6wj3"]
+shader = ExtResource("1_u56ju")
+shader_parameter/resolution = Vector2(160, 73.215)
+shader_parameter/scan_line_amount = 0.90000004275
+shader_parameter/warp_amount = 0.0
+shader_parameter/noise_amount = 0.03
+shader_parameter/interference_amount = 0.2
+shader_parameter/grille_amount = 0.1
+shader_parameter/grille_size = 1.0
+shader_parameter/vignette_amount = 0.2000000095
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/aberation_amount = 0.5
+shader_parameter/roll_line_amount = 0.2000000095
+shader_parameter/roll_speed = 1.0
+shader_parameter/scan_line_strength = -8.0
+shader_parameter/pixel_strength = -2.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_x5y5f"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="World3D" id="World3D_e6wj3"]
+environment = ExtResource("1_e6wj3")
+
+[node name="ChannelContainer" type="Control" unique_id=1643238627]
+custom_minimum_size = Vector2(384, 256)
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -384.0
+offset_bottom = 256.0
+grow_horizontal = 0
+
+[node name="ChannelTexture" type="TextureRect" parent="." unique_id=356249713]
+material = SubResource("ShaderMaterial_e6wj3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_right = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_x5y5f")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1789534057]
+disable_3d = true
+world_3d = SubResource("World3D_e6wj3")
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(384, 256)
+render_target_update_mode = 4
+
+[node name="ChannelMargin" type="MarginContainer" parent="SubViewport" unique_id=1060412010]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 98
+theme_override_constants/margin_bottom = 80
+
+[node name="ChannelDisplay" parent="SubViewport/ChannelMargin" unique_id=298820597 instance=ExtResource("2_x5y5f")]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 68
+text = "NO INPUT"
+channel_toggle = ExtResource("4_u56ju")
+
+[node name="Timer" type="Timer" parent="SubViewport/ChannelMargin/ChannelDisplay" unique_id=680085423]

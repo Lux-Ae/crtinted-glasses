@@ -2,7 +2,7 @@
 extends ResourceValue
 class_name ResourceList
 
-@export var list : Array[Resource] :
+@export var list : Array :
 	set(new_value):
 		if list != new_value:
 			list = new_value

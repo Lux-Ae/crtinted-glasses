@@ -2,6 +2,9 @@
 extends Resource
 class_name ResourceValue
 
+## Use my_resource_filename.changed.connect(function) when more setup is involved instead of linking against more properties and nodes.
+## Use my_resource_filename.link(node,property_path) when linking to single property.
+
 enum Sections {
 	NONE,
 	GENERAL,
@@ -12,12 +15,14 @@ enum Sections {
 	WINDOW,
 	PARALLAX,
 	IMAGE_VIEWER,
+	SHADER,
 	}
 	
 @export var value : Variant :
 	set(new_value):
 		if value != new_value:
 			value = new_value
+			#print("ValueEmited")
 			changed.emit(value)
 			#prints("Using this: ", get_reference_count()) #Debug can tell who is holding it or modifying
 	get():

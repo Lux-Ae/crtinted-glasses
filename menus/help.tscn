@@ -128,6 +128,30 @@ script = ExtResource("6_yalk0")
 resource_local_to_scene = true
 script = ExtResource("7_kmtil")
 
+[sub_resource type="Resource" id="Resource_qfr3a"]
+resource_local_to_scene = true
+script = ExtResource("2_pafvd")
+
+[sub_resource type="Resource" id="Resource_2imy3"]
+resource_local_to_scene = true
+script = ExtResource("3_544go")
+
+[sub_resource type="Resource" id="Resource_5bx7i"]
+resource_local_to_scene = true
+script = ExtResource("4_uwqhn")
+
+[sub_resource type="Resource" id="Resource_psgo8"]
+resource_local_to_scene = true
+script = ExtResource("5_mltql")
+
+[sub_resource type="Resource" id="Resource_twwk8"]
+resource_local_to_scene = true
+script = ExtResource("6_yalk0")
+
+[sub_resource type="Resource" id="Resource_7omwf"]
+resource_local_to_scene = true
+script = ExtResource("7_kmtil")
+
 [node name="MarginContainer" type="MarginContainer" unique_id=134134791]
 anchors_preset = 15
 anchor_right = 1.0
@@ -149,7 +173,7 @@ theme_override_constants/separation = 16
 metadata/_tab_index = 0
 
 [node name="Opening" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=977588610]
-custom_minimum_size = Vector2(0, 404)
+custom_minimum_size = Vector2(0, 392)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
@@ -160,15 +184,15 @@ markdown_text = "##Opening Images
 Currently png, jpg, and webp static images are supported, images with incorrect extensions won't be loaded.
 Animated GIF and svg compatibility is not guaranteed, GIFs with more than 256 frames can cause issues and incorrect image extensions won't open.
 
-### Drag and Drop
-Drag and drop an images or folders with images into the window to view them.
+### - Drag and Drop
+Drag and drop an images or one folder with images into the window to view them.
 
-###With the file explorer
+### - With the file explorer
 You can use the buttons in the **Open** panel or use the following shortcuts.
 - Control+O = Open one or more images
 - Shift+O = Open folder containing the images
 
-###Starting the app from the terminal (Linux only)"
+### - Starting the app from the terminal (Linux only)"
 h1 = SubResource("Resource_yc6lo")
 h2 = SubResource("Resource_mlvqu")
 h3 = SubResource("Resource_6nr6p")
@@ -218,7 +242,7 @@ You can clone the desktop and apply effects in real time\\* to any application w
 - Switch to use Virtual Camera streams as source (Linux, MacOS).
 	Intended to receive OBS Studio Virtual Camera stream as workaround for Wayland permissions ,but also enabled OBS in X11.
 
-	Using OBS Studio allows you to send single game windows to CRTinted and enables fullscreen use in single screen setups, at the cost of higher CPU usage and latency.
+	Using OBS Studio allows you to send single game window to CRTinted and enables fullscreen use in single screen setups, at the cost of higher CPU usage and latency.
 
 - Ctrl+Shift+I = Mouse click passthrough, bypasses CRTinted when set Always on Top/Fullscreen and sends clicks to the application behind.
 
@@ -266,10 +290,10 @@ CRTinted Glasses can have many effects active independent of others so you can m
 
 - *Ghosting* Warning! can simulate some form of screen persistence and low refresh rate and color bleed, but needs Bloom to be set to minimum or disabled, and some combinations can lead to fast pulsating flashes.
 
-
+Shortcuts
 - 1 / SPACE / LClick = Show / Hide Image with Shader vs Original Image.
 - 2 = Toggle First Screen Shader Overlay default (GB Palette recolor)
-- 3 or D = Toggle DOT Matrix for original image only
+- 3 = Toggle DOT Matrix for original image only
 - 4 = Bloom
 - 5 = Enable Color Correction and adjustments for both images
 - 6 or P = Show Images as parallax layers starting from current image and onwards WORK IN PROGRESS.
@@ -283,23 +307,33 @@ h5 = SubResource("Resource_d86y4")
 h6 = SubResource("Resource_5ptgk")
 metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
-[node name="Label55" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=1126942367]
-custom_minimum_size = Vector2(0, 512)
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/Help" unique_id=1266926073]
+layout_mode = 2
+
+[node name="ShaderOverlays" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=1126942367]
+custom_minimum_size = Vector2(0, 440)
 custom_maximum_size = Vector2(900, -1)
 layout_mode = 2
 bbcode_enabled = true
 script = ExtResource("1_1coos")
-markdown_text = "Numpad 0 = Disables all 9 Additional Shader Overlays.
-Numpad 1 to 9 = Enables additional Shader Overlays that can be stacked on top of each other, currently assigned.
-Numpad1 = Pixelate
-Numpad2 = LED
-Numpad3 = Sobel Edge Detection, better looking on original image with no additional shaders, try it with Bloom.
-Numpad4 = CRT by henrique
-Numpad5 = DOT Matrix (Work In Progress)
-Numpad6 = ASCII
-Numpad7 = CRT All in one
-Numpad8 = Screen curvature only
-Numpad9 = CRT Luminance Default
+markdown_text = "## Shader Overlays
+
+Some shader can be stacked on top of the current effect, always at an additional performance cost. 
+
+- Numpad 0 = Disables all 9 Additional Shader Overlays.
+- Numpad 1 to 9 = Enables additional Shader Overlays.
+
+Layers are currently using predefined effects.
+
+- Numpad1 = Pixelate
+- Numpad2 = LED
+- Numpad3 = Sobel Edge Detection, better looking on original image with no additional shaders, try it with Bloom.
+- Numpad4 = CRT by henrique
+- Numpad5 = DOT Matrix (Work In Progress)
+- Numpad6 = ASCII
+- Numpad7 = CRT All in one
+- Numpad8 = Screen curvature only
+- Numpad9 = CRT Luminance Default
 "
 h1 = SubResource("Resource_rsyf3")
 h2 = SubResource("Resource_t762h")
@@ -309,12 +343,11 @@ h5 = SubResource("Resource_jvrun")
 h6 = SubResource("Resource_3gjku")
 metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
-[node name="HSeparator" type="HSeparator" parent="ScrollContainer/Help" unique_id=1266926073]
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer/Help" unique_id=378610405]
 layout_mode = 2
 
 [node name="ImageViewerNavigation" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=1853411934]
-custom_minimum_size = Vector2(0, 512)
-custom_maximum_size = Vector2(900, -1)
+custom_minimum_size = Vector2(0, 528)
 layout_mode = 2
 mouse_filter = 1
 bbcode_enabled = true
@@ -338,7 +371,8 @@ markdown_text = "##Image View Navigation
 - MiddleClick + Mouse = Pan camera
 - Mouse Wheel = Zoom, zoom far enough and you break free all illusions
 - Numpad * = Reset zoom to x1 (Default is 2x when opening the app)
-- Numpad Plus or Minus = Zoom step +/- 0.25"
+- Numpad Plus or Minus = Zoom step +/- 0.25
+- B = Transparent background, see through window for images without a background, screenshots and effects may differ when enabled, with ShaderOverlays will result in a black background."
 h1 = SubResource("Resource_gcp28")
 h2 = SubResource("Resource_g0sju")
 h3 = SubResource("Resource_6afui")
@@ -347,69 +381,38 @@ h5 = SubResource("Resource_ws4pn")
 h6 = SubResource("Resource_ec53o")
 metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
-[node name="Label42" type="Label" parent="ScrollContainer/Help" unique_id=2028416975]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "Ctrl + MouseWheel = Increase/Decrease image size while using Ghosting effect
-Alt + S = Reset Image Scale while using Ghosting effect"
-
-[node name="Label13" type="Label" parent="ScrollContainer/Help" unique_id=911596445]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-
-[node name="Label17" type="Label" parent="ScrollContainer/Help" unique_id=755316591]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "F1 = Show Help window"
-
-[node name="Label10" type="Label" parent="ScrollContainer/Help" unique_id=1336084112]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "F5 = Reset sliders, recenter  positions, keeps images and filters"
-
-[node name="Label7" type="Label" parent="ScrollContainer/Help" unique_id=256581340]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "F11 or Alt+Enter = Fullscreen toggle"
-
-[node name="Label15" type="Label" parent="ScrollContainer/Help" unique_id=1696072174]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "F12 = Save screenshot to app folder"
-
-[node name="Label11" type="Label" parent="ScrollContainer/Help" unique_id=362501145]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "Q = Quit"
-
-[node name="HSeparator4" type="HSeparator" parent="ScrollContainer/Help" unique_id=759943335]
-layout_mode = 2
-
-[node name="Label48" type="Label" parent="ScrollContainer/Help" unique_id=832203185]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "##Sliders"
-
-[node name="Label49" type="Label" parent="ScrollContainer/Help" unique_id=229765734]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "Right Click over a slider = Reset to default Value"
-
-[node name="Label50" type="Label" parent="ScrollContainer/Help" unique_id=683186233]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "Double Click over a slider = Manually input value"
-
 [node name="HSeparator6" type="HSeparator" parent="ScrollContainer/Help" unique_id=1905132914]
 layout_mode = 2
 
-[node name="Label51" type="Label" parent="ScrollContainer/Help" unique_id=2126077570]
+[node name="General" type="RichTextLabel" parent="ScrollContainer/Help" unique_id=739676045]
+custom_minimum_size = Vector2(0, 528)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.86467505, 0.8646753, 0.86467487, 1)
-text = "To scroll down the panel you can click and drag up and down any text area.
+bbcode_enabled = true
+script = ExtResource("1_1coos")
+markdown_text = "## General
+
+- F1 = Show Help window
+- F5 = Reset sliders, recenter  positions, keeps images and filters
+- Key F / F11 / Alt+Enter = Fullscreen toggle
+- F12 = Save screenshot to app folder, only captures what is visible inside the window, including menus if not hidden.
+- Q = Quit
+
+###Sliders
+
+- Right Click over a slider = Reset to default Value
+- Double Click over a slider = Manually input value
+
+### Other
+- Ctrl + MouseWheel = Increase/Decrease image size while using Ghosting effect
+- Alt + S = Reset Image Scale while using Ghosting effect
+
+To scroll down the settings panel you can click and drag up and down any text area.
 Using the mouse scroll wheel should work too.
 Optionally you can fold settings sections."
-
-[node name="HSeparator7" type="HSeparator" parent="ScrollContainer/Help" unique_id=1560649471]
-layout_mode = 2
+h1 = SubResource("Resource_qfr3a")
+h2 = SubResource("Resource_2imy3")
+h3 = SubResource("Resource_5bx7i")
+h4 = SubResource("Resource_psgo8")
+h5 = SubResource("Resource_twwk8")
+h6 = SubResource("Resource_7omwf")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"

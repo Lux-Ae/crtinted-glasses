@@ -1,7 +1,7 @@
-[gd_resource type="Theme" format=3 uid="uid://dergkmx46k2xk"]
+[gd_resource type="Theme" format=3 uid="uid://tj5ihkwo4rup"]
 
-[ext_resource type="FontVariation" uid="uid://bydtiopnys8v4" path="res://ui/themes/default/default_bold.tres" id="1_lgq7j"]
-[ext_resource type="FontVariation" uid="uid://cxa4wlxwwdpm2" path="res://ui/themes/default/default_thin.tres" id="2_i4omn"]
+[ext_resource type="FontVariation" uid="uid://bydtiopnys8v4" path="res://ui/themes/default/default_bold.tres" id="1_68ju7"]
+[ext_resource type="FontVariation" uid="uid://cxa4wlxwwdpm2" path="res://ui/themes/default/default_thin.tres" id="2_3ccwn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l84ts"]
 bg_color = Color(0.24840015, 0.24840018, 0.24840012, 1)
@@ -91,7 +91,7 @@ bg_color = Color(0.0768358, 0.07683582, 0.076835774, 1)
 Button/styles/normal = SubResource("StyleBoxFlat_l84ts")
 CheckButton/colors/button_unchecked_color = Color(1, 1, 1, 1)
 FoldableContainer/font_sizes/font_size = 18
-FoldableContainer/fonts/font = ExtResource("1_lgq7j")
+FoldableContainer/fonts/font = ExtResource("1_68ju7")
 FoldableContainer/styles/focus = SubResource("StyleBoxEmpty_trpas")
 FoldableContainer/styles/panel = SubResource("StyleBoxFlat_4a5x1")
 FoldableContainer/styles/title_panel = SubResource("StyleBoxFlat_jkqby")
@@ -99,7 +99,7 @@ HSeparator/styles/separator = SubResource("StyleBoxLine_l84ts")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_mlxfd")
 Label/colors/font_color = Color(0.5971763, 0.5971761, 0.597176, 1)
 Label/font_sizes/font_size = 17
-Label/fonts/font = ExtResource("2_i4omn")
+Label/fonts/font = ExtResource("2_3ccwn")
 LineEdit/styles/focus = SubResource("StyleBoxFlat_0pd53")
 NavigationBar/base_type = &"PanelContainer"
 NavigationBar/styles/panel = SubResource("StyleBoxFlat_slndv")

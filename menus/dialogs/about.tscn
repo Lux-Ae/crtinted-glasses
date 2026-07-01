@@ -16,7 +16,7 @@ own_world_3d = true
 oversampling_override = 1.0
 title = "ABOUT"
 initial_position = 1
-size = Vector2i(960, 540)
+size = Vector2i(960, 640)
 visible = true
 ok_button_text = "  OK  "
 script = ExtResource("1_cs1ja")
@@ -29,7 +29,7 @@ anchor_bottom = 1.0
 offset_left = 8.0
 offset_top = 8.0
 offset_right = -8.0
-offset_bottom = -41.0
+offset_bottom = -45.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -40,14 +40,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 1
+current_tab = 0
 
 [node name="Help" parent="Control/TabContainer" unique_id=158037319 instance=ExtResource("2_8as0a")]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="About CRTintedGlasses" type="MarginContainer" parent="Control/TabContainer" unique_id=456759935]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 12

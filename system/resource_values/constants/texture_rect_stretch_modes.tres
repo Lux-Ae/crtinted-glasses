@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ResourceValue" format=3 uid="uid://cc117gt8qb575"]
+
+[ext_resource type="Script" uid="uid://c4ftlp0rokvq3" path="res://system/classes/resource_value.gd" id="1_6cvsn"]
+
+[resource]
+script = ExtResource("1_6cvsn")
+value = PackedStringArray("Always Fill", "Tile", "Original Size", "Original Centered", "Keep Aspect", "Keep Aspect Centered", "Keep Aspect Covered")
+section = 0
+name = "texture_rect_stretch_modes"
+metadata/_custom_type_script = "uid://c4ftlp0rokvq3"

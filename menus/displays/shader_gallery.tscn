@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7b6yu51ukd5m"]
 
 [ext_resource type="Script" uid="uid://sumkrbfp5yeh" path="res://menus/displays/shader_gallery.gd" id="1_mbjum"]
+[ext_resource type="Material" uid="uid://dqrdpf2bntlt3" path="res://resources/shader_materials/default_crt.tres" id="2_hs2ui"]
 
 [node name="ShaderGallery" type="Control" unique_id=755904643]
 layout_mode = 3
@@ -11,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_force_pass_scroll_events = false
 script = ExtResource("1_mbjum")
+target_material = ExtResource("2_hs2ui")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1409203064]
 layout_mode = 1

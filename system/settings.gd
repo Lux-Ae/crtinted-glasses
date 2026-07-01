@@ -11,7 +11,7 @@ var theme_list := []
 
 
 #DEFAULTS
-var current_theme = 0
+var current_theme = 1
 var bg_color = Color.BLACK
 
 var remember_size_position = false
@@ -24,8 +24,6 @@ var borderless = false
 var shader_presets = []
 
 #All the settings #HACK TODO Use sections built in each setting value, then act on sections instead
-@export var bezel_reflection_stretch :ResourceValue =ResourceValue.new()
-@export var bezel_reflection_opacity :ResourceValue =ResourceValue.new()
 
 
 func _ready():
@@ -33,12 +31,11 @@ func _ready():
 	for i in ResourceLoader.list_directory(themes_folder):
 		if i.get_extension() in ["tres","res"]:
 			theme_list.append(themes_folder+"/"+i)
-	printt("Available themes:",theme_list)
+	#printt("Available themes:",theme_list)
+	theme_list.sort()
 	load_settings()
 	apply_settings()
-	
-func highlight_on_hover():
-	pass
+
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -56,7 +53,6 @@ func change_theme(new_theme_id):
 	
 func change_background_color(new_color):
 	bg_color = new_color
-
 
 
 func save_settings():
@@ -100,9 +96,9 @@ func reset_to_default():
 
 
 
-func save_profile(): #Full fat application settings for a dedicated app or emulator Include window position size and postprocessing and possibly shader preset
+func save_app_profile(): #Full fat application settings for a dedicated app or emulator Include window position size and postprocessing and possibly shader preset
 	pass
-func load_profile():
+func load_app_profile():
 	pass
 
 func load_shader_presets(): #Test using built in resources, but it really really needs to be text based, or dictionary of values even cfg file, but textures need paths instead of texture
@@ -117,28 +113,3 @@ func load_shader_presets(): #Test using built in resources, but it really really
 		shader_presets.append("res://resources/materials/"+i)
 	for i in external_materials:
 		shader_presets.append(i)
-
-func save_shader_preset(material): #Shader name and parameters only, window settings may be part of an app preset that includes shaders preset
-	var shader_preset_name #Filename
-	var shader_preset_file = ConfigFile.new()
-	var shader_path
-	var uniforms
-	for i in uniforms:
-		var uniform_name
-		var uniform_value
-	
-	shader_preset_file.save("user://scores.cfg")
-
-func load_shader_preset(): #Maybe apply here too
-	var preset_data = ConfigFile.new()
-	var load_preset = preset_data.load("user://scores.cfg")
-	if load_preset != OK:
-		return
-	#Validate that external shader exists and validate parameters too
-	var load_shader_preset_file
-	var load_shader #Shader material
-	var uniforms #If shader loaded apply values directly
-	for i in uniforms:
-		var uniform #= set value
-	#Example
-	#for player in config.get_sections():	# Fetch the data for each section.	var player_name = config.get_value(player, "player_name")	var player_score = config.get_value(player, "best_score")	score_data[player_name] = player_score

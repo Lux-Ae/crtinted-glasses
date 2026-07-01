@@ -51,6 +51,7 @@ mesh = SubResource("QuadMesh_ctil2")
 skeleton = NodePath("../..")
 
 [node name="Viewport" type="SubViewport" parent="." unique_id=277658554]
+handle_input_locally = false
 fsr_sharpness = 0.0
 size = Vector2i(640, 480)
 

@@ -30,9 +30,10 @@ driver/driver="Dummy"
 
 System="*res://system/system.gd"
 Signals="*res://system/signals.gd"
-Settings="*res://system/settings.gd"
+Settings="*uid://doc5b33lumnm"
 Assets="*res://system/assets.gd"
 Keychain="*uid://dgiia2xg7fsud"
+InputManager="*uid://x6usgni0m32q"
 
 [compression]
 
@@ -51,10 +52,6 @@ window/size/viewport_height=960
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/ReorderableContainer/plugin.cfg", "res://addons/Todo_Manager/plugin.cfg", "res://addons/keychain/plugin.cfg", "res://addons/markdownlabel/plugin.cfg")
-
-[gui]
-
-theme/custom="uid://dergkmx46k2xk"
 
 [input]
 
@@ -178,8 +175,7 @@ overlay_toggle={
 }
 dot_matrix_toggle={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null)
-, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":51,"key_label":0,"unicode":51,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":51,"key_label":0,"unicode":51,"location":0,"echo":false,"script":null)
 ]
 }
 bloom_toogle={
@@ -251,8 +247,7 @@ position_reset={
 }
 ghosting_toggle={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":89,"key_label":0,"unicode":121,"location":0,"echo":false,"script":null)
-, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":55,"key_label":0,"unicode":55,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":55,"key_label":0,"unicode":55,"location":0,"echo":false,"script":null)
 ]
 }
 scale_reset={
@@ -377,23 +372,11 @@ always_on_top={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":true,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":84,"key_label":0,"unicode":84,"location":0,"echo":false,"script":null)
 ]
 }
-pixel_downscale_viewport={
-"deadzone": 0.2,
-"events": []
-}
-next_shader={
-"deadzone": 0.2,
-"events": []
-}
-previous_shader={
-"deadzone": 0.2,
-"events": []
-}
-random_shader={
-"deadzone": 0.2,
-"events": []
-}
 obs_virtual_camera_toggle={
+"deadzone": 0.2,
+"events": []
+}
+pixel_downscale_toggle={
 "deadzone": 0.2,
 "events": []
 }

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ResourceList" format=3 uid="uid://cvjifg5vqp2o0"]
+
+[ext_resource type="Script" uid="uid://c447kuxk04k25" path="res://system/classes/resource_list.gd" id="1_ky0w0"]
+
+[resource]
+script = ExtResource("1_ky0w0")
+value = 0
+section = 9
+name = "shader_presets"
+metadata/_custom_type_script = "uid://c447kuxk04k25"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ResourceValue" format=3 uid="uid://y4pab5ipkeeu"]
+
+[ext_resource type="Script" uid="uid://c4ftlp0rokvq3" path="res://system/classes/resource_value.gd" id="1_rhb85"]
+
+[resource]
+script = ExtResource("1_rhb85")
+value = 0
+section = 4
+name = "canvas_max_layer"
+metadata/_custom_type_script = "uid://c4ftlp0rokvq3"

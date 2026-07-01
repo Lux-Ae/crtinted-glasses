@@ -12,17 +12,14 @@ extends CanvasLayer
 
 @onready var vfx: WorldEnvironment = %WorldEnvironment
 
-
-@onready var help: Container = %Help
 @onready var menu_side_panel: PanelContainer = %MainSidePanel
 @onready var right_panel: PanelContainer = %RightPanel
 
 @onready var filename_display: Label = %Filename
 @onready var notifications: Label = %Notifications
-@onready var switch_status: HBoxContainer = %SwitchStatus
+@onready var switch_status: HBoxContainer = %SwitchStatusPanel
 @onready var parallax_settings: Container = %ParallaxSettings
 @onready var ghosting_container: SubViewportContainer = %GhostingContainer
-@onready var bezel_container: Control = %BezelContainer
 @onready var navigation_panel: PanelContainer = %NavigationPanel
 
 
@@ -36,7 +33,7 @@ const OPEN_IMAGE = preload("uid://d2v1lk88msv5")
 
 @onready var ghosting_toggle_button: CheckButton = %GhostingToggleButton
 
-@onready var bloom_button: CheckButton = %BloomCheckButton
+
 @onready var adjustments_button: CheckButton = %ColorCorrectionCheckButton
 @onready var texture_filter_option_button: OptionButton = %TextureFilterOptionButton
 @onready var mirroring_check_button: CheckButton = %MirroringCheckButton
@@ -56,17 +53,16 @@ const OPEN_IMAGE = preload("uid://d2v1lk88msv5")
 #@onready var zoom_control:= %CurrentZoom
 
 
-@onready var gallery_mode: CanvasLayer = %GalleryMode
-@onready var gallery_bg: PanelContainer = %GalleryBG
+@onready var gallery_mode: PanelContainer = %GalleryMode
 
 
 @onready var file_reload_timer: Timer = %FileReloadTimer
 @onready var clipboard_monitor_timer: Timer = %ClipboardMonitorTimer
 
-@onready var theme_group = [menu_side_panel,right_panel,help,parallax_settings, gallery_bg,navigation_panel] #about dialog should be always readable
+@onready var theme_group = [menu_side_panel,right_panel,parallax_settings, gallery_mode,navigation_panel] #about dialog should be always readable
 #@onready var hide_group = [settings,help,bottom_status_bar,notifications,switch_status,minimap] #parallax_settings not ready yet, right_panel
-@onready var hide_group = [menu_side_panel,help,bottom_status_bar,switch_status,minimap,navigation_panel]  #parallax_settings not ready yet, right_panel skip notifications , gallery_mode,
-
+@onready var hide_group = [menu_side_panel,bottom_status_bar,minimap,navigation_panel,switch_status]  #switch_status,parallax_settings not ready yet, right_panel skip notifications , gallery_mode,
+@onready var always_hide_group = []
 #Subsections
 @onready var desktop_capture: FoldableContainer = %DesktopCapture
 
@@ -75,7 +71,7 @@ const OPEN_IMAGE = preload("uid://d2v1lk88msv5")
 
 func _ready() -> void:
 	set_filetype_filters()
-	#set_theme()
+	set_theme()
 	Signals.shader_parameter_changed.connect(_on_shader_parameter_changed)
 	hide_unsupported_features()
 	
@@ -100,11 +96,10 @@ func hide_unsupported_features():
 func hide_ui():
 	for i in hide_group:
 		i.visible = not i.visible
+	for i in always_hide_group:
+		i.visible = false
 	#menu_side_panel.theme = menu_side_panel.theme #HACK For bad resizing on hide show but didn't work
 
-
-func apply_settings():
-	pass
 
 func _process(delta: float) -> void:
 	if System.view_fps:
@@ -128,18 +123,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("hide_interface",true):
 		hide_ui()
 
-	if Input.is_action_just_pressed("bloom_toogle",true):
-		bloom_button.button_pressed = not bloom_button.button_pressed
-		if bloom_button.button_pressed:
-			Signals.new_notification.emit("Bloom ON")
-		else:
-			Signals.new_notification.emit("Bloom OFF")
-		Signals.switch_toggle.emit(bloom_button.button_pressed,ImageViewer.filters.BLOOM) #HACK
+	
 		
 	if Input.is_action_just_pressed("adjustments_toggle",true):
 		adjustments_button.button_pressed = not adjustments_button.button_pressed
 		if adjustments_button.button_pressed:
 			Signals.new_notification.emit("Color Correction and Adjustments ON")
+			Signals.crt_notification.emit("CCORRCT")
 		else:
 			Signals.new_notification.emit("Color Correction and Adjustments OFF")
 		Signals.switch_toggle.emit(adjustments_button.button_pressed,ImageViewer.filters.ADJUSTMENTS)
@@ -154,6 +144,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		if System.capture_desktop:
 			Signals.new_notification.emit("Mirroring Desktop %s" % System.capture_screen_id)
+			Signals.crt_notification.emit("DESKTOP")
 		else:
 			Signals.new_notification.emit("Desktop Mirroring OFF")
 	
@@ -162,6 +153,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		mouse_passthrough_button.set_pressed_no_signal(System.allow_mouse_passthrough)
 		if System.allow_mouse_passthrough:
 			Signals.new_notification.emit("Mouse Passthrough Enabled")
+			Signals.crt_notification.emit("PASSTHRU")
 		else:
 			Signals.new_notification.emit("Mouse Passthrough Disabled")
 	
@@ -172,8 +164,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_window().always_on_top = not get_window().always_on_top
 		if get_window().always_on_top:
 			Signals.new_notification.emit("Window Always on Top")
+			Signals.crt_notification.emit("ON TOP")
 		else:
 			Signals.new_notification.emit("Always on Top Disabled")
+	
+
+		
 		
 		
 func ghosting_setup():
@@ -181,6 +177,7 @@ func ghosting_setup():
 		if ghosting_container.visible:
 			#camera.reset_zoom() #FIXME Might not be needed if scale is adjusted while ghosting is on, but using scale still is not optimal
 			Signals.new_notification.emit("Ghosting/Burn-in ON")
+			Signals.crt_notification.emit("Ghosting")
 		else:
 			Signals.new_notification.emit("Ghosting/Burn-in OFF")
 		Signals.switch_toggle.emit(ghosting_container.visible,ImageViewer.filters.GHOSTING)
@@ -190,20 +187,6 @@ func _on_scale_slider_value_changed(value: float) -> void:
 	shaded_image.scale = Vector2.ONE * value
 	original_image.scale = Vector2.ONE * value
 
-
-func _on_bloom_check_button_toggled(toggled_on: bool) -> void:
-	vfx.get_environment().glow_enabled = toggled_on
-	disable_vfx()
-
-func _on_color_correction_check_button_toggled(toggled_on: bool) -> void:
-	vfx.get_environment().adjustment_enabled = toggled_on
-	disable_vfx()
-
-func disable_vfx():
-	if vfx.get_environment().glow_enabled or vfx.get_environment().adjustment_enabled:
-		vfx.get_environment().background_mode = Environment.BG_CANVAS
-	else:
-		vfx.get_environment().background_mode = Environment.BG_CLEAR_COLOR
 
 
 func _on_shader_list_item_selected(index: int) -> void:
@@ -320,12 +303,7 @@ func _on_wobble_slider_value_changed(value: float) -> void:
 	shaded_image.get_material().set_shader_parameter("wobble_strength",value)
 
 
-func _on_tone_mapping_option_button_item_selected(index: int) -> void:
-	vfx.environment.tonemap_mode = index
 
-
-func _on_bloom_intensity_slider_value_changed(value: float) -> void:
-	vfx.environment.glow_intensity = value
 
 
 func _on_frame_skip_slider_value_changed(value: float) -> void:
@@ -438,20 +416,6 @@ func _on_ui_scale_slider_value_changed(value: float) -> void:
 func _on_vsync_button_item_selected(index: int) -> void:
 	DisplayServer.window_set_vsync_mode(index)
 
-
-func _on_bezel_toggle_button_toggled(toggled_on: bool) -> void:
-	bezel_container.visible = toggled_on
-
-
-func _on_bezel_reflection_button_toggled(toggled_on: bool) -> void:
-	bezel_container.reflection_visible = toggled_on
-
-func _on_bezel_texture_button_pressed() -> void:
-	#var dialog = OPEN_IMAGE.instantiate()
-	#add_child(dialog)
-	#dialog.popup_centered()
-	#dialog.file_selected.connect()
-	pass
 
 
 func _on_screenshot_prefix_text_submitted(new_text: String) -> void:

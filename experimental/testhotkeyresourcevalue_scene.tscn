@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://co6f7uc13654q"]
+
+[ext_resource type="Script" uid="uid://b5bio6e7d3ms3" path="res://experimental/testhotkeyresourcevalue_scene.gd" id="1_5b567"]
+[ext_resource type="Resource" uid="uid://dbvi533alf66p" path="res://experimental/testhotkeyresourcevalue_resource.tres" id="2_5b567"]
+
+[node name="Control" type="Control" unique_id=724080897]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5b567")
+hotkeyvaluenew_resource = ExtResource("2_5b567")

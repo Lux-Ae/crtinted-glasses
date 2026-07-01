@@ -19,6 +19,9 @@ signal index_changed(index)
 #Shaders
 signal shader_changed(shader)
 signal shader_parameter_changed(parameter,value)
+signal material_changed(material)
+signal save_shader_preset(path)
+signal load_shader_preset(path)
 signal screen_shader_added()
 signal screen_shader_removed()
 signal screen_shader_changed(shader)
@@ -71,3 +74,5 @@ signal bg_color_changed(color)
 signal help_notification(notification)
 signal new_notification(notification)
 signal switch_toggle(toggle,parameter)
+
+signal crt_notification(notification) #MAX 8 Characters

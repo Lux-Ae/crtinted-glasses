@@ -1,0 +1,12 @@
+[gd_resource type="GradientTexture2D" format=3 uid="uid://djca7oug20qjo"]
+
+[sub_resource type="Gradient" id="Gradient_l8qap"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.3190184, 1)
+colors = PackedColorArray(0.29337206, 0.6591482, 1, 1, 1, 0.49560964, 0.9929336, 1)
+metadata/_snap_enabled = true
+
+[resource]
+gradient = SubResource("Gradient_l8qap")
+fill_to = Vector2(1, 1)

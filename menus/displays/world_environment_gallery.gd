@@ -8,7 +8,7 @@ var default_environment = preload("uid://p4f0yjqhxeni")
 var thumbnail_offset = 32
 @export var thumbnail_size = Vector2(256,256)
 
-@export var preview_container : PackedScene
+@export var preview_container_scene : PackedScene
 
 func _ready() -> void:
 	#return
@@ -84,11 +84,23 @@ func populate_gallery_manually():
 		preview_container.add_child(gradient_preview)
 
 func populate_gallery():
-	for i in Assets.gradient_list:
-		var instance = preview_container.instantiate()
+	#var start_populate = Time.get_ticks_msec()
+	
+	var color_correction_presets := Assets.gradient_list.size()
+	for i in color_correction_presets:
+		var instance = preview_container_scene.instantiate()
 		list.add_child(instance)
-		instance.color_correction_data = i
-		
+		#instance.color_correction_data = i #known working
+	#Populate first then set correction data ??
+	
+	#var start_set_environment = Time.get_ticks_msec()
+	#print(start_set_environment - start_populate)
+	
+	for i in color_correction_presets:
+		list.get_child(i - 1).color_correction_data = Assets.gradient_list[i -1]
+	var end_load = Time.get_ticks_msec()
+	
+	#print(end_load - start_set_environment)
 
 
 func update_example_image(new_image):

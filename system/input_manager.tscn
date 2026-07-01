@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://x6usgni0m32q"]
+
+[ext_resource type="Script" uid="uid://s1r27s8x4dk8" path="res://system/input_manager.gd" id="1_jocmj"]
+[ext_resource type="Resource" uid="uid://ditfmbpix51ug" path="res://system/resource_values/postprocessing/bloom_intensity.tres" id="2_ap6fl"]
+[ext_resource type="Resource" uid="uid://ctqnvtjweo2h1" path="res://system/resource_values/postprocessing/bloom_toggle.tres" id="3_qlx8a"]
+[ext_resource type="Resource" uid="uid://gaydtpc3inwl" path="res://system/resource_values/bezel/bezel_toggle.tres" id="4_iyd0s"]
+[ext_resource type="Resource" uid="uid://cd1ycapyu3nu6" path="res://system/resource_values/postprocessing/color_correction_toggle.tres" id="4_vh286"]
+[ext_resource type="Resource" uid="uid://bunvfhe42ikcy" path="res://system/resource_values/general/transparent_background_toggle.tres" id="6_qlx8a"]
+
+[node name="InputManager" type="Node" unique_id=1590472443]
+script = ExtResource("1_jocmj")
+bloom_intensity = ExtResource("2_ap6fl")
+bloom_toggle = ExtResource("3_qlx8a")
+color_correction_toggle = ExtResource("4_vh286")
+bezel_toggle = ExtResource("4_iyd0s")
+transparent_background_toggle = ExtResource("6_qlx8a")

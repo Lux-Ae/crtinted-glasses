@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResourceEnum" format=3 uid="uid://d4gjgtuvnbjqa"]
+
+[ext_resource type="Script" uid="uid://bd6kf2hau3cde" path="res://system/classes/resource_enum.gd" id="1_l5gy2"]
+
+[resource]
+script = ExtResource("1_l5gy2")
+list = PackedStringArray("Linear", "Reinhardt", "Filmic", "Aces", "AgX")
+value = 0
+section = 4
+name = "tonemap_mode"
+metadata/_custom_type_script = "uid://bd6kf2hau3cde"

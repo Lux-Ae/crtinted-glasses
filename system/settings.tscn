@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://doc5b33lumnm"]
+
+[ext_resource type="Script" uid="uid://spadqernhra8" path="res://system/settings.gd" id="1_igcft"]
+
+[node name="Settings" type="Node" unique_id=2128977372]
+script = ExtResource("1_igcft")

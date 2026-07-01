@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cnxijxfjr8wfi"]
+
+[ext_resource type="Texture2D" uid="uid://bfm84srjkdhum" path="res://ui/icons/material_icons/folder_open_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="1_2bfey"]
+[ext_resource type="Script" uid="uid://d1xyqpnjsyhcj" path="res://menus/buttons/open_user_data_folder_button.gd" id="2_fppjb"]
+
+[node name="Paths" type="Control" unique_id=2146928521]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=692090982]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1440306705]
+layout_mode = 2
+text = "Add Folder For X Assets"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1743138753]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer" unique_id=463318500]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Select a folder that contains X"
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1054969457]
+layout_mode = 2
+text = "Select"
+icon = ExtResource("1_2bfey")
+
+[node name="ItemList" type="ItemList" parent="VBoxContainer" unique_id=1720471307]
+layout_mode = 2
+size_flags_vertical = 3
+item_count = 1
+item_0/text = "Default CRTinted Glasses App Folder"
+item_0/selectable = false
+
+[node name="UserDataFolderButton" type="Button" parent="VBoxContainer" unique_id=945621351]
+layout_mode = 2
+text = "Open user data folder"
+script = ExtResource("2_fppjb")

@@ -3,6 +3,9 @@ extends FlowContainer
 #TODO Queue free is too slow when opening a second folder with many images so counts go first foldercount+second folder mismatching indexes
 #@onready var search_button: OptionButton = %SearchButton #TODO Poor performance with as little as 3000k elements
 
+@export var current_image: ResourceTexture
+@export var hover_preview_image: ResourceTexture
+
 @export var image_list: ResourceValue
 @export var index: ResourceValue
 var thumbnail_size = Vector2.ONE * 512
@@ -15,11 +18,12 @@ var animate : Tween
 var thread : Thread
 
 func _ready() -> void:
+	image_list.changed.connect(populate_grid_threaded)
+	
 	#Signals.connect("open_request",_populate_grid)
 	#Signals.connect("open_request",_populate_grid_threaded)
 	print("Starting gallery")
 	#print(image_list.value)
-	image_list.changed.connect(populate_grid_threaded)
 	#image_list.changed.connect(image_list_relay) #HACK Signal changed is not calling, maybe func it needed to accep 1 parameter to not fail
 	#get_parent().gui_input.connect(func(event):if event.is_action_pressed("ui_cancel"):get_parent().hide())
 	#create_cursor_highlight() #FIXME Can't get parent onready yet, cursor anim dizziness, leave it to highlight each node
@@ -44,7 +48,7 @@ func _gui_input(event):
 
 func update_thumbnails():
 	thumbnail_size = (get_viewport().size / images_per_row ) - Vector2i(scroll_bar_width * 4,0)
-	#animate_zoom()
+
 
 func animate_zoom():
 	if animate:
@@ -185,6 +189,8 @@ func animate_mouse_exit(image_node: Control):
 	t.set_ease(Tween.EASE_OUT)
 	t.set_trans(Tween.TRANS_EXPO)
 	t.tween_property(image_node,"offset_transform_scale",Vector2(0.98,0.98),0.25).from_current()
+	
+	
 
 #func animate_button_press(image_node: Control):
 	#var t = create_tween()

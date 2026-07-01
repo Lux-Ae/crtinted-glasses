@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ResourceValue" format=3 uid="uid://b65old2uksuh6"]
+
+[ext_resource type="Script" uid="uid://c4ftlp0rokvq3" path="res://system/classes/resource_value.gd" id="1_ufaf2"]
+
+[resource]
+script = ExtResource("1_ufaf2")
+value = true
+name = "notifications_toggle"
+metadata/_custom_type_script = "uid://c4ftlp0rokvq3"

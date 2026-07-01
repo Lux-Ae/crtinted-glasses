@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cdls3kf5fvvdo"]
+
+[ext_resource type="FontFile" uid="uid://dpic3yc81u685" path="res://ui/fonts/HomeVideo-BLG6G.ttf" id="1_sujf6"]
+[ext_resource type="Script" uid="uid://fl0u84wul1tl" path="res://menus/displays/channel_display.gd" id="2_h3chj"]
+[ext_resource type="Resource" uid="uid://q4j4oa5qtdtc" path="res://system/resource_values/image_viewer/index.tres" id="3_asyfv"]
+
+[sub_resource type="FontVariation" id="FontVariation_vybqf"]
+base_font = ExtResource("1_sujf6")
+variation_embolden = 0.3
+variation_transform = Transform2D(1, 0.015, 0, 1, 0, 0)
+spacing_glyph = 4
+
+[node name="ChannelDisplay" type="Label" unique_id=298820597]
+custom_minimum_size = Vector2(92, 92)
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0.88, 0.2493333, 1)
+theme_override_fonts/font = SubResource("FontVariation_vybqf")
+theme_override_font_sizes/font_size = 64
+text = "VIDEO"
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("2_h3chj")
+index = ExtResource("3_asyfv")

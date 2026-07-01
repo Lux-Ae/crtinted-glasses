@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://coe1vw5j0ic62"]
 
 [ext_resource type="Script" uid="uid://car5uvtgtew4l" path="res://experimental/parallax.gd" id="1_7a5xc"]
-[ext_resource type="Resource" uid="uid://cfqghdjw5o3jp" path="res://system/values/image_viewer/image_list.tres" id="2_m3ltx"]
-[ext_resource type="Resource" uid="uid://q4j4oa5qtdtc" path="res://system/values/image_viewer/index.tres" id="3_emajq"]
+[ext_resource type="Resource" uid="uid://cfqghdjw5o3jp" path="res://system/resource_values/image_viewer/image_list.tres" id="2_m3ltx"]
+[ext_resource type="Resource" uid="uid://q4j4oa5qtdtc" path="res://system/resource_values/image_viewer/index.tres" id="3_emajq"]
 [ext_resource type="Texture2D" uid="uid://cm7g8r6im0w1u" path="res://ui/icons/app/v5vhs.png" id="4_f8gto"]
 
 [node name="Parallax" type="Node2D" unique_id=1301020904]

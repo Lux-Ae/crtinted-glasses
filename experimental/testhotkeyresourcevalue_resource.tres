@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ResourceHotkey" format=3 uid="uid://dbvi533alf66p"]
+
+[ext_resource type="Script" uid="uid://dng1xs62u7n1w" path="res://system/classes/resource_value_with_hotkey.gd" id="1_f5gkq"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_n73ba"]
+action = &"center_camera"
+
+[resource]
+script = ExtResource("1_f5gkq")
+action = SubResource("InputEventAction_n73ba")
+value = "It kinda works"
+name = "hotkeyvaluenew_resource"
+metadata/_custom_type_script = "uid://dng1xs62u7n1w"

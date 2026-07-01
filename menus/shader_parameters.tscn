@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bdn50fmpw0lac" path="res://menus/screen_shader_parameters.gd" id="1_mp53c"]
 [ext_resource type="Script" uid="uid://qcvo0n3rdso" path="res://menus/buttons/remove_shader.gd" id="2_o20fm"]
 [ext_resource type="Script" uid="uid://dxf16t6xhh32w" path="res://menus/buttons/screen_shader_list.gd" id="3_uwbn7"]
-[ext_resource type="Script" uid="uid://d1xyqpnjsyhcj" path="res://menus/buttons/data_folder_button.gd" id="4_5o80b"]
+[ext_resource type="Script" uid="uid://d1xyqpnjsyhcj" path="res://menus/buttons/open_user_data_folder_button.gd" id="4_5o80b"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mp53c"]
 

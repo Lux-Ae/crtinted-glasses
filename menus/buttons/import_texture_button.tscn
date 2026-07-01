@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://bwckx3fofvcqa"]
 
-[ext_resource type="Texture2D" uid="uid://cafwngbcddqea" path="res://ui/icons/material_icons/imagesmode_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" id="1_34nyk"]
 [ext_resource type="Script" uid="uid://bcv557bxm6fbs" path="res://menus/buttons/import_texture_button.gd" id="3_ecjvs"]
 [ext_resource type="PackedScene" uid="uid://d2v1lk88msv5" path="res://menus/open_image.tscn" id="4_pbqla"]
 
-[node name="ImportTextureButton" type="TextureButton" unique_id=416494335]
+[node name="ImportTextureButton" type="Button" unique_id=800251762]
 custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
 size_flags_horizontal = 3
 focus_mode = 0
-texture_normal = ExtResource("1_34nyk")
-ignore_texture_size = true
-stretch_mode = 5
+mouse_force_pass_scroll_events = false
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_ecjvs")
 
 [node name="OpenImage" parent="." unique_id=1284207634 instance=ExtResource("4_pbqla")]

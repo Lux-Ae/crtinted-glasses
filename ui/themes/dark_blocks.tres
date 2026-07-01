@@ -14,7 +14,7 @@ expand_margin_top = 2.0
 expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yjhq"]
-bg_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+bg_color = Color(0.16206557, 0.1620656, 0.16206557, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
